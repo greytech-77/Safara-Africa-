@@ -1,0 +1,102 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, BadgeCheck, Route, MapPin, MessageCircle, type LucideIcon } from "lucide-react";
+
+const ALT = "Safari vehicle driving along a dirt track through golden savanna plains at sunrise";
+
+// trust strip under the hero (light theme, thin line icons)
+const TRUST: { icon: LucideIcon; text: string }[] = [
+  { icon: BadgeCheck, text: "Licensed local guides" },
+  { icon: Route, text: "Tailor-made private trips" },
+  { icon: MapPin, text: "Based in Arusha, Tanzania" },
+  { icon: MessageCircle, text: "24/7 WhatsApp support on the road" },
+];
+
+const btn =
+  "inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[6px] px-8 text-[16px] font-medium [text-shadow:none] transition-colors duration-[250ms] ease-in-out focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white";
+
+// Full-screen video hero. The poster renders on the server and is the LCP element;
+// the video is added after hydration and fades in once it can play.
+// Reduced motion or data-saver: poster only.
+export default function HomeHero({ poster }: { poster: string }) {
+  const [src, setSrc] = useState<null | "desktop" | "mobile">(null);
+  const [playing, setPlaying] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (reduced || saveData) return;
+    setSrc(window.matchMedia("(min-width: 768px)").matches ? "desktop" : "mobile");
+  }, []);
+
+  return (
+    <>
+      {/* 90svh on phones; from tablet up the hero leaves room for the trust strip in the first screen */}
+      <section aria-label="Welcome" className="hero relative h-[90svh] min-h-[600px] overflow-hidden bg-navy text-white md:h-[calc(100svh-84px)] md:min-h-[640px]">
+        <Image src={poster} alt={ALT} fill priority quality={85} sizes="100vw" className="object-cover" />
+
+        {src && (
+          <video
+            ref={video}
+            className={`hero__video absolute inset-0 h-full w-full object-cover transition-opacity duration-[600ms] ${playing ? "opacity-100" : "opacity-0"}`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={poster}
+            aria-hidden // the poster image under it carries the alt text
+            onCanPlay={() => { setPlaying(true); video.current?.play().catch(() => {}); }}
+          >
+            {/* web copies of public/videos/0519.mp4: 1600px for tablets and desktops, 540p for phones */}
+            <source src={src === "desktop" ? "/videos/hero-safari.mp4" : "/videos/hero-safari-mobile.mp4"} type="video/mp4" />
+          </video>
+        )}
+
+        {/* readability: light overall tint, a soft dark pool behind the text, deeper towards the bottom */}
+        <div aria-hidden className="absolute inset-0 bg-black/20" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_50%_55%,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.32)_55%,rgba(0,0,0,0)_100%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0)_45%,rgba(0,0,0,0.4)_100%)]" />
+
+        {/* pt keeps the content clear of the fixed header (101px) */}
+        <div className="hero__content absolute inset-0 flex flex-col items-center justify-center px-5 pb-8 pt-[101px] text-center [text-shadow:0_2px_12px_rgba(0,0,0,0.35)]">
+          <h1 className="hero-in max-w-[1300px] px-2 font-serif text-[clamp(3.4rem,9vw,9rem)] font-normal leading-[1.05] sm:px-[30px]">
+            <span className="sm:whitespace-nowrap">Karibu <span className="hand">Africa</span></span>
+            <span className="sr-only"> – Private safaris in Tanzania</span>
+          </h1>
+          <p className="hero-in mt-2 max-w-[1100px] font-serif text-[clamp(1.5rem,3.4vw,3.4rem)] font-normal leading-[1.15]">
+            Where the story rewilds and wonder begins again
+          </p>
+          <div className="hero-in mt-10 flex w-full max-w-[340px] flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:gap-4 [animation-delay:150ms]">
+            <Link href="/tours" className={`${btn} bg-accent text-white hover:bg-ochre-dark`}>
+              Discover our safaris <ArrowRight aria-hidden size={18} strokeWidth={1.75} />
+            </Link>
+            <Link href="/contact" className={`${btn} border border-white bg-transparent text-white hover:bg-white hover:text-ink`}>
+              Plan your journey
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* trust strip */}
+      <section aria-label="Why travel with Safara" className="border-b border-line bg-cream">
+        <ul className="mx-auto grid max-w-[1320px] grid-cols-2 md:h-[84px] md:grid-cols-4 md:items-center">
+          {TRUST.map(({ icon: Icon, text }, i) => (
+            <li
+              key={text}
+              className={`flex items-center justify-center gap-3 px-3 py-5 text-[13px] [text-wrap:balance] lg:px-4 leading-[1.35] text-ink sm:text-[14px] md:py-0 ${
+                i % 2 === 0 ? "border-r border-line" : ""
+              } ${i < 2 ? "border-b border-line md:border-b-0" : ""} ${i === 1 ? "md:border-r" : ""}`}
+            >
+              <Icon aria-hidden size={22} strokeWidth={1.25} className="shrink-0 text-accent" />
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}

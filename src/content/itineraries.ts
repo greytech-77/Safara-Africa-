@@ -1,0 +1,223 @@
+// Itinerary pages (/tours/[slug]): typed model, the 3 fully-built itineraries, and an adapter that turns
+// every existing tour (src/content/data/tours.json) into the same model, so all tour pages share one design.
+import { tours, type Tour } from "./tours";
+import { img } from "./site";
+import { lodges, lodgeImg } from "./lodges";
+import { destinations } from "./destinations";
+import { newItineraries } from "./itinerary-data";
+import { ACCOMMODATION_LEVELS } from "./accommodation-levels";
+
+export * from "./itinerary-core";
+import { TIERS, TIER_LABEL, fromPrice, tiersOf, type Itinerary, type Category, type Stay, type Tier } from "./itinerary-core";
+
+// ---------- places (approximate coordinates, for the route map) ----------
+const PLACES: [RegExp, number, number][] = [
+  [/kilimanjaro (international )?airport|\bjro\b/i, -3.429, 37.074],
+  [/arusha national park/i, -3.25, 36.88],
+  [/arusha/i, -3.387, 36.683],
+  [/moshi/i, -3.335, 37.34],
+  [/tarangire/i, -3.95, 36.0],
+  [/manyara/i, -3.5, 35.83],
+  [/karatu|highlands/i, -3.34, 35.67],
+  [/ndutu|southern serengeti|southern plains/i, -3.0, 34.98],
+  [/ngorongoro|crater/i, -3.2, 35.5],
+  [/northern serengeti|kogatende|mara river/i, -1.57, 34.88],
+  [/western corridor|grumeti/i, -2.05, 34.2],
+  [/serengeti|seronera/i, -2.43, 34.82],
+  [/natron|lengai/i, -2.6, 35.95],
+  [/meru/i, -3.24, 36.75],
+  [/kilimanjaro|machame|lemosho|marangu|rongai/i, -3.07, 37.35],
+  [/usambara|lushoto/i, -4.78, 38.29],
+  [/nyerere|selous|rufiji/i, -7.75, 38.2],
+  [/ruaha/i, -7.65, 34.9],
+  [/mafia/i, -7.9, 39.67],
+  [/pemba/i, -5.13, 39.78],
+  [/stone town|zanzibar|nungwi|paje|matemwe|kendwa/i, -6.16, 39.2],
+  [/dar es salaam/i, -6.79, 39.21],
+  [/nairobi/i, -1.29, 36.82],
+  [/maasai mara|masai mara/i, -1.5, 35.15],
+  [/amboseli/i, -2.65, 37.26],
+  [/samburu/i, 0.6, 37.53],
+  [/nakuru/i, -0.37, 36.09],
+  [/kigali/i, -1.944, 30.06],
+  [/volcanoes|musanze|ruhengeri/i, -1.48, 29.53],
+  [/akagera/i, -1.88, 30.7],
+  [/nyungwe/i, -2.48, 29.2],
+  [/kivu/i, -2.0, 29.2],
+  [/bwindi/i, -1.0, 29.7],
+  [/bunyonyi/i, -1.28, 29.93],
+  [/kibale/i, 0.5, 30.4],
+  [/queen elizabeth/i, -0.2, 29.9],
+  [/entebbe/i, 0.05, 32.46],
+  [/kampala/i, 0.31, 32.58],
+];
+export const coordsFor = (place: string) => {
+  const hit = PLACES.find(([re]) => re.test(place));
+  return hit ? { lat: hit[1], lng: hit[2] } : {};
+};
+
+// ---------- images for places and camps ----------
+const destImage = (place: string) => {
+  const d = destinations.find((x) => x.kind !== "country" && (place.toLowerCase().includes(x.name.toLowerCase().replace(/ national park| crater/g, "")) || x.name.toLowerCase().includes(place.toLowerCase())));
+  return d ? { src: img(d.image, 1600), alt: d.name } : undefined;
+};
+const lodgeFor = (name?: string) => (name ? lodges.find((l) => l.name.toLowerCase() === name.toLowerCase()) : undefined);
+export const stayFor = (name: string, place: string): Stay => {
+  const l = lodgeFor(name);
+  if (l) return { name: l.name, image: lodgeImg(l.image, 900), url: `/lodges/${l.slug}` };
+  return { name, image: destImage(place)?.src ?? img("1779218449605-792bf0bef5e0", 900) };
+};
+
+// Accommodation options for a place at a level. Real places only, never placeholders:
+//   1. lodges/camps listed for the area in src/content/accommodation-levels.ts (owner-editable)
+//   2. the tour's own camp for that night
+//   3. other real camps the tours already use in the same area at the same level
+const areaOf = (place: string) => PLACES.findIndex(([re]) => re.test(place));
+const levelOf = (kind: string): Tier => (/luxury/i.test(kind) ? "luxury" : "midrange");
+const POOL = new Map<string, { name: string; place: string }[]>(); // key: "<area>|<tier>"
+for (const t of tours) for (const st of t.stays) {
+  const key = `${areaOf(st.place)}|${levelOf(st.kind)}`;
+  const list = POOL.get(key) ?? [];
+  if (!list.some((x) => x.name === st.name)) list.push({ name: st.name, place: st.place });
+  POOL.set(key, list);
+}
+function listedStays(tier: Tier, place: string): Stay[] {
+  if (tier === "exclusive") return [];
+  const raw = ACCOMMODATION_LEVELS.find((r) => r.area.test(place))?.[tier];
+  const entries = raw ? (Array.isArray(raw) ? raw : [raw]) : [];
+  return entries.flatMap((e): Stay[] => {
+    const l = e.lodge ? lodges.find((x) => x.slug === e.lodge) : undefined;
+    if (l) return [{ name: l.name, image: lodgeImg(l.image, 900), url: `/lodges/${l.slug}` }];
+    if (e.name) return [{ name: e.name, image: e.image ?? destImage(place)?.src ?? img("1779218449605-792bf0bef5e0", 900), url: e.url }];
+    return [];
+  });
+}
+// up to two real options (fewer when only one is known)
+export function realOptions(tier: Tier, place: string, own?: Stay): Stay[] {
+  const out: Stay[] = [];
+  const add = (x?: Stay) => { if (x && out.length < 2 && !out.some((y) => y.name === x.name)) out.push(x); };
+  listedStays(tier, place).forEach(add);
+  add(own);
+  if (areaOf(place) >= 0) (POOL.get(`${areaOf(place)}|${tier}`) ?? []).forEach((x) => add(stayFor(x.name, x.place)));
+  // nothing known at this level yet: borrow a real camp from the other level in the same area (owner will replace)
+  if (!out.length && areaOf(place) >= 0) {
+    const otherTier: Tier = tier === "luxury" ? "midrange" : "luxury";
+    [...listedStays(otherTier, place), ...(POOL.get(`${areaOf(place)}|${otherTier}`) ?? []).map((x) => stayFor(x.name, x.place))].forEach(add);
+  }
+  // always two cards: repeat the first when only one is known (temporary, until the owner's lists arrive)
+  if (out.length === 1) out.push(out[0]);
+  return out;
+}
+
+// ---------- adapter: existing tours -> Itinerary ----------
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// "Jun–Oct, Dec–Feb" -> [6,7,8,9,10,12,1,2]
+export function parseSeason(s?: string | null): number[] {
+  if (!s) return [];
+  const out = new Set<number>();
+  for (const part of s.split(",")) {
+    const [a, b] = part.trim().split(/[–-]/).map((x) => MONTHS.indexOf(x.trim().slice(0, 3)) + 1);
+    if (!a) continue;
+    if (!b) { out.add(a); continue; }
+    for (let m = a; ; m = (m % 12) + 1) { out.add(m); if (m === b) break; }
+  }
+  return [...out];
+}
+const longMonths = (s?: string | null) =>
+  s ? s.replace(/Jan/g, "January").replace(/Feb/g, "February").replace(/Mar(?!ch)/g, "March").replace(/Apr/g, "April").replace(/Jun/g, "June").replace(/Jul/g, "July").replace(/Aug/g, "August").replace(/Sep/g, "September").replace(/Oct/g, "October").replace(/Nov/g, "November").replace(/Dec/g, "December").replace(/–/g, " – ") : "Year-round";
+
+const CATEGORY: Record<string, Category> = { Safari: "Safari", "Safari & beach": "Safari & Beach", Trek: "Trekking", Beach: "Beach", "Day trip": "Day trip" };
+const tierOf = (style: string): Tier => (/luxury/i.test(style) ? "luxury" : "midrange");
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const INSURANCE = "Mandatory inbound travel insurance (Tanzania government policy)";
+
+function fromTour(t: Tour): Itinerary {
+  const tier = tierOf(t.style);
+  const other: Tier = tier === "luxury" ? "midrange" : "luxury";
+  const category: Category = t.type === "Trek" && /kilimanjaro/i.test(t.slug) ? "Kilimanjaro" : CATEGORY[t.type] ?? "Safari";
+  const placeOfStay = (name?: string) => t.stays.find((s) => s.name === name)?.place;
+
+  // merge consecutive nights in the same place into route stops
+  const route: Itinerary["route"] = [];
+  for (const s of t.stays) {
+    const last = route[route.length - 1];
+    if (last && last.place === s.place) last.nights += s.nights;
+    else route.push({ place: s.place, nights: s.nights, transfer: "", ...coordsFor(s.place) });
+  }
+
+  const images = [
+    { src: img(t.image, 1800), alt: t.title },
+    ...t.route.map(destImage).filter((x): x is { src: string; alt: string } => !!x),
+    ...t.stays.map((s) => lodgeFor(s.name)).filter((l) => !!l).map((l) => ({ src: lodgeImg(l!.image, 1400), alt: l!.name })),
+  ].filter((x, i, a) => a.findIndex((y) => y.src === x.src) === i);
+
+  const isTz = t.country === "Tanzania";
+  return {
+    slug: t.slug,
+    title: t.title,
+    seoTitle: t.title,
+    metaDescription: t.summary.length > 155 ? t.summary.slice(0, 152).replace(/\s+\S*$/, "") + "…" : t.summary,
+    category,
+    country: t.country,
+    days: t.days,
+    nights: t.nights,
+    bestMonths: longMonths(t.season),
+    months: parseSeason(t.season),
+    departures: "Private · daily departures",
+    heroImages: images,
+    overview: t.summary,
+    highlights: t.highlights.map((h, i) => ({ title: h, text: t.why[i] ?? "" })),
+    route,
+    dayPlan: t.itinerary.map((d) => {
+      const place = placeOfStay(d.stay) ?? d.title.split("→").pop()!.trim();
+      return {
+        label: `Day ${d.day}`,
+        title: d.title,
+        location: place,
+        meals: [],
+        transfer: d.meta,
+        text: [d.lead, d.body].filter(Boolean).join(" "),
+        bullets: d.activities,
+        stays: d.stay
+          ? { [tier]: realOptions(tier, place, stayFor(d.stay, place)), [other]: realOptions(other, place) }
+          : {},
+      };
+    }),
+    // the tour's own level has its real price; the other level is priced on request
+    rates: ([{ season: "2026/27", tier, perPerson: { 2: t.price } }, { season: "2026/27", tier: other, perPerson: {} }] as Itinerary["rates"]).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier)),
+    included: t.includes,
+    excluded: isTz && !t.excludes.some((x) => /inbound/i.test(x)) ? [...t.excludes, INSURANCE] : t.excludes,
+    faqs: [
+      { q: "Is this itinerary private?", a: "Yes. You have your own vehicle and guide, and we can change any day, camp or the order of the stops to suit you." },
+      { q: "When is the best time for this trip?", a: t.bestTime ?? `The best months are ${longMonths(t.season)}. Ask us about other dates.` },
+      { q: "What is included in the price?", a: t.incSummary ? cap(t.incSummary) + "." : "See the included and not included lists on this page." },
+      ...(isTz ? [{ q: "Do I need travel insurance?", a: "Since 1 October 2026 every foreign visitor to mainland Tanzania must buy the government's inbound travel insurance policy. We also recommend full travel insurance of your own." }] : []),
+      { q: "Can you cater for dietary needs?", a: "Yes. Tell us when you enquire and we will let every lodge and camp know in advance." },
+    ],
+    relatedSlugs: tours.filter((x) => x.slug !== t.slug && (x.type === t.type || x.country === t.country)).slice(0, 3).map((x) => x.slug),
+  };
+}
+
+// The three brief itineraries: Mid-range and Luxury only, with real accommodation matched by each day's location.
+const withRealStays = (it: Itinerary): Itinerary => ({
+  ...it,
+  rates: it.rates.filter((r) => r.tier !== "exclusive"),
+  dayPlan: it.dayPlan.map((d) => ({
+    ...d,
+    stays: Object.keys(d.stays).length
+      ? { midrange: realOptions("midrange", d.location), luxury: realOptions("luxury", d.location) }
+      : {},
+  })),
+});
+
+export const itineraries: Itinerary[] = [...newItineraries.map(withRealStays), ...tours.map(fromTour)];
+export const getItinerary = (slug: string) => itineraries.find((i) => i.slug === slug);
+
+// Card data for /tours and "Similar journeys".
+export type ItineraryCard = { slug: string; title: string; days: number; category: Category; country: string; image: string; from: number | null; months: number[]; route: string[]; style: string };
+export const toItineraryCard = (it: Itinerary): ItineraryCard => ({
+  slug: it.slug, title: it.titleAccent ? `${it.title} ${it.titleAccent}` : it.title, days: it.days, category: it.category, country: it.country,
+  image: it.heroImages[0]?.src ?? "", from: fromPrice(it), months: it.months, route: it.route.map((r) => r.place),
+  // the tour's own style label (Private luxury, Luxury, Mid-range, Affordable); new itineraries show their levels
+  style: tours.find((t) => t.slug === it.slug)?.style ?? tiersOf(it).map((t) => TIER_LABEL[t]).join(" · "),
+});

@@ -15,6 +15,7 @@ const eslintConfig = [
     ignores: [
       "node_modules/**",
       ".next/**",
+      ".next-broken/**", // old corrupted build folder, safe to delete
       "out/**",
       "build/**",
       "next-env.d.ts",

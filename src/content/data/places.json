@@ -1,0 +1,1716 @@
+{
+ "serengeti": {
+  "slug": "serengeti",
+  "kind": "park",
+  "name": "Serengeti",
+  "country": "Tanzania",
+  "region": "Northern Circuit",
+  "tagline": "Open plains, big cats and about 1.5 million wildebeest on the move.",
+  "image": "1787250230779-562abca4ddf5",
+  "teaser": "Open plains, big cats and about 1.5 million wildebeest on the move.",
+  "intro": [
+   "The Serengeti is Tanzania’s best-known park: open grassland running to the horizon, granite kopjes and some of the highest densities of lion, leopard and cheetah in Africa.",
+   "Its herds of wildebeest and zebra move in a year-round loop. We place your camp where the action is in the month you travel, from the calving plains in the south to the Mara River in the north."
+  ],
+  "facts": [
+   [
+    "The migration",
+    "About 1.5 million wildebeest"
+   ],
+   [
+    "Status",
+    "World Heritage Site"
+   ],
+   [
+    "Landscape",
+    "Grassland, kopjes and rivers"
+   ]
+  ],
+  "special": [
+   "The Great Migration and its river crossings",
+   "Big cats on the central Seronera plains",
+   "Hot-air balloon flight at sunrise",
+   "Calving season on the southern plains"
+  ],
+  "suits": "First-time visitors, keen safari travellers and families.",
+  "when": [
+   "The Serengeti is good all year. Its herds of wildebeest and zebra move in a year-round loop, and we place your camp where they are in the month you travel. January to March is calving season on the southern plains. July to October is the time for river crossings in the north."
+  ],
+  "dry": "January to February & June to October",
+  "dryBest": "Calving on the southern plains and river crossings in the north",
+  "green": "April",
+  "wildlife": [
+   "Lion",
+   "Leopard",
+   "Cheetah",
+   "Elephant",
+   "Buffalo"
+  ],
+  "alsoSee": "Wildebeest, Zebra, Hippo, Giraffe"
+ },
+ "ngorongoro": {
+  "slug": "ngorongoro",
+  "kind": "park",
+  "name": "Ngorongoro Crater",
+  "country": "Tanzania",
+  "region": "Northern Circuit",
+  "tagline": "A vast volcanic bowl, with lion, rhino and buffalo on its floor.",
+  "image": "1507088164404-020d1e905959",
+  "teaser": "A wildlife-filled volcanic crater and Maasai highlands.",
+  "intro": [
+   "The Ngorongoro Crater is the world’s largest unbroken volcanic caldera, its floor home to lion, elephant, buffalo, hippo and one of the last black rhino populations in northern Tanzania.",
+   "Lodges sit on the crater rim, so you can drive down at first light. The wider conservation area is shared with Maasai herders, and with Olduvai Gorge, one of the most important sites for human origins."
+  ],
+  "facts": [
+   [
+    "Conservation area",
+    "About 8,292 km²"
+   ],
+   [
+    "The crater",
+    "About 260 km², 19 km across"
+   ],
+   [
+    "Crater walls",
+    "About 610 m high"
+   ],
+   [
+    "World Heritage Site",
+    "Since 1979"
+   ]
+  ],
+  "special": [
+   "A full day on the crater floor",
+   "Black rhino, lion and huge herds of buffalo",
+   "Maasai village visits",
+   "Olduvai Gorge and its museum"
+  ],
+  "suits": "First-time visitors, keen safari travellers and nature lovers.",
+  "when": [
+   "In the green season the crater turns lush and there are fewer vehicles. Expect some rain, and beautiful light for photographs.",
+   "The dry season is the easiest time to see wildlife, because the grass is short. It is also when the crater is busiest, so we go down at first light. The rim is cool and misty in the early morning."
+  ],
+  "dry": "January to February & June to October",
+  "dryBest": "Easy wildlife viewing on short grass",
+  "green": "April to May",
+  "greenBest": "Fewer vehicles and beautiful light for photographs",
+  "wildlife": [
+   "Lion",
+   "Black rhino",
+   "Buffalo",
+   "Elephant",
+   "Hippo"
+  ],
+  "alsoSee": "Spotted hyena, Zebra, Wildebeest, Grant’s and Thomson’s gazelle, Eland, Serval, Flamingo, Crowned crane"
+ },
+ "maasai-mara": {
+  "slug": "maasai-mara",
+  "kind": "park",
+  "name": "Maasai Mara",
+  "country": "Kenya",
+  "region": "Kenya",
+  "tagline": "Big cats and the migration river crossings.",
+  "image": "1518459384564-ecfd8e80721f",
+  "teaser": "Big cats and the migration river crossings.",
+  "intro": [
+   "The Maasai Mara National Reserve is the Kenyan part of the Serengeti ecosystem. Its rolling grassland, riverine forest and the Mara and Talek rivers support some of the highest predator numbers in Africa.",
+   "From about July to October the migration herds arrive from Tanzania and cross the Mara River. Around the reserve, private conservancies limit vehicle numbers and allow walks and night drives."
+  ],
+  "facts": [],
+  "special": [
+   "Mara River crossings, about July to October",
+   "Lion, leopard and cheetah all year",
+   "Hot-air balloon flights",
+   "Private conservancies with fewer vehicles"
+  ],
+  "when": [
+   "Game viewing in the Maasai Mara is good all year.",
+   "From about July to October the migration herds arrive from Tanzania and cross the Mara River."
+  ],
+  "dry": "July to October",
+  "dryBest": "The migration herds and Mara River crossings",
+  "green": "March to May",
+  "wildlife": [
+   "Lion",
+   "Leopard",
+   "Cheetah"
+  ]
+ },
+ "amboseli": {
+  "slug": "amboseli",
+  "kind": "park",
+  "name": "Amboseli",
+  "country": "Kenya",
+  "region": "Kenya",
+  "tagline": "Elephants with Kilimanjaro behind them.",
+  "image": "1489392191049-fc10c97e64b6",
+  "teaser": "Elephants with Kilimanjaro behind them.",
+  "intro": [
+   "Amboseli National Park lies at the foot of Kilimanjaro, just across the border in Kenya. Swamps fed by the mountain’s snowmelt keep the park green even in the dry season.",
+   "It is famous for its large, relaxed elephant families, studied here for decades, and for the classic view of elephants walking beneath the snow-capped summit."
+  ],
+  "facts": [],
+  "special": [
+   "Elephant families at close range",
+   "Views of Kilimanjaro at dawn and dusk",
+   "Observation Hill over the swamps",
+   "Maasai community visits"
+  ],
+  "when": [
+   "The best months are June to October and January to February, when the skies are clearest for the classic view of elephants beneath Kilimanjaro."
+  ],
+  "dry": "January to February & June to October",
+  "dryBest": "Clear skies and views of Kilimanjaro",
+  "green": "April to May",
+  "wildlife": [
+   "Elephant"
+  ]
+ },
+ "nairobi-national-park": {
+  "slug": "nairobi-national-park",
+  "kind": "park",
+  "name": "Nairobi National Park",
+  "country": "Kenya",
+  "region": "Kenya",
+  "tagline": "Wildlife within sight of the city skyline.",
+  "image": "1635595358293-03620e36be48",
+  "teaser": "Wildlife within sight of the city skyline.",
+  "intro": [
+   "Nairobi National Park lies just outside the capital, with lion, rhino, giraffe and buffalo grazing in front of the city skyline.",
+   "It is ideal for a half-day safari on arrival or before an evening flight, and pairs well with visits to the Giraffe Centre and an elephant orphanage nearby."
+  ],
+  "facts": [],
+  "special": [
+   "Black rhino close to the city",
+   "Half-day safaris from Nairobi",
+   "Giraffe Centre nearby",
+   "Ivory Burning Site monument"
+  ],
+  "when": [
+   "All year; driest from June to October and January to February."
+  ],
+  "dry": "January to February & June to October",
+  "green": "April to May",
+  "wildlife": [
+   "Lion",
+   "Black rhino",
+   "Giraffe",
+   "Buffalo"
+  ]
+ },
+ "samburu": {
+  "slug": "samburu",
+  "kind": "park",
+  "name": "Samburu",
+  "country": "Kenya",
+  "region": "Kenya",
+  "tagline": "Northern species and the Ewaso Ng’iro River.",
+  "image": "1702498257321-6b5907efcda5",
+  "teaser": "Northern species and the Ewaso Ng’iro River.",
+  "intro": [
+   "Samburu National Reserve lies in Kenya’s dry north, along the Ewaso Ng’iro River. The landscape of doum palms, red earth and rocky hills feels very different from the south.",
+   "It is home to the “Samburu Special Five”: Grevy’s zebra, reticulated giraffe, Beisa oryx, gerenuk and Somali ostrich, along with elephant, lion and leopard along the river."
+  ],
+  "facts": [],
+  "special": [
+   "The Samburu Special Five",
+   "Elephants along the Ewaso Ng’iro",
+   "Leopard sightings",
+   "Samburu community visits"
+  ],
+  "when": [
+   "June to October and January to February."
+  ],
+  "dry": "January to February & June to October",
+  "green": "April to May",
+  "wildlife": [
+   "Beisa oryx",
+   "Elephant",
+   "Lion",
+   "Leopard"
+  ],
+  "alsoSee": "Grevy’s zebra, Reticulated giraffe, Gerenuk, Somali ostrich"
+ },
+ "tarangire": {
+  "slug": "tarangire",
+  "kind": "park",
+  "name": "Tarangire",
+  "country": "Tanzania",
+  "region": "Northern Circuit",
+  "tagline": "Elephant paths lead through the baobabs to the river.",
+  "image": "1728238054897-05023133fe90",
+  "teaser": "Baobab trees and some of Africa’s largest elephant herds.",
+  "intro": [
+   "Tarangire is shaped by its river, which draws wildlife from a huge surrounding area in the dry season. Elephant herds of several hundred are a common sight.",
+   "Ancient baobabs, tree-climbing pythons and excellent birdlife make it a quieter, often overlooked contrast to the Serengeti."
+  ],
+  "facts": [
+   [
+    "Known for",
+    "Elephant herds and baobabs"
+   ],
+   [
+    "Birdlife",
+    "More than 500 species"
+   ],
+   [
+    "Best season",
+    "June to October"
+   ]
+  ],
+  "special": [
+   "Large elephant herds along the Tarangire River",
+   "Giant baobab trees",
+   "Walking safaris and night drives in the private areas",
+   "More than 500 bird species"
+  ],
+  "suits": "First-time visitors, keen safari travellers and families.",
+  "when": [
+   "The best time to visit is June to October, the dry season. The Tarangire River is then the only water for miles, and it draws wildlife from across the park."
+  ],
+  "dry": "June to October",
+  "dryBest": "Wildlife gathered along the Tarangire River",
+  "green": "March to May",
+  "wildlife": [
+   "Elephant",
+   "Lion",
+   "Leopard",
+   "Buffalo",
+   "Giraffe"
+  ],
+  "alsoSee": "Zebra"
+ },
+ "bwindi": {
+  "slug": "bwindi",
+  "kind": "park",
+  "name": "Bwindi Impenetrable",
+  "country": "Uganda",
+  "region": "Uganda",
+  "tagline": "Home to around half of all mountain gorillas.",
+  "image": "1653645800971-b46f2322da3c",
+  "teaser": "Home to around half of all mountain gorillas.",
+  "intro": [
+   "Bwindi Impenetrable National Park protects steep, ancient rainforest in south-western Uganda and is home to around half of the world’s mountain gorillas.",
+   "Gorilla families are trekked from four sectors, Buhoma, Ruhija, Rushaga and Nkuringo, so we match the sector to your lodge and fitness. The forest is also rich in birds and other primates."
+  ],
+  "facts": [],
+  "special": [
+   "Mountain gorilla trekking",
+   "Four trekking sectors",
+   "Forest birds, including Albertine Rift endemics",
+   "Community walks around Buhoma"
+  ],
+  "when": [
+   "June to September and December to February, the drier months."
+  ],
+  "dry": "June to September & December to February",
+  "green": "March to May & November",
+  "wildlife": [
+   "Mountain gorilla"
+  ]
+ },
+ "nyerere": {
+  "slug": "nyerere",
+  "kind": "park",
+  "name": "Nyerere National Park",
+  "country": "Tanzania",
+  "region": "Southern Circuit",
+  "tagline": "Game drives, boat safaris and walks in one great wilderness.",
+  "image": "1673283961733-244a7879ac2d",
+  "teaser": "Boat safaris on the Rufiji River and wild dog.",
+  "intro": [
+   "Nyerere National Park was created in 2019 from the northern part of the Selous Game Reserve and is one of the largest protected areas in Africa. The Rufiji River, its lakes and channels are at the heart of the park.",
+   "It is known for boat safaris among hippos and crocodiles, walking safaris and one of Africa’s most important populations of African wild dog. It is a short flight from Dar es Salaam or Zanzibar."
+  ],
+  "facts": [
+   [
+    "Status",
+    "World Heritage Site (Selous)"
+   ],
+   [
+    "Try",
+    "Drives, boats and walks"
+   ],
+   [
+    "Visitors",
+    "Fewer than in the north"
+   ]
+  ],
+  "special": [
+   "Boat safaris on the Rufiji River",
+   "African wild dog, lion and elephant",
+   "Walking safaris and fly camping",
+   "Easy fly-in from Zanzibar"
+  ],
+  "suits": "Keen safari travellers, return visitors and photographers.",
+  "when": [
+   "The best time to visit is June to October, the dry season.",
+   "Some camps close from March to May, so check availability early if you plan to travel then."
+  ],
+  "dry": "June to October",
+  "green": "March to May",
+  "wildlife": [
+   "Elephant",
+   "Buffalo",
+   "Hippo",
+   "Lion",
+   "Wild dog"
+  ]
+ },
+ "mikumi": {
+  "slug": "mikumi",
+  "kind": "park",
+  "name": "Mikumi National Park",
+  "country": "Tanzania",
+  "region": "Southern Circuit",
+  "tagline": "Open plains and big herds within reach of Dar es Salaam.",
+  "image": "1783531800856-8d3e3f819fac",
+  "teaser": "Open plains within easy reach of Dar es Salaam.",
+  "intro": [
+   "Mikumi lies on the main road west of Dar es Salaam and borders Nyerere to the south. Its central Mkata floodplain is open grassland often compared to the Serengeti.",
+   "Elephant, giraffe, zebra, buffalo and lion are seen on short drives, making it a good choice for a short safari from Dar es Salaam or Zanzibar, or as a stop on the way to Ruaha."
+  ],
+  "facts": [
+   [
+    "From Dar es Salaam",
+    "About 218 km"
+   ],
+   [
+    "The Big Five",
+    "Four of the five, no rhino"
+   ],
+   [
+    "Try",
+    "A walk to Kinole Waterfall"
+   ]
+  ],
+  "special": [
+   "Open plains of the Mkata floodplain",
+   "Elephant, giraffe and lion",
+   "Hippo pools",
+   "Short safaris from Dar es Salaam"
+  ],
+  "suits": "Keen safari travellers, first-time visitors and return visitors.",
+  "when": [
+   "June to October is the best time to visit, with the easiest game viewing."
+  ],
+  "dry": "June to October",
+  "dryBest": "The easiest game viewing",
+  "green": "March to May",
+  "wildlife": [
+   "Elephant",
+   "Buffalo",
+   "Lion",
+   "Leopard",
+   "Wild dog"
+  ]
+ },
+ "lake-manyara": {
+  "slug": "lake-manyara",
+  "kind": "park",
+  "name": "Lake Manyara",
+  "country": "Tanzania",
+  "region": "Northern Circuit",
+  "tagline": "A small park of forest and soda lake, below the Rift Valley wall.",
+  "image": "1538209647246-bb82d2e4b372",
+  "teaser": "Groundwater forest, flamingos and the Rift Valley wall.",
+  "intro": [
+   "Lake Manyara National Park lies at the foot of the Great Rift Valley escarpment, between Tarangire and the Ngorongoro highlands.",
+   "In a few hours you pass from groundwater forest busy with baboons and blue monkeys to open floodplain with giraffe, buffalo and, when the water is right, flamingos on the lake."
+  ],
+  "facts": [
+   [
+    "Known for",
+    "Forest shore and seasonal flamingos"
+   ],
+   [
+    "Lake",
+    "Alkaline, in the Rift Valley"
+   ],
+   [
+    "Best for wildlife",
+    "The dry season"
+   ]
+  ],
+  "special": [
+   "Tree-climbing lions (sightings vary)",
+   "Flamingos and pelicans on the soda lake",
+   "Treetop walkway through the forest",
+   "Cultural visits in Mto wa Mbu village"
+  ],
+  "suits": "First-time visitors, families and nature lovers.",
+  "when": [
+   "June to October is the best time for game viewing. For birdlife, come between November and June."
+  ],
+  "dry": "January to February & June to October",
+  "dryBest": "Game viewing",
+  "green": "April to May",
+  "greenBest": "Birdlife",
+  "wildlife": [
+   "Buffalo",
+   "Flamingo",
+   "Lion",
+   "Elephant",
+   "Hippo"
+  ]
+ },
+ "ruaha": {
+  "slug": "ruaha",
+  "kind": "park",
+  "name": "Ruaha",
+  "country": "Tanzania",
+  "region": "Southern Circuit",
+  "tagline": "Elephants under the baobabs, and few other visitors.",
+  "image": "1737284274116-3b7c77905343",
+  "teaser": "Wild, remote and big on predators in southern Tanzania.",
+  "intro": [
+   "Ruaha is one of Tanzania’s largest national parks and one of its least visited. A handful of small camps share a landscape of baobabs, rocky hills and the Great Ruaha River.",
+   "It is known for lion prides, wild dog and large elephant numbers, and is easy to reach by light aircraft or as a short add-on from Zanzibar or Dar es Salaam."
+  ],
+  "facts": [
+   [
+    "Plant life",
+    "About 1,650 species"
+   ],
+   [
+    "Known for",
+    "Predators along the river"
+   ],
+   [
+    "Best season",
+    "June to October"
+   ]
+  ],
+  "special": [
+   "Large lion prides and African wild dog",
+   "Few vehicles at sightings",
+   "Walking safaris",
+   "Fly-in camps along the Great Ruaha River"
+  ],
+  "suits": "Keen safari travellers, photographers and anyone seeking quiet.",
+  "when": [
+   "The best time to visit is June to October, the dry season. East and southern African species meet in Ruaha, and the dry season brings them to the Great Ruaha River."
+  ],
+  "dry": "June to October",
+  "dryBest": "Wildlife gathered at the Great Ruaha River",
+  "green": "March to May",
+  "wildlife": [
+   "Elephant",
+   "Lion",
+   "Leopard",
+   "Buffalo",
+   "Giraffe"
+  ]
+ },
+ "saadani": {
+  "slug": "saadani",
+  "kind": "park",
+  "name": "Saadani National Park",
+  "country": "Tanzania",
+  "region": "Tanzania",
+  "tagline": "Where the bush meets the Indian Ocean beach.",
+  "image": "1665449831038-ba84c387a711",
+  "teaser": "Where the bush meets the Indian Ocean beach.",
+  "intro": [
+   "Saadani is Tanzania’s only national park on the coast, where savanna and mangroves run down to the beaches of the Indian Ocean, north of Dar es Salaam and opposite Zanzibar.",
+   "Game viewing is quieter than in the big northern parks, but you can combine game drives with boat trips on the Wami River and time on the beach, all in one stay."
+  ],
+  "facts": [],
+  "special": [
+   "Game drives that end on the beach",
+   "Boat safaris on the Wami River",
+   "Elephant, giraffe and buffalo",
+   "Short hop from Zanzibar"
+  ],
+  "when": [
+   "June to October and January to February, outside the main rains."
+  ],
+  "dry": "January to February & July to October",
+  "green": "April to May",
+  "wildlife": [
+   "Elephant",
+   "Giraffe",
+   "Buffalo"
+  ]
+ },
+ "arusha-national-park": {
+  "slug": "arusha-national-park",
+  "kind": "park",
+  "name": "Arusha National Park",
+  "country": "Tanzania",
+  "region": "Northern Circuit",
+  "tagline": "A day on foot and by canoe, close to town.",
+  "image": "1673667618122-359046273a77",
+  "teaser": "Walking safaris and canoeing beneath Mount Meru.",
+  "intro": [
+   "Arusha National Park sits about 50 km from Arusha, so it is an easy first or last day of a trip. Mount Meru rises above it, and on a clear day you can see Kilimanjaro as well.",
+   "There are few predators here, which means you can leave the vehicle and walk with an armed ranger. You can also canoe on the Momella Lakes and walk to a waterfall."
+  ],
+  "facts": [
+   [
+    "From Arusha",
+    "About 50 km"
+   ],
+   [
+    "Birdlife",
+    "About 400 species"
+   ],
+   [
+    "Try",
+    "Walking and canoeing"
+   ]
+  ],
+  "special": [
+   "Guided walks among giraffe and buffalo",
+   "Canoeing on the Momella Lakes",
+   "A waterfall walk",
+   "Views of Meru and Kilimanjaro"
+  ],
+  "suits": "Nature lovers, active travellers and first-time visitors.",
+  "when": [
+   "Arusha National Park is good all year. June to October is driest, and the skies are often clearest for views of Mount Meru and Kilimanjaro."
+  ],
+  "dry": "January to February & June to October",
+  "dryBest": "Clear skies for mountain views",
+  "green": "April to May",
+  "wildlife": [
+   "Giraffe",
+   "Buffalo",
+   "Zebra",
+   "Warthog",
+   "Hippo"
+  ],
+  "alsoSee": "Waterbuck"
+ },
+ "mkomazi": {
+  "slug": "mkomazi",
+  "kind": "park",
+  "name": "Mkomazi National Park",
+  "country": "Tanzania",
+  "region": "Northern Circuit",
+  "tagline": "A quiet comeback story, with Kilimanjaro on the horizon.",
+  "image": "1635595358293-03620e36be48",
+  "teaser": "A quiet park with rhino, oryx and Kilimanjaro views.",
+  "intro": [
+   "Few travellers reach Mkomazi, in the north-east of Tanzania. It shares a wildlife route with Kenya’s Tsavo, and Kilimanjaro stands on the horizon on a clear day.",
+   "The park has recovered well from heavy poaching in the past. Black rhino live in a protected sanctuary, and elephant, wild dog and oryx are all here. Big cats are present but harder to find."
+  ],
+  "facts": [
+   [
+    "Known for",
+    "Black rhino sanctuary"
+   ],
+   [
+    "Wildlife route",
+    "Shared with Kenya’s Tsavo"
+   ],
+   [
+    "Visitors",
+    "Very few"
+   ]
+  ],
+  "special": [
+   "A black rhino sanctuary",
+   "Oryx and elephant on open plains",
+   "Rewarding birdlife",
+   "Very few other vehicles"
+  ],
+  "suits": "Nature lovers, birders and anyone seeking quiet.",
+  "when": [
+   "June to October, the dry season, is when wildlife is easiest to see."
+  ],
+  "dry": "June to October",
+  "dryBest": "Wildlife at its easiest to see",
+  "green": "March to May",
+  "wildlife": [
+   "Black rhino",
+   "Elephant",
+   "Wild dog",
+   "Oryx",
+   "Lion"
+  ],
+  "alsoSee": "Leopard, Cheetah, Hyena"
+ },
+ "mahale": {
+  "slug": "mahale",
+  "kind": "park",
+  "name": "Mahale Mountains",
+  "country": "Tanzania",
+  "region": "Western Tanzania",
+  "tagline": "Chimpanzees in the forest, and a beach at the end of the walk.",
+  "image": "1742328114761-18b9304e0c95",
+  "teaser": "Wild chimpanzees above the beaches of Lake Tanganyika.",
+  "intro": [
+   "Mahale is far out in western Tanzania, where forested mountains drop to the beaches of Lake Tanganyika. You arrive by small plane and then by boat, and very few people make the trip.",
+   "There are no roads in the park, so you explore on foot. You walk through the forest to find chimpanzees, past waterfalls and plunge pools, and you can snorkel in the lake."
+  ],
+  "facts": [
+   [
+    "Getting there",
+    "Small plane, then boat"
+   ],
+   [
+    "In the park",
+    "On foot only"
+   ],
+   [
+    "Known for",
+    "Wild chimpanzees"
+   ]
+  ],
+  "special": [
+   "Chimpanzee tracking on foot",
+   "Beaches on Lake Tanganyika",
+   "Forest waterfalls and plunge pools",
+   "Snorkelling in the lake"
+  ],
+  "suits": "Adventurous travellers, return visitors and outdoor lovers.",
+  "when": [
+   "The best time to visit is June to October, the dry season, when the forest trails are easier to walk."
+  ],
+  "dry": "June to October",
+  "dryBest": "Easier walking on the forest trails to find chimpanzees",
+  "green": "March to May",
+  "wildlife": [
+   "Chimpanzee"
+  ]
+ },
+ "lake-bunyonyi": {
+  "slug": "lake-bunyonyi",
+  "kind": "park",
+  "name": "Lake Bunyonyi",
+  "country": "Uganda",
+  "region": "Uganda",
+  "tagline": "Terraced hills, islands and canoe trips.",
+  "image": "1551357141-f73a8402ceb3",
+  "teaser": "Terraced hills, islands and canoe trips.",
+  "intro": [
+   "Lake Bunyonyi lies in the hills of south-western Uganda, close to Bwindi. Its calm water is dotted with small islands and surrounded by terraced farms.",
+   "It is a peaceful place to rest after gorilla trekking, with canoe trips, island visits and walks, and it is free of crocodiles and hippos, so swimming is popular."
+  ],
+  "facts": [],
+  "special": [
+   "Dugout canoe trips",
+   "Island visits",
+   "Swimming in the lake",
+   "Rest days after gorilla trekking"
+  ],
+  "when": [
+   "All year; driest from June to September and December to February."
+  ],
+  "dry": "June to September & December to February",
+  "green": "March to May & November",
+  "wildlife": []
+ },
+ "queen-elizabeth": {
+  "slug": "queen-elizabeth",
+  "kind": "park",
+  "name": "Queen Elizabeth",
+  "country": "Uganda",
+  "region": "Uganda",
+  "tagline": "Kazinga Channel boat trips and tree-climbing lions.",
+  "image": "1664760536094-d236cb75e506",
+  "teaser": "Kazinga Channel boat trips and tree-climbing lions.",
+  "intro": [
+   "Queen Elizabeth National Park stretches between Lakes Edward and George, with savanna, crater lakes and forest beneath the Rwenzori Mountains.",
+   "A boat trip on the Kazinga Channel passes hippos, buffalo, elephants and waterbirds, and the southern Ishasha sector is known for lions that rest in fig trees."
+  ],
+  "facts": [],
+  "special": [
+   "Kazinga Channel boat trip",
+   "Tree-climbing lions in Ishasha",
+   "Chimpanzees in Kyambura Gorge",
+   "Crater lakes and salt flats"
+  ],
+  "when": [
+   "June to September and December to February."
+  ],
+  "dry": "June to September & December to February",
+  "green": "March to May & November",
+  "wildlife": [
+   "Hippo",
+   "Buffalo",
+   "Elephant",
+   "Lion",
+   "Chimpanzee"
+  ],
+  "alsoSee": "Waterbirds"
+ },
+ "kibale": {
+  "slug": "kibale",
+  "kind": "park",
+  "name": "Kibale Forest",
+  "country": "Uganda",
+  "region": "Uganda",
+  "tagline": "Chimpanzee tracking and many other primates.",
+  "image": "1782664467973-7d3c93f8c47e",
+  "teaser": "Chimpanzee tracking and many other primates.",
+  "intro": [
+   "Kibale National Park is one of the best places in Africa to track chimpanzees, with habituated communities and a high density of primates, including red colobus and L’Hoest’s monkeys.",
+   "Tracking takes a few hours in the forest, and a longer habituation experience lets you spend more time with the chimps. Nearby Bigodi Wetland is excellent for birds and primates on foot."
+  ],
+  "facts": [],
+  "special": [
+   "Chimpanzee tracking",
+   "Chimpanzee habituation experience",
+   "Bigodi Wetland walk",
+   "Crater lakes near Fort Portal"
+  ],
+  "when": [
+   "June to September and December to February."
+  ],
+  "dry": "June to September & December to February",
+  "green": "March to May & November",
+  "wildlife": [
+   "Chimpanzee",
+   "Red colobus"
+  ],
+  "alsoSee": "L’Hoest’s monkey"
+ },
+ "murchison-falls": {
+  "slug": "murchison-falls",
+  "kind": "park",
+  "name": "Murchison Falls",
+  "country": "Uganda",
+  "region": "Uganda",
+  "tagline": "The Nile forces through a narrow gorge.",
+  "image": "1671360788724-100050645e10",
+  "teaser": "The Nile forces through a narrow gorge.",
+  "intro": [
+   "Murchison Falls National Park is Uganda’s largest park, where the Victoria Nile squeezes through a gap in the rock only a few metres wide before plunging down to Lake Albert.",
+   "Boat trips run upstream to the foot of the falls past hippos, crocodiles and elephants, and the northern bank offers game drives with giraffe, buffalo, lion and many antelope."
+  ],
+  "facts": [],
+  "special": [
+   "Hike to the top of the falls",
+   "Boat trip on the Nile",
+   "Game drives north of the river",
+   "Shoebill trips in the delta"
+  ],
+  "when": [
+   "December to February and June to September."
+  ],
+  "dry": "June to September & December to February",
+  "green": "March to May & November",
+  "wildlife": [
+   "Hippo",
+   "Crocodile",
+   "Elephant",
+   "Giraffe",
+   "Buffalo"
+  ],
+  "alsoSee": "Lion, Shoebill"
+ },
+ "lake-nakuru": {
+  "slug": "lake-nakuru",
+  "kind": "park",
+  "name": "Lake Nakuru",
+  "country": "Kenya",
+  "region": "Kenya",
+  "tagline": "A rhino sanctuary around a Rift Valley lake.",
+  "image": "1710136678658-a12caee832a7",
+  "teaser": "A rhino sanctuary around a Rift Valley lake.",
+  "intro": [
+   "Lake Nakuru National Park surrounds a soda lake on the floor of the Rift Valley. The whole park is fenced as a sanctuary for black and white rhino.",
+   "Flamingo numbers rise and fall with the lake level, but the park reliably offers rhino, Rothschild’s giraffe, buffalo and woodland birds, and makes a good stop between Nairobi and the Mara."
+  ],
+  "facts": [],
+  "special": [
+   "Black and white rhino",
+   "Rothschild’s giraffe",
+   "Flamingos and pelicans (vary with water levels)",
+   "Baboon Cliff viewpoint"
+  ],
+  "when": [
+   "June to March; good all year."
+  ],
+  "dry": "January to February & June to October",
+  "green": "April to May",
+  "wildlife": [
+   "Black rhino",
+   "White rhino",
+   "Rothschild’s giraffe",
+   "Buffalo",
+   "Flamingo"
+  ],
+  "alsoSee": "Pelican"
+ },
+ "volcanoes": {
+  "slug": "volcanoes",
+  "kind": "park",
+  "name": "Volcanoes National Park",
+  "country": "Rwanda",
+  "region": "Rwanda",
+  "tagline": "Mountain gorillas and golden monkeys.",
+  "image": "1773975006646-04184f1eb137",
+  "teaser": "Mountain gorillas and golden monkeys.",
+  "intro": [
+   "Volcanoes National Park covers the Rwandan side of the Virunga volcanoes, where Dian Fossey studied mountain gorillas. It is about three hours by road from Kigali.",
+   "Treks start at Kinigi and climb through farmland, bamboo and forest to habituated gorilla families. Golden monkey tracking and hikes to Dian Fossey’s grave or crater lakes add more to a stay."
+  ],
+  "facts": [],
+  "special": [
+   "Mountain gorilla trekking",
+   "Golden monkey tracking",
+   "Hike to Dian Fossey’s grave",
+   "Volcano and crater lake hikes"
+  ],
+  "when": [
+   "June to September and December to February, the drier months."
+  ],
+  "dry": "June to September & December to February",
+  "green": "March to May & November",
+  "wildlife": [
+   "Mountain gorilla"
+  ],
+  "alsoSee": "Golden monkey"
+ },
+ "tsavo": {
+  "slug": "tsavo",
+  "kind": "park",
+  "name": "Tsavo",
+  "country": "Kenya",
+  "region": "Kenya",
+  "tagline": "Vast wilderness and elephants dusted red.",
+  "image": "1643735240112-adf0c4f45d31",
+  "teaser": "Vast wilderness and elephants dusted red.",
+  "intro": [
+   "Tsavo East and Tsavo West together form one of the largest protected areas in Africa, between Nairobi and the coast. Their size means you can drive for hours without seeing another vehicle.",
+   "Tsavo East is known for elephants coloured red by the dust, and Tsavo West for volcanic landscapes, the Mzima Springs and rhino sanctuary."
+  ],
+  "facts": [],
+  "special": [
+   "Red-dust elephants",
+   "Mzima Springs",
+   "Lava flows and volcanic hills",
+   "Easy combination with the Kenya coast"
+  ],
+  "when": [
+   "June to October and January to February."
+  ],
+  "dry": "January to February & June to October",
+  "green": "April to May",
+  "wildlife": [
+   "Elephant",
+   "Rhino"
+  ]
+ },
+ "akagera": {
+  "slug": "akagera",
+  "kind": "park",
+  "name": "Akagera",
+  "country": "Rwanda",
+  "region": "Rwanda",
+  "tagline": "Savanna, lakes and the Big Five.",
+  "image": "1664793484534-497c51a08efb",
+  "teaser": "Savanna, lakes and the Big Five.",
+  "intro": [
+   "Akagera National Park in eastern Rwanda is a landscape of savanna, woodland, lakes and papyrus swamps. Lions were reintroduced in 2015 and rhinos in 2017, making it a Big Five park.",
+   "Game drives, boat trips on Lake Ihema and night drives make it a good contrast to gorilla trekking, and it is about two to three hours from Kigali."
+  ],
+  "facts": [],
+  "special": [
+   "Big Five game drives",
+   "Boat trip on Lake Ihema",
+   "Night drives",
+   "Hippos, crocodiles and waterbirds"
+  ],
+  "when": [
+   "June to September for the driest weather."
+  ],
+  "dry": "June to September & December to February",
+  "green": "March to May & November",
+  "wildlife": [
+   "Lion",
+   "Rhino",
+   "Hippo",
+   "Crocodile"
+  ],
+  "alsoSee": "Waterbirds"
+ },
+ "lake-kivu": {
+  "slug": "lake-kivu",
+  "kind": "park",
+  "name": "Lake Kivu",
+  "country": "Rwanda",
+  "region": "Rwanda",
+  "tagline": "Beaches, boat trips and relaxed lakeside towns.",
+  "image": "1697947864867-3e1ec7c4f9f1",
+  "teaser": "Beaches, boat trips and relaxed lakeside towns.",
+  "intro": [
+   "Lake Kivu runs along Rwanda’s western border, with lakeside towns such as Rubavu (Gisenyi), Karongi (Kibuye) and Rusizi.",
+   "It is a relaxed place to rest between treks, with boat trips to islands, kayaking, coffee farm visits and the Congo Nile Trail for cyclists and walkers."
+  ],
+  "facts": [],
+  "special": [
+   "Boat trips and kayaking",
+   "Coffee farm visits",
+   "Congo Nile Trail",
+   "Sunsets over the lake"
+  ],
+  "when": [
+   "All year; driest from June to September."
+  ],
+  "dry": "June to September & December to February",
+  "green": "March to May & November",
+  "wildlife": []
+ },
+ "nyungwe": {
+  "slug": "nyungwe",
+  "kind": "park",
+  "name": "Nyungwe Forest",
+  "country": "Rwanda",
+  "region": "Rwanda",
+  "tagline": "Chimpanzees and a canopy walkway.",
+  "image": "1489640818597-89b1edc97db5",
+  "teaser": "Chimpanzees and a canopy walkway.",
+  "intro": [
+   "Nyungwe National Park in south-western Rwanda protects one of the oldest montane rainforests in Africa, with chimpanzees, many other primates and hundreds of bird species.",
+   "A canopy walkway hangs high above the forest, and trails lead to waterfalls and viewpoints. Chimpanzee tracking starts early in the morning."
+  ],
+  "facts": [],
+  "special": [
+   "Chimpanzee tracking",
+   "Canopy walkway",
+   "Colobus monkeys",
+   "Waterfall and forest trails"
+  ],
+  "when": [
+   "June to September and December to February."
+  ],
+  "dry": "June to September & December to February",
+  "green": "March to May & November",
+  "wildlife": [
+   "Chimpanzee",
+   "Colobus monkey"
+  ]
+ },
+ "pemba": {
+  "slug": "pemba",
+  "kind": "beach",
+  "name": "Pemba Island",
+  "country": "Tanzania",
+  "region": "Coast & islands",
+  "tagline": "\"The Green Island\" north of Zanzibar, with some of East Africa’s best diving, clove plantations and quiet beaches.",
+  "image": "1594629242947-2f81cf63803e",
+  "intro": [
+   "Pemba lies about 50 kilometres north of Zanzibar but sees only a small share of its visitors. Known as “The Green Island”, it is hillier and more fertile, covered in clove plantations, mango trees and patches of forest, with mangroves and small beaches along its shores.",
+   "For divers, Pemba is the main attraction. The deep Pemba Channel runs close to the west coast, creating steep reef walls, strong currents and healthy coral with large fish, turtles and, at times, sharks and rays. Snorkellers find calmer reefs and sandbanks near the outer islands. On land, visits to clove farms and fishing villages show traditional island life, and Ngezi Forest protects the Pemba flying fox, a large fruit bat found only here. Accommodation is limited to a handful of small lodges, which keeps the island peaceful."
+  ],
+  "teaser": "\"The Green Island\" north of Zanzibar, with some of East Africa’s best diving, clove plantations and quiet beaches.",
+  "doThings": [
+   "Wall diving in the Pemba Channel",
+   "Snorkelling from a dhow",
+   "Clove farm and village visits",
+   "Ngezi Forest walk",
+   "Sandbank picnics",
+   "Sunset sailing"
+  ],
+  "months": [
+   "Best",
+   "Best",
+   "Good",
+   "Mixed",
+   "Mixed",
+   "Good",
+   "Good",
+   "Best",
+   "Best",
+   "Best",
+   "Good",
+   "Best"
+  ]
+ },
+ "mafia": {
+  "slug": "mafia",
+  "kind": "beach",
+  "name": "Mafia Island",
+  "country": "Tanzania",
+  "region": "Coast & islands",
+  "tagline": "Mafia Island Marine Park, whale sharks (roughly October to March), diving and relaxed, low-key island life.",
+  "image": "1540202404-b2979d19ed37",
+  "intro": [
+   "Mafia Island lies south of Zanzibar, off the Rufiji delta, and is the quietest of Tanzania’s main islands. There are no large resorts, just a few small lodges, sandy lanes and fishing villages, and much of the surrounding sea is protected as Mafia Island Marine Park.",
+   "The marine park’s reefs, channels and lagoons offer excellent diving and snorkelling, with hard and soft corals, turtles and a huge variety of fish. From roughly October to March, whale sharks gather off Kilindoni to feed, and small, carefully managed boat trips let you snorkel alongside them. Other days can be spent sailing by dhow to Chole Island and its old ruins, walking through villages, or visiting sandbanks at low tide. Mafia is a short flight from Dar es Salaam and combines well with a fly-in safari to Nyerere National Park."
+  ],
+  "teaser": "Mafia Island Marine Park, whale sharks (roughly October to March), diving and relaxed, low-key island life.",
+  "doThings": [
+   "Swimming with whale sharks (in season)",
+   "Diving in the marine park",
+   "Snorkelling at sandbanks",
+   "Dhow trips to Chole Island",
+   "Village and ruins walks",
+   "Turtle nesting (seasonal)"
+  ],
+  "months": [
+   "Best",
+   "Best",
+   "Good",
+   "Mixed",
+   "Mixed",
+   "Good",
+   "Good",
+   "Good",
+   "Good",
+   "Best",
+   "Best",
+   "Best"
+  ]
+ },
+ "thanda": {
+  "slug": "thanda",
+  "kind": "beach",
+  "name": "Thanda Island",
+  "country": "Tanzania",
+  "region": "Coast & islands",
+  "tagline": "an exclusive-use private island in a marine reserve in the Mafia archipelago, for a completely private beach stay.",
+  "image": "1577702066866-6c8897d06443",
+  "intro": [
+   "Thanda Island is a small private island in the Mafia archipelago, off Tanzania’s southern coast. It is booked on an exclusive-use basis, so for the length of your stay the island, its villa and its staff are for your group alone.",
+   "The island sits within a marine reserve, and the surrounding reefs and seagrass beds are home to turtles, reef fish and, at certain times of year, whale sharks nearby. Days are spent snorkelling and diving, paddling, sailing, or simply relaxing on a beach with nobody else on it. It suits honeymoons, family celebrations and small groups of friends who want complete privacy at the end of a safari. Access is by light aircraft to Mafia, followed by a short boat transfer. Because it is exclusive, availability is limited and it should be booked well ahead."
+  ],
+  "teaser": "an exclusive-use private island in a marine reserve in the Mafia archipelago, for a completely private beach stay.",
+  "doThings": [
+   "Exclusive use of the whole island",
+   "Snorkelling and diving",
+   "Kayaking and paddleboarding",
+   "Sailing trips",
+   "Private dining on the beach",
+   "Spa treatments"
+  ],
+  "months": [
+   "Best",
+   "Best",
+   "Good",
+   "Mixed",
+   "Mixed",
+   "Good",
+   "Good",
+   "Good",
+   "Good",
+   "Best",
+   "Best",
+   "Best"
+  ]
+ },
+ "zanzibar": {
+  "slug": "zanzibar",
+  "kind": "beach",
+  "name": "Zanzibar",
+  "country": "Tanzania",
+  "region": "Coast & islands",
+  "tagline": "Stone Town, spice tours, white-sand beaches at Nungwi, Kendwa and Paje, snorkelling, dolphins and Prison Island, after your safari.",
+  "image": "1575999502951-4ab25b5ca889",
+  "intro": [
+   "Zanzibar is the classic way to end a Tanzania safari: a short flight from the parks, with warm Indian Ocean water, coral reefs and long white beaches lined with palms. It is easy to spend a few days here doing very little, but the island has plenty to explore too.",
+   "Stone Town, a UNESCO World Heritage Site, is a maze of narrow lanes, carved wooden doors, markets and old merchants’ houses that reflect centuries of Swahili, Arab, Indian and European trade. Spice tours show how cloves, nutmeg and vanilla are grown. On the coast, Nungwi and Kendwa in the north have swimming at all tides and lively sunsets, while Paje and the east coast are quieter, with wide tidal lagoons that suit kitesurfing. Boat trips go to Prison Island and its giant tortoises, to sandbanks for snorkelling, and to the south in search of dolphins."
+  ],
+  "teaser": "Stone Town, spice tours, white-sand beaches at Nungwi, Kendwa and Paje, snorkelling, dolphins and Prison Island, after your safari.",
+  "doThings": [
+   "Guided walk in Stone Town",
+   "Spice farm tour",
+   "Snorkelling and diving",
+   "Dolphin trips",
+   "Prison Island and giant tortoises",
+   "Sunset dhow cruise",
+   "Kitesurfing on the east coast",
+   "Jozani Forest and red colobus monkeys"
+  ],
+  "months": [
+   "Best",
+   "Best",
+   "Good",
+   "Mixed",
+   "Mixed",
+   "Good",
+   "Best",
+   "Best",
+   "Best",
+   "Best",
+   "Good",
+   "Best"
+  ]
+ },
+ "mount-meru": {
+  "slug": "mount-meru",
+  "kind": "trek",
+  "name": "Mount Meru",
+  "country": "Tanzania",
+  "region": "Mountains",
+  "tagline": "Trek Mount Meru (4,566 m) in Arusha National Park",
+  "image": "1673667618122-359046273a77",
+  "intro": [
+   "Mount Meru rises to 4,566 metres above the town of Arusha and is Tanzania’s second-highest mountain. It is quieter than Kilimanjaro, has comfortable mountain huts, and is often climbed as acclimatisation before a Kilimanjaro trek.",
+   "The trek starts at Momella Gate in Arusha National Park, and because buffalo, giraffe and other wildlife live on the lower slopes, every group walks with an armed park ranger. The path climbs through forest to Miriakamba Hut and on to Saddle Hut, with a short side climb to Little Meru. Summit night follows a narrow, exposed ridge on the rim of the collapsed crater, with the ash cone below and sunrise views across to Kilimanjaro. It is steeper than it looks, but well within reach for fit walkers."
+  ],
+  "teaser": "Trek Mount Meru (4,566 m) in Arusha National Park: a 3–4 day hut trek with wildlife on the lower slopes, ideal for acclimatising before Kilimanjaro.",
+  "facts": [
+   [
+    "Altitude",
+    "4,566 m (Socialist Peak)"
+   ],
+   [
+    "Typical duration",
+    "3–4 days"
+   ],
+   [
+    "Difficulty",
+    "Moderate to challenging (steep summit ridge)"
+   ],
+   [
+    "Best months",
+    "June to October, December to February"
+   ],
+   [
+    "Start point",
+    "Momella Gate, Arusha National Park"
+   ]
+  ],
+  "options": [
+   [
+    "4 days",
+    "Momella Route, 4 days",
+    "The standard trek, with nights at Miriakamba and Saddle huts and time to acclimatise."
+   ],
+   [
+    "3 days",
+    "Momella Route, 3 days",
+    "A faster version for fit walkers who are already acclimatised."
+   ],
+   [
+    "11–13 days",
+    "Meru and Kilimanjaro",
+    "Climb Meru first to acclimatise, rest a day, then start your Kilimanjaro climb."
+   ]
+  ],
+  "pack": [
+   "Broken-in walking boots",
+   "Layers: base layer, fleece and waterproof jacket",
+   "Sun hat, sunglasses and sunscreen",
+   "Refillable water bottles (2–3 litres)",
+   "Head torch with spare batteries",
+   "Personal first-aid kit and any medication",
+   "Light sleeping bag for the huts",
+   "Warm layers for summit night"
+  ],
+  "faqs": [
+   [
+    "Why does a ranger walk with us?",
+    "Arusha National Park has buffalo, elephant and other wildlife on the lower slopes, so park rules require an armed ranger with every group."
+   ],
+   [
+    "Is Meru harder than Kilimanjaro?",
+    "Meru is lower and shorter, but the summit ridge is steep and exposed. Most walkers find it a good, demanding preparation for Kilimanjaro."
+   ],
+   [
+    "Where do we sleep?",
+    "In simple shared mountain huts with bunk beds. Your crew cooks all meals."
+   ],
+   [
+    "Can I combine Meru and Kilimanjaro?",
+    "Yes. Climbing Meru first is one of the best ways to acclimatise. We usually add a rest day between the two."
+   ]
+  ]
+ },
+ "ol-doinyo-lengai": {
+  "slug": "ol-doinyo-lengai",
+  "kind": "trek",
+  "name": "Ol Doinyo Lengai",
+  "country": "Tanzania",
+  "region": "Mountains",
+  "tagline": "Climb Ol Doinyo Lengai (about 2,960 m), the active \"Mountain of God\" above Lake Natron",
+  "image": "1494500764479-0c8f2919a3d8",
+  "intro": [
+   "Ol Doinyo Lengai, the Maasai “Mountain of God”, is an active volcano that rises steeply above Lake Natron in northern Tanzania. At about 2,960 metres it is much lower than Kilimanjaro, but it is one of the toughest climbs in the country.",
+   "Climbs start around midnight to avoid the heat and take five to seven hours on steep slopes of loose ash and rock, reaching the crater rim around sunrise. Lengai is known for its rare natrocarbonatite lava, which can appear black and turn white as it cools. Coming down is often harder than going up, so good boots and poles are essential. Most climbers base themselves at Lake Natron for two nights, which also allows time to walk to the Engare Sero waterfall and see the flamingos that gather on the lake. Climbs may be closed during periods of eruption."
+  ],
+  "teaser": "Climb Ol Doinyo Lengai (about 2,960 m), the active \"Mountain of God\" above Lake Natron: a steep night climb to the crater rim for sunrise.",
+  "facts": [
+   [
+    "Altitude",
+    "About 2,960 m"
+   ],
+   [
+    "Typical duration",
+    "1 night climb (5–7 hours up), 2–3 days with Lake Natron"
+   ],
+   [
+    "Difficulty",
+    "Difficult (very steep, loose ground)"
+   ],
+   [
+    "Best months",
+    "June to October (dry season)"
+   ],
+   [
+    "Start point",
+    "Engare Sero, Lake Natron"
+   ]
+  ],
+  "options": [
+   [
+    "1 night",
+    "Sunrise summit climb",
+    "The standard climb, starting around midnight and reaching the crater rim at dawn."
+   ],
+   [
+    "3 days",
+    "Lengai and Lake Natron",
+    "Two nights at Lake Natron with the climb, the waterfall walk and the flamingos."
+   ],
+   [
+    "5–8 days",
+    "Lengai with a safari",
+    "Continue from Natron to the Serengeti through the remote northern route."
+   ]
+  ],
+  "pack": [
+   "Broken-in walking boots",
+   "Layers: base layer, fleece and waterproof jacket",
+   "Sun hat, sunglasses and sunscreen",
+   "Refillable water bottles (2–3 litres)",
+   "Head torch with spare batteries",
+   "Personal first-aid kit and any medication",
+   "Trekking poles (essential for the descent)",
+   "Gaiters for loose ash",
+   "Gloves to protect your hands on the rock"
+  ],
+  "faqs": [
+   [
+    "How fit do I need to be?",
+    "Very. The climb is short but extremely steep, on loose ground, at night. It suits experienced hikers in good health."
+   ],
+   [
+    "Is the volcano safe to climb?",
+    "Local guides follow its activity closely, and climbs are stopped when it is erupting. We confirm conditions before you go."
+   ],
+   [
+    "Why climb at night?",
+    "To avoid the strong heat on the black slopes and to reach the rim for sunrise."
+   ],
+   [
+    "What else is there at Lake Natron?",
+    "A walk up the Engare Sero gorge to a waterfall, flamingos on the lake, and visits to Maasai communities."
+   ]
+  ]
+ },
+ "usambara": {
+  "slug": "usambara",
+  "kind": "trek",
+  "name": "Usambara Mountains",
+  "country": "Tanzania",
+  "region": "Mountains",
+  "tagline": "Walk the Usambara Mountains",
+  "image": "1642670022167-3df5e498cd8d",
+  "intro": [
+   "The Usambara Mountains in north-eastern Tanzania are a world away from the dry savanna: cool, green hills, terraced farms, forest and small villages linked by footpaths. They are ideal for gentle walking and for meeting people in their daily lives.",
+   "Most walks start in Lushoto, a small former colonial hill town. Day hikes lead to the Irente Viewpoint, with views down to the Maasai Steppe far below, and into Magamba Forest, where black-and-white colobus monkeys live. Longer walks follow paths from village to village, staying in simple guesthouses and visiting farms, markets and schools along the way. Walks are led by local guides and are suitable for most ages and fitness levels. The Usambaras are a good break between a safari and the coast, as they lie on the road towards Tanga and Dar es Salaam."
+  ],
+  "teaser": "Walk the Usambara Mountains: gentle village-to-village hikes from Lushoto with viewpoints, farms, forest and cultural visits.",
+  "facts": [
+   [
+    "Altitude",
+    "About 1,400 m in Lushoto, higher on the ridges"
+   ],
+   [
+    "Typical duration",
+    "1–6 days"
+   ],
+   [
+    "Difficulty",
+    "Easy to moderate"
+   ],
+   [
+    "Best months",
+    "June to October, December to February"
+   ],
+   [
+    "Start point",
+    "Lushoto"
+   ]
+  ],
+  "options": [
+   [
+    "1 day",
+    "Irente Viewpoint",
+    "A half- or full-day walk through farms to the cliff-edge viewpoint."
+   ],
+   [
+    "1 day",
+    "Magamba Forest",
+    "Forest trails, colobus monkeys and old German-era sites."
+   ],
+   [
+    "3–6 days",
+    "Village to village",
+    "A multi-day walk staying in local guesthouses, for example towards Mtae."
+   ]
+  ],
+  "pack": [
+   "Comfortable walking shoes",
+   "Rain jacket (showers are possible all year)",
+   "Warm layer for the evenings",
+   "Sun hat and sunscreen",
+   "Refillable water bottle"
+  ],
+  "faqs": [
+   [
+    "Is it suitable for children?",
+    "Yes. Walks can be kept short, and the villages and farms are interesting for all ages."
+   ],
+   [
+    "Where do we stay?",
+    "In lodges in Lushoto and in simple, clean guesthouses on multi-day walks."
+   ],
+   [
+    "How do we get there?",
+    "By road, about five to six hours from Arusha or Moshi, or about six hours from Dar es Salaam."
+   ],
+   [
+    "Does it rain?",
+    "Showers are possible at any time of year, and the main rains fall from March to May."
+   ]
+  ]
+ },
+ "kilimanjaro": {
+  "slug": "kilimanjaro",
+  "kind": "trek",
+  "name": "Mount Kilimanjaro",
+  "country": "Tanzania",
+  "region": "Mountains",
+  "tagline": "The Roof of Africa: 5,895 m, no climbing skills needed, just time.",
+  "image": "1489392191049-fc10c97e64b6",
+  "intro": [
+   "At 5,895 metres, Kilimanjaro is the highest mountain in Africa and the tallest free-standing mountain in the world. You do not need climbing skills to reach the summit, Uhuru Peak, but you do need time: the biggest challenge is altitude, not the walking.",
+   "Every route passes through five climate zones, from farmland and rainforest to heath, alpine desert and the glaciers near the top. Routes of seven days or more give your body time to acclimatise by climbing high during the day and sleeping lower, which makes a real difference to how you feel and to your chance of reaching the summit. We work with licensed guides trained in first aid, a cook and porters who are fairly paid and properly equipped, and we run daily health checks on the mountain. The driest months are January to early March and June to October."
+  ],
+  "teaser": "Climb Mount Kilimanjaro (5,895 m) with experienced local crews. Compare the Machame, Lemosho, Marangu, Rongai and Northern Circuit routes and the best months to go.",
+  "facts": [
+   [
+    "Altitude",
+    "5,895 m (Uhuru Peak)"
+   ],
+   [
+    "Typical duration",
+    "5–9 days on the mountain"
+   ],
+   [
+    "Difficulty",
+    "Challenging (non-technical, high altitude)"
+   ],
+   [
+    "Best months",
+    "January to early March, June to October"
+   ],
+   [
+    "Start point",
+    "Moshi or Arusha, near Kilimanjaro International Airport"
+   ]
+  ],
+  "options": [
+   [
+    "7 days",
+    "Machame",
+    "The most popular route, with varied scenery and good acclimatisation. Busy in peak season."
+   ],
+   [
+    "8 days",
+    "Lemosho",
+    "Starts in the remote west and is quiet for the first days. Our choice for the best chance of the summit."
+   ],
+   [
+    "5–6 days",
+    "Marangu",
+    "The only route with huts instead of tents. Shorter, so allow the extra day."
+   ],
+   [
+    "6–7 days",
+    "Rongai",
+    "Approaches from the north. Drier and quieter, a good choice in the rainy months."
+   ],
+   [
+    "8–9 days",
+    "Northern Circuit",
+    "The longest route, circling the north side. Excellent acclimatisation and very few people."
+   ]
+  ],
+  "pack": [
+   "Broken-in walking boots",
+   "Layers: base layer, fleece and waterproof jacket",
+   "Sun hat, sunglasses and sunscreen",
+   "Refillable water bottles (2–3 litres)",
+   "Head torch with spare batteries",
+   "Personal first-aid kit and any medication",
+   "Warm sleeping bag (rated to about −10 °C)",
+   "Down jacket, warm gloves and hat for summit night",
+   "Trekking poles"
+  ],
+  "faqs": [
+   [
+    "Do I need climbing experience?",
+    "No. Kilimanjaro is a trek, not a technical climb. You should be in good health and comfortable walking for six to eight hours a day."
+   ],
+   [
+    "How many days should I choose?",
+    "At least seven days on the mountain. Longer routes give more time to acclimatise and have higher summit success."
+   ],
+   [
+    "What about altitude sickness?",
+    "Mild symptoms such as headache are common. Guides check your health twice a day, and anyone with serious symptoms descends. Speak to your doctor about medication before travelling."
+   ],
+   [
+    "How much should I tip the crew?",
+    "Tips are an important part of crew income. We send current guidelines for guides, cooks and porters when you book."
+   ],
+   [
+    "Is there a minimum age?",
+    "The park’s minimum age for the summit is 10 years."
+   ]
+  ]
+ },
+ "tanzania": {
+  "slug": "tanzania",
+  "kind": "country",
+  "name": "Tanzania",
+  "country": "Tanzania",
+  "region": "East Africa",
+  "image": "1580145575237-75fec2a0320b",
+  "heroImage": "/images/hero/tanzania-cheetah.jpg",
+  "teaser": "the Serengeti, Ngorongoro Crater, Tarangire, Nyerere and Ruaha, Kilimanjaro climbs and Zanzibar beaches, with a month-by-month guide.",
+  "intro": [
+   "Tanzania is our home and, for many travellers, the finest safari country in Africa. Around a third of its land is protected, including the Serengeti, where the Great Migration spends most of the year, and the Ngorongoro Crater, a volcanic caldera filled with wildlife.",
+   "The northern circuit, starting from Arusha, links Tarangire, Lake Manyara, Ngorongoro and the Serengeti and can be explored by road in a week. The southern parks, Nyerere and Ruaha, are wilder and quieter, and best reached by light aircraft. Beyond the parks, Tanzania offers Kilimanjaro, Africa’s highest mountain, and the islands of Zanzibar, Pemba and Mafia on the Indian Ocean. That variety makes it easy to combine safari, trekking and beach in a single trip, all planned by our team on the ground in Arusha."
+  ],
+  "experiences": [
+   [
+    "Great Migration",
+    "Calving in Ndutu or river crossings in the north."
+   ],
+   [
+    "Hot-air balloon",
+    "Sunrise flight over the Serengeti plains."
+   ],
+   [
+    "Kilimanjaro climb",
+    "Walk to the Roof of Africa."
+   ],
+   [
+    "Cultural visits",
+    "Maasai, Hadzabe and Datoga communities."
+   ],
+   [
+    "Walking safaris",
+    "On foot with an armed ranger in Tarangire or Ruaha."
+   ],
+   [
+    "Zanzibar",
+    "Stone Town and white-sand beaches."
+   ]
+  ],
+  "faqs": [
+   [
+    "When is the best time to visit Tanzania?",
+    "June to October is the dry season and the easiest time for game viewing. January to March is calving season in the southern Serengeti. The long rains fall from late March to May."
+   ],
+   [
+    "Do I need a visa?",
+    "Most visitors need a visa, which can usually be applied for online through the official e-visa portal. Check the current rules for your nationality before booking."
+   ],
+   [
+    "Is Tanzania safe for travellers?",
+    "Tanzania is a popular and welcoming destination. On safari you are always with a guide, and we follow up-to-date travel advice. Take normal precautions in towns."
+   ],
+   [
+    "Do I need vaccinations or malaria tablets?",
+    "Malaria is present in most areas below about 1,800 m. A yellow fever certificate is required if you arrive from a country with yellow fever risk. Speak to a travel clinic."
+   ],
+   [
+    "Can I combine Tanzania with other countries?",
+    "Yes. Kenya is easy to add by road or air, and Rwanda and Uganda are a short flight away for gorilla trekking."
+   ]
+  ]
+ },
+ "kenya": {
+  "slug": "kenya",
+  "kind": "country",
+  "name": "Kenya",
+  "country": "Kenya",
+  "region": "East Africa",
+  "image": "1709402606682-400133d92ab2",
+  "teaser": "the Maasai Mara, Amboseli, Samburu, Lake Nakuru and Tsavo, private conservancies and a month-by-month guide to the best time to go.",
+  "intro": [
+   "Kenya is where the classic safari began, and it still offers some of the best wildlife viewing in Africa. The Maasai Mara is the Kenyan part of the Serengeti ecosystem and hosts the Great Migration from about July to October, when the herds cross the Mara River.",
+   "Beyond the Mara, Amboseli is famous for its elephants walking beneath Kilimanjaro, Samburu in the north has species found nowhere further south, and Lake Nakuru protects black and white rhino. Kenya also pioneered private conservancies, where landowners and camps limit vehicle numbers and allow night drives, walking and off-road viewing. Nairobi is a major flight hub with good connections to the rest of the world, and Kenya combines easily with Tanzania for a two-country safari, or with the beaches of Diani or Zanzibar. We plan Kenya trips with trusted local partners and our own team’s knowledge of the region."
+  ],
+  "experiences": [
+   [
+    "Migration in the Mara",
+    "River crossings from about July to October."
+   ],
+   [
+    "Private conservancies",
+    "Fewer vehicles, night drives and walks."
+   ],
+   [
+    "Hot-air balloon",
+    "Sunrise flight over the Maasai Mara."
+   ],
+   [
+    "Giraffe Centre",
+    "Meet Rothschild’s giraffes in Nairobi."
+   ],
+   [
+    "Samburu culture",
+    "Visits with Samburu communities in the north."
+   ],
+   [
+    "Beach extension",
+    "Diani Beach or a short flight to Zanzibar."
+   ]
+  ],
+  "faqs": [
+   [
+    "When is the best time to visit Kenya?",
+    "July to October for the migration in the Maasai Mara, and January to February for dry, warm weather. April and May are the long rains."
+   ],
+   [
+    "Do I need a visa?",
+    "Kenya uses an online Electronic Travel Authorisation (eTA) for most visitors. Check the current rules before travelling."
+   ],
+   [
+    "Can I combine Kenya and Tanzania?",
+    "Yes. It is easy to cross between the two by road or air, and many trips combine the Mara with the Serengeti."
+   ],
+   [
+    "What is a conservancy?",
+    "Private land next to a national reserve, leased from local communities. Camps limit vehicle numbers and can offer night drives and walks."
+   ],
+   [
+    "Is Kenya good for families?",
+    "Yes. Short flights, family-friendly camps and the Nairobi wildlife attractions make it a good choice for children."
+   ]
+  ]
+ },
+ "uganda": {
+  "slug": "uganda",
+  "kind": "country",
+  "name": "Uganda",
+  "country": "Uganda",
+  "region": "East Africa",
+  "image": "1762358511314-ac38f03cffbd",
+  "teaser": "gorilla trekking in Bwindi, chimpanzees in Kibale, Queen Elizabeth and Murchison Falls national parks, and the best time to visit.",
+  "intro": [
+   "Uganda is the place for primates. Bwindi Impenetrable National Park is home to around half of the world’s mountain gorillas, and Kibale Forest has one of the highest densities of primates in Africa, including habituated chimpanzee communities you can track on foot.",
+   "The country also has classic savanna. Queen Elizabeth National Park is known for boat trips on the Kazinga Channel, with hippos, buffalo and elephants along the banks, and for the tree-climbing lions of the Ishasha sector. Murchison Falls National Park is where the Nile forces its way through a narrow gorge, with game drives and boat trips below the falls. Between the parks are green hills, tea plantations and crater lakes such as Lake Bunyonyi. Uganda is easy to combine with a Tanzania or Kenya safari, adding gorillas and chimpanzees to a trip focused on the plains."
+  ],
+  "experiences": [
+   [
+    "Gorilla trekking",
+    "One hour with a mountain gorilla family in Bwindi."
+   ],
+   [
+    "Chimpanzee tracking",
+    "Follow habituated chimps in Kibale Forest."
+   ],
+   [
+    "Kazinga Channel",
+    "Boat trip past hippos, buffalo and elephants."
+   ],
+   [
+    "Murchison Falls",
+    "Boat trip to the foot of the falls."
+   ],
+   [
+    "Lake Bunyonyi",
+    "Rest days by a calm, island-dotted lake."
+   ],
+   [
+    "Community visits",
+    "Villages and projects around Bwindi."
+   ]
+  ],
+  "faqs": [
+   [
+    "How fit do I need to be for gorilla trekking?",
+    "Treks can take from one to several hours on steep, muddy slopes. A reasonable level of fitness helps, and porters can carry your bag."
+   ],
+   [
+    "How far ahead should I book permits?",
+    "Permits are limited and sell out, especially from June to September. Book several months ahead."
+   ],
+   [
+    "Do I need a visa?",
+    "Most visitors need a visa, available online. The East Africa Tourist Visa covers Uganda, Kenya and Rwanda on one visa."
+   ],
+   [
+    "Do I need a yellow fever vaccination?",
+    "Yes. Uganda requires proof of yellow fever vaccination for entry. Speak to a travel clinic about malaria prevention too."
+   ],
+   [
+    "Can I combine Uganda with Tanzania?",
+    "Yes. Flights connect Entebbe with Kilimanjaro and Dar es Salaam, making it easy to add gorillas to a Tanzania safari."
+   ]
+  ]
+ },
+ "rwanda": {
+  "slug": "rwanda",
+  "kind": "country",
+  "name": "Rwanda",
+  "country": "Rwanda",
+  "region": "East Africa",
+  "image": "1786795468102-84cd1ac41cd8",
+  "teaser": "gorilla trekking in Volcanoes National Park, chimpanzees in Nyungwe, Big Five in Akagera and Lake Kivu, with the best months to visit.",
+  "intro": [
+   "Rwanda, the Land of a Thousand Hills, is small, green and easy to travel. Its most famous attraction is gorilla trekking in Volcanoes National Park, on the slopes of the Virunga volcanoes, where Dian Fossey studied mountain gorillas. The park is only about three hours’ drive from Kigali.",
+   "Rwanda has invested heavily in conservation and high-quality, low-volume tourism. Akagera National Park in the east is now a Big Five park after lions and rhinos were reintroduced, and Nyungwe Forest in the south-west has chimpanzees, colobus monkeys and a canopy walkway above the trees. Lake Kivu offers relaxed days by the water between treks. Kigali is clean, safe and well connected by air, and Rwanda combines easily with a Tanzania or Kenya safari for travellers who want to add gorillas to their trip."
+  ],
+  "experiences": [
+   [
+    "Gorilla trekking",
+    "One hour with a mountain gorilla family."
+   ],
+   [
+    "Golden monkeys",
+    "Track these rare monkeys in the bamboo."
+   ],
+   [
+    "Dian Fossey’s grave",
+    "A hike to the Karisoke research site."
+   ],
+   [
+    "Nyungwe canopy walk",
+    "A suspension bridge above the forest."
+   ],
+   [
+    "Akagera game drives",
+    "Savanna wildlife, including lion and rhino."
+   ],
+   [
+    "Kigali",
+    "Markets, art galleries and the Genocide Memorial."
+   ]
+  ],
+  "faqs": [
+   [
+    "How far is Volcanoes National Park from Kigali?",
+    "About two and a half to three hours by road, so a gorilla trek is possible on a short trip."
+   ],
+   [
+    "How far ahead should I book gorilla permits?",
+    "Several months ahead, especially for June to September. Permits are limited each day."
+   ],
+   [
+    "Do I need a visa?",
+    "Many nationalities can get a visa on arrival or online. The East Africa Tourist Visa also covers Kenya and Uganda."
+   ],
+   [
+    "Is Rwanda safe?",
+    "Rwanda is known as one of the safest and cleanest countries in Africa. Follow normal travel precautions."
+   ],
+   [
+    "Can I see the Big Five in Rwanda?",
+    "Yes, in Akagera National Park, where lions and rhinos have been reintroduced."
+   ]
+  ]
+ }
+}

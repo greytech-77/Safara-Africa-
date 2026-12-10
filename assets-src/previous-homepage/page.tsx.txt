@@ -1,0 +1,225 @@
+import Image from "next/image";
+import fs from "node:fs";
+import path from "node:path";
+import Link from "next/link";
+import Reveal from "@/components/Reveal";
+import HomeHero from "@/components/HomeHero";
+import FadeSlideshow from "@/components/FadeSlideshow";
+import LodgeTabs from "@/components/LodgeTabs";
+import TeamCard from "@/components/TeamCard";
+import { teamMembers, hasPhoto } from "@/content/team";
+import SectionHead from "@/components/SectionHead";
+import TourCard from "@/components/TourCard";
+import { img, site } from "@/content/site";
+import { featuredTours } from "@/content/tours";
+import { getDestination } from "@/content/destinations";
+import { travelStyles } from "@/content/styles";
+import { lodges, lodgeImg } from "@/content/lodges";
+import { articles, fmtDate } from "@/content/journal";
+
+const tiles = ["serengeti", "ngorongoro", "kilimanjaro", "zanzibar", "tarangire", "nyerere", "ruaha", "uganda"].map((s) => getDestination(s)!);
+
+// small picture in the intro: cross-fades through these
+const introSlides = [
+  { src: img("1631646109248-a7264aae1790", 800), alt: "A giraffe with a mountain behind" },
+  ...["tarangire", "ngorongoro", "kilimanjaro", "zanzibar"].map((s) => {
+    const d = getDestination(s)!;
+    return { src: img(d.image, 800), alt: d.name };
+  }),
+];
+
+// "Why book with us": hand-drawn ink illustrations in public/images/why-book/. A missing file is simply left out.
+const why = [
+  { art: "local-experts", alt: "Ink drawing of two Safara consultants smiling over a map of Tanzania, with Kilimanjaro behind them", t: "Local experts", d: "Plan directly with our team in Arusha, the people who run your trip, not a call centre on another continent." },
+  { art: "tailor-made", alt: "Ink drawing of an open travel journal with a hand-sketched route across the savanna, a fountain pen, a compass, sunglasses and an elephant photograph", t: "Truly tailor-made", d: "We get to know you first, then build the route around your dates, pace, budget and the moments you care about." },
+  { art: "professional-guides", alt: "Ink drawing of a safari guide beside an open game-drive vehicle, pointing towards a giraffe under an acacia tree", t: "Professional guides", d: "Licensed guides who read the land, the light and the wildlife, and turn each game drive into a story." },
+  { art: "hand-picked-camps", alt: "Ink drawing of a safari tent on a wooden deck under an acacia tree, with two director’s chairs, drinks and a lantern", t: "Hand-picked camps", d: "From simple bush camps to the finest lodges, places we know first-hand and match to how you travel." },
+  { art: "with-you-every-step", alt: "Ink drawing of a hand holding a phone with a chat open, beside a leather travel bag, a passport with a boarding pass and binoculars", t: "With you every step", d: "One consultant from your first message to your flight home, and our team a WhatsApp away on the road." },
+  { art: "travel-that-gives-back", alt: "Ink drawing for travel that gives back", t: "Travel that gives back", d: "We favour partners that support conservation and local communities, so your trip helps protect what you came to see." },
+].map((w) => {
+  // .webp = ink drawing on a transparent background (shows the section colour); .png = original drawing
+  const file = (ext: string) => fs.existsSync(path.join(process.cwd(), "public/images/why-book", `${w.art}.${ext}`));
+  return { ...w, ready: file("webp"), raw: file("png") };
+});
+
+// First frame of the hero video (public/videos/hero-safari.mp4), shown until the video can play
+const HERO = fs.existsSync(path.join(process.cwd(), "public/images/hero/hero-safari-poster.jpg")) ? "/images/hero/hero-safari-poster.jpg" : img("1782070584433-1f75fbe90aca", 2400);
+
+export default function Home() {
+  return (
+    <>
+      <HomeHero poster={HERO} />
+
+      {/* INTRO */}
+      <section className="bg-cream pb-14 pt-24 lg:flex lg:min-h-[calc(100svh-101px)] lg:items-center lg:py-10">
+        <div className="mx-auto grid w-full max-w-[2200px] items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:px-[5%] xl:gap-24">
+          <Reveal className="lg:col-span-6">
+            <h2 className="h-display text-4xl sm:text-6xl">Africa moves to an <span className="hand text-black">older rhythm</span>. Come and hear it.</h2>
+            <p className="mt-8 text-lg leading-8 text-ink/75">From the thunder of the Great Migration across golden plains to the hush of misty mountain forests where gorillas live, East Africa shows itself slowly, to those who take the time.</p>
+            <p className="mt-5 text-lg leading-8 text-ink/75">At {site.name}, we create private, unhurried safaris led by guides who read the land like an old friend. All you have to do is be there.</p>
+            <Link href="/about" className="link-underline mt-10 text-ink">Discover our story</Link>
+          </Reveal>
+          <Reveal className="relative lg:col-span-6" delay={150}>
+            {/* desktop: the photo takes its height from the screen so the whole section reads in one view */}
+            <div className="relative aspect-[4/5] w-full overflow-hidden lg:ml-auto lg:aspect-auto lg:h-[min(calc(100svh-240px),680px)] lg:min-h-[420px]">
+              <Image src={img("1787250230779-562abca4ddf5", 1400)} alt="A lone acacia tree on golden savanna" fill quality={85} sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            </div>
+            <div className="absolute -bottom-10 left-0 hidden aspect-square w-[42%] overflow-hidden border-[10px] border-cream lg:block">
+              <FadeSlideshow sizes="20vw" slides={introSlides} />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FEATURED JOURNEYS */}
+      <section className="bg-white pb-6 pt-14 lg:pb-8 lg:pt-20">
+        <div className="container-x">
+          {/* intro: heading and one line */}
+          <div className="mx-auto mb-14 max-w-[860px] text-center">
+            <h2 className="h-display text-4xl text-ink sm:text-5xl">Begin with a journey, make it <span className="hand">your own</span></h2>
+            <p className="mt-5 text-lg leading-8 text-ink/75">
+              From river crossings in the Serengeti to slow evenings on Zanzibar, choose a journey below and our team in Arusha will tailor every day of it.
+            </p>
+          </div>
+          <div className="grid gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+            {featuredTours.slice(0, 6).map((t, i) => (
+              <Reveal off key={t.slug} delay={(i % 3) * 120}><TourCard tour={t} /></Reveal>
+            ))}
+          </div>
+          <div className="mt-14 flex justify-end">
+            <Link href="/tours" className="link-underline text-ink">View all journeys</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* DESTINATION TILES */}
+      <section className="bg-white py-8 lg:py-10">
+        <div className="container-x">
+          <SectionHead reveal={false} title={<>Explore <span className="hand">authentic</span> destinations</>} />
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {tiles.map((d, i) => (
+              <Reveal off key={d.slug} delay={(i % 4) * 90} className={i === 0 || i === 5 ? "lg:col-span-2 lg:row-span-2" : ""}>
+                <Link href={`/destinations/${d.slug}`} className="group relative block h-full min-h-[240px] overflow-hidden sm:min-h-[300px]">
+                  <Image src={img(d.image, 1400)} alt={d.name} fill quality={85} sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
+                    <p className="text-[10px] uppercase tracking-[0.25em] text-white/75">{d.region}</p>
+                    <h3 className="mt-1 font-serif text-2xl sm:text-4xl">{d.name}</h3>
+                    <p className="mt-2 max-h-0 overflow-hidden text-sm text-white/85 opacity-0 transition-all duration-500 group-hover:max-h-20 group-hover:opacity-100">{d.teaser}</p>                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-14 flex justify-end">
+            <Link href="/destinations" className="link-underline text-ink">All destinations</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY US: editorial section with ink illustrations on warm cream */}
+      <section aria-labelledby="why-title" className="bg-cream pb-12 pt-14 lg:pb-14 lg:pt-16">
+        <div className="container-x">
+          <div className="mx-auto mb-10 max-w-3xl text-center">
+            <h2 id="why-title" className="font-serif text-[32px] font-normal leading-tight text-[#333333] md:text-[44px]">Why <span className="hand">Safara</span>?</h2>
+          </div>
+          <ul className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {why.map((w, i) => (
+              <Reveal off as="li" key={w.t} delay={(i % 3) * 100} className="flex flex-col items-center text-center">
+                {w.ready ? (
+                  <Image src={`/images/why-book/${w.art}.webp`} alt={w.alt} width={640} height={482} unoptimized className="mb-4 h-auto w-[200px] md:w-[240px]" />
+                ) : w.raw ? (
+                  <Image src={`/images/why-book/${w.art}.png`} alt={w.alt} width={1200} height={904} sizes="(min-width:768px) 240px, 200px" className="mb-4 h-auto w-[200px] mix-blend-multiply md:w-[240px]" />
+                ) : (
+                  // keeps headings in line on wider screens until the drawing is added
+                  <div aria-hidden className="mb-4 hidden aspect-[1200/904] w-[240px] sm:block" />
+                )}
+                <h3 className="font-serif text-[26px] font-normal leading-tight text-[#333333]">{w.t}</h3>
+                <p className="mt-3 max-w-[340px] text-[16px] leading-[1.7] text-[#4A4F57]">{w.d}</p>
+              </Reveal>
+            ))}
+          </ul>
+          <div className="mt-10 text-center">
+            <Link href="/contact" className="inline-flex h-12 items-center rounded-[6px] border border-accent bg-accent px-8 text-[16px] font-normal text-white transition-colors duration-[250ms] ease-in-out hover:border-ochre-dark hover:bg-ochre-dark">Plan your journey</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* MEET THE TEAM */}
+      <section aria-labelledby="team-title" className="bg-white pb-24 pt-12 lg:pt-14">
+        <div className="container-x">
+          <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 id="team-title" className="font-serif text-[34px] font-normal leading-tight text-[#333333] md:text-[48px]">The people who <span className="hand">make</span> your safari</h2>
+            </div>
+            <Link href="/team" className="group inline-flex items-center gap-1.5 self-start text-[15px] font-medium text-[#B8914F] hover:underline hover:underline-offset-4 md:self-auto">
+              Meet the team <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none">→</span>
+            </Link>
+          </div>
+          {/* phones: swipeable row showing about 1.2 cards; tablet 2 columns; desktop 4 */}
+          <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 lg:grid-cols-4">
+            {teamMembers.map((m, i) => (
+              <Reveal off as="li" key={m.slug} delay={i * 100} className="w-[78%] shrink-0 snap-start md:w-auto">
+                <TeamCard m={m} photo={hasPhoto(m)} href={`/team#${m.slug}`} />
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* TRAVEL STYLES: fixed background photo, cards scroll over it */}
+      <section className="fixed-bg relative isolate py-24 lg:py-32" style={{ backgroundImage: `url(${img("1538209647246-bb82d2e4b372", 2400)})` }}>
+        <div aria-hidden className="absolute inset-0 -z-10 bg-navy/60" />
+        <div className="container-x">
+          <SectionHead reveal={false} light title={<>Ways to <span className="hand">travel</span></>} intro="Blend them as you like." />
+        </div>
+        <div className="container-x no-scrollbar flex snap-x scroll-px-5 gap-5 overflow-x-auto pb-6 sm:scroll-px-8 lg:scroll-px-12">
+          {travelStyles.map((s) => (
+            <Link key={s.slug} href={`/travel-styles/${s.slug}`} className="group relative block aspect-[3/4] w-[78vw] shrink-0 snap-start overflow-hidden shadow-[0_18px_40px_rgba(0,0,0,0.35)] ring-1 ring-white/15 transition-transform duration-500 hover:-translate-y-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-[360px]">
+              <Image src={img(s.image, 1400)} alt={s.name} fill quality={85} sizes="(min-width:640px) 720px, 150vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-7 text-white">
+                <h3 className="font-serif text-3xl">{s.name}</h3>
+                <p className="mt-2 text-white/80">{s.short}</p>
+                <span className="mt-4 inline-block text-[11px] uppercase tracking-[0.22em] text-ochre">Discover more</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* LODGES: country tabs, four lodges per country */}
+      <LodgeTabs
+        title={<><span className="hand">Handpicked</span> camps and lodges</>}
+        intro="Intimate tented camps and lodges we know personally, chosen for their setting, service and soul."
+        countries={["Tanzania", "Kenya", "Uganda", "Rwanda"].map((c) => ({
+          name: c,
+          lodges: lodges.filter((l) => l.country === c).map((l) => ({ name: l.name, slug: l.slug, location: l.area, image: lodgeImg(l.image, 900) })),
+        }))}
+      />
+
+      {/* JOURNAL */}
+      <section className="bg-white py-24 lg:py-32">
+        <div className="container-x">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead reveal={false} title={<><span className="hand">Stories</span> and safari advice</>} />
+            <Link href="/journal" className="link-underline mb-12 text-ink">All articles</Link>
+          </div>
+          <div className="grid gap-10 md:grid-cols-3">
+            {articles.slice(0, 3).map((a, i) => (
+              <Reveal off key={a.slug} delay={i * 120}>
+                <Link href={`/journal/${a.slug}`} className="group block">
+                  <div className="relative aspect-[3/2] overflow-hidden"><Image src={a.image} alt="" fill quality={85} sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" /></div>
+                  <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-stone">{fmtDate(a.date)}</p>
+                  <h3 className="mt-2 font-serif text-[26px] font-bold leading-snug text-ink group-hover:text-ochre">{a.title}</h3>
+                  <p className="mt-3 leading-7 text-ink/70">{a.excerpt}</p>
+                  <span className="mt-4 inline-block text-[11px] uppercase tracking-[0.22em] text-ochre">Read entry →</span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+    </>
+  );
+}
