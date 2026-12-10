@@ -138,3 +138,15 @@ Lodge page details live in `src/content/lodge-details.ts` (all optional; empty s
 ## Lodge placeholders (do not publish while these show)
 - Gibb’s Farm: number of cottages; room names, descriptions and features; gallery captions marked [PLACEHOLDER] (coffee, cottage, walks); the afternoon activity; all driving times; children, meals (board basis), Wi-Fi and accessibility; “our tip”; nights we suggest (TO CHECK).
 - Overview: check every lodge’s one-line description (the existing summaries are used), and the three “How we choose” texts, especially “Good for the land”.
+
+## Habibi in Serengeti (/habibi-in-serengeti and /ar/habibi-in-serengeti)
+
+| Section | Slot | Using now | Wanted |
+|---|---|---|---|
+| Hero | Full-bleed photo | Safari vehicles among wildebeest herds | A Gulf family on a private game drive, elephants close by, golden light |
+| A day built around the five prayers | Photo | Sunrise over a lodge garden (Legendary Lodge) | A prayer mat on a lodge deck at sunrise |
+| Zanzibar, a familiar welcome | Photo | Boats off a white beach | A carved Stone Town door and a minaret |
+| Meet your guides | Portraits 200×260 + greeting videos with Arabic and English captions | Section hidden (no confirmed guides yet) | One portrait and one short video per Arabic-speaking guide |
+| Lodges we have checked for you | 3 lodge photos | Section hidden (no lodge has confirmed in writing yet) | Set `habibi: { confirmed: true, features }` in src/content/lodge-details.ts |
+| Share images | 1200×630, one per language | Generated: photo + "Habibi in Serengeti" in English only (the generator cannot join Arabic letters) | Designed images with the Arabic mark «حبيبي في سيرينغيتي» |
+| Packages | 72×56 thumbnails | Tour photos; honeymoon uses the candlelit pool table | Optional: one photo chosen per package |

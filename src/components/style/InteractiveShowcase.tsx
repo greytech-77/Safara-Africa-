@@ -90,7 +90,9 @@ export default function InteractiveShowcase({
   };
 
   const onKey = (e: React.KeyboardEvent) => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    // left and right swap in right-to-left layouts (Arabic), so "next" always follows the reading direction
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const step = { ArrowRight: rtl ? -1 : 1, ArrowDown: 1, ArrowLeft: rtl ? 1 : -1, ArrowUp: -1 }[e.key];
     let k: number | undefined = step !== undefined ? sel + step : undefined;
     if (e.key === "Home") k = 0;
     if (e.key === "End") k = n - 1;

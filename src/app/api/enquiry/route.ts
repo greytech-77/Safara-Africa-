@@ -18,7 +18,13 @@ const FIELDS: [string, string, number][] = [
   ["Name", "name", 120], ["Email", "email", 254], ["Phone / WhatsApp", "phone", 40], ["Country", "country", 80],
   ["Destination", "destination", 40], ["Journey", "trip", 160], ["Preferred start date", "startDate", 20], ["Number of days", "days", 10],
   ["Travellers", "travellers", 120], ["Travel style", "style", 40], ["Budget per person (excl. flights)", "budget", 20], ["What they would love to see", "message", 4000],
+  // tags sent by the Habibi in Serengeti page, so the team knows to reply in Arabic
+  ["Source", "source", 40], ["Page language", "language", 5], ["Package", "package", 60], ["Currency", "currency", 5],
+  ["Travel month", "travelMonth", 20], ["Reply in", "replyLanguage", 20],
 ];
+const SOURCES = ["habibi-in-serengeti"];
+const LANGS = ["en", "ar"];
+const CURRENCIES = ["USD", "SAR", "AED", "QAR"];
 
 // Simple in-memory rate limit: 5 enquiries per IP per 10 minutes (per server instance).
 const WINDOW = 10 * 60 * 1000;
@@ -53,6 +59,11 @@ export async function POST(req: Request) {
   if (data.days && !/^\d{1,3}$/.test(data.days)) data.days = "";
   if (data.startDate && !/^\d{4}-\d{2}-\d{2}$/.test(data.startDate)) data.startDate = "";
 
+  if (data.source && !SOURCES.includes(data.source)) data.source = "";
+  if (data.language && !LANGS.includes(data.language)) data.language = "";
+  if (data.currency && !CURRENCIES.includes(data.currency)) data.currency = "";
+  if (data.package && !/^[a-z0-9-]+$/.test(data.package)) data.package = "";
+
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
   if (limited(ip)) return NextResponse.json({ ok: false, error: "Too many enquiries. Please try again in a few minutes." }, { status: 429 });
 
@@ -76,7 +87,7 @@ export async function POST(req: Request) {
       from: process.env.ENQUIRY_FROM ?? "Safara Website <onboarding@resend.dev>",
       to: [process.env.ENQUIRY_TO_EMAIL ?? process.env.ENQUIRY_TO ?? site.email],
       reply_to: data.email,
-      subject: `Website enquiry: ${data.trip || data.destination || "tailor-made trip"} – ${data.name}`,
+      subject: `${data.source === "habibi-in-serengeti" ? `[Habibi${data.replyLanguage === "Arabic" ? " · reply in Arabic" : ""}] ` : ""}Website enquiry: ${data.trip || data.destination || "tailor-made trip"} – ${data.name}`,
       text,
       html,
     }),

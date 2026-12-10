@@ -1,0 +1,92 @@
+{
+ "private-luxury": {
+  "intro": "A private safari is planned around your party alone: your own guide and vehicle, small camps chosen for their location and privacy, and a pace you set each day.",
+  "points": [
+   [
+    "Your own guide",
+    "One guide for the whole safari, who gets to know how you like to travel."
+   ],
+   [
+    "Camps in the right place",
+    "Small, high-end camps placed where the wildlife is in the month you travel."
+   ],
+   [
+    "Light-aircraft flights",
+    "Fly between parks to spend your days on game drives, not on the road."
+   ]
+  ],
+  "image": "1782070584433-1f75fbe90aca"
+ },
+ "family-safaris": {
+  "intro": "Travelling privately means the day can bend around children: shorter drives, breaks when needed and a guide who makes wildlife come alive for every age.",
+  "points": [
+   [
+    "Your own vehicle",
+    "Stop when you want, for as long as you want."
+   ],
+   [
+    "Family-friendly camps",
+    "Family tents, pools and activities for younger travellers."
+   ],
+   [
+    "Varied days",
+    "Crater, plains, Maasai villages and the beach keep every day different."
+   ]
+  ],
+  "image": "1710077539513-6d0b9cf273e2"
+ },
+ "fly-in-safaris": {
+  "intro": "Tanzania’s parks are far apart. Scheduled bush flights link the Serengeti, the southern parks and Zanzibar, turning long drives into short, scenic flights.",
+  "points": [
+   [
+    "More time on safari",
+    "A one-hour flight replaces a full day on the road."
+   ],
+   [
+    "North and south in one trip",
+    "Combine the Serengeti with remote Ruaha, then fly to the beach."
+   ],
+   [
+    "Easy beach extensions",
+    "Airstrips connect directly with Zanzibar for a few days by the sea."
+   ]
+  ],
+  "image": "1707410436217-9ac6188cd762"
+ },
+ "honeymoons": {
+  "intro": "A Tanzania honeymoon pairs the drama of safari with the calm of the Indian Ocean: balloon flights and bush dinners, then quiet beaches and dhow cruises at sunset.",
+  "points": [
+   [
+    "Privacy first",
+    "Secluded tents and private activities at every stop."
+   ],
+   [
+    "Moments to remember",
+    "Balloon flights, sundowners on a kopje and dinners under the stars."
+   ],
+   [
+    "Safari and beach",
+    "End with time to rest on Zanzibar’s white-sand coast."
+   ]
+  ],
+  "image": "1621583628955-42fbc37bf424"
+ },
+ "kilimanjaro-climbs": {
+  "intro": "Kilimanjaro needs no technical skills, but it does need time to acclimatise. We plan routes with enough days on the mountain and experienced crews who know it well.",
+  "points": [
+   [
+    "Routes with good success rates",
+    "Machame and Lemosho give time to climb high and sleep low."
+   ],
+   [
+    "Experienced crews",
+    "Qualified guides, fair pay for porters and daily health checks."
+   ],
+   [
+    "Safari afterwards",
+    "Recover on a safari or on Zanzibar once you are down."
+   ]
+  ],
+  "image": "1631646109248-a7264aae1790"
+ }
+}

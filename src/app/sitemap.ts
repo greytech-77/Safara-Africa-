@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     page("/", 1),
+    page("/habibi-in-serengeti", 0.8),
     ...["/tours", "/destinations", "/lodges", "/about", "/team", "/contact", "/faqs"].map((p) => page(p, 0.8)),
     page("/journal", 0.9, latest),
     ...CATEGORIES.filter((c) => posts.some((p) => p.category === c)).map((c) => {

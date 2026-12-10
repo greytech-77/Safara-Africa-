@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Final step of the Habibi build: one root layout per language.
+#   src/app/(site)/...  English site (all existing routes, unchanged URLs), <html lang="en" dir="ltr">
+#   src/app/(ar)/ar/... Arabic pages, <html lang="ar" dir="rtl">
+# Needs the dev server stopped first (it locks the route folders on Windows).
+# Moves everything or nothing: if any move fails, the ones already done are put back.
+set -u
+APP="c:/Users/kalon/Downloads/SAFARA NEW/src/app"
+STAGE="C:/Users/kalon/AppData/Local/Temp/claude/d90c7a375056b609/9ce68541-f374-4621-9347-1e3142b66658/scratchpad/stage"
+ITEMS=(about contact destinations faqs habibi-in-serengeti journal lodges privacy team terms tours travel-styles page.tsx not-found.tsx layout.tsx)
+
+cd "$APP" || exit 1
+[ -e "(site)" ] && { echo "(site) already exists, stopping"; exit 1; }
+mkdir "(site)"
+done_items=()
+for d in "${ITEMS[@]}"; do
+  if mv "$d" "(site)/$d"; then done_items+=("$d"); else
+    echo "FAILED to move $d, putting everything back"
+    for b in "${done_items[@]}"; do mv "(site)/$b" "$b"; done
+    rmdir "(site)"
+    exit 1
+  fi
+done
+
+# the English layout now sits one folder deeper
+sed -i 's#import "./globals.css";#import "../globals.css";#' "(site)/layout.tsx"
+mkdir -p "(site)/[...missing]"
+cp "$STAGE/site-group/[...missing]/page.tsx" "(site)/[...missing]/page.tsx"
+
+# Arabic group
+mkdir -p "(ar)"
+cp -r "$STAGE/ar-group/." "(ar)/"
+echo "moved:"; ls "(site)"; find "(ar)" -type f

@@ -4,6 +4,9 @@
 
 export type LodgePhoto = { image: string; alt: string };
 export type LodgeDetails = {
+  // Habibi in Serengeti: set confirmed to true only once the lodge has confirmed halal meals, privacy and
+  // alcohol-free stays in writing. Features are short lines in both languages, e.g. { en: "Halal kitchen", ar: "مطبخ حلال" }.
+  habibi?: { confirmed: boolean; features: { en: string; ar: string }[] };
   tagline?: string;
   style?: string;
   roomsSummary?: string;

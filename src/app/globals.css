@@ -298,3 +298,16 @@ body {
 /* Travel-style pages: the private luxury page uses the darkest footer */
 body:has([data-style-page="private-luxury"]) .ftr { --ftr-bg: #0f0c09; }
 body:has([data-style-page="private-luxury"]) { background: #17130f; }
+
+/* ARABIC (RTL)
+   Amiri for headings, IBM Plex Sans Arabic for text (fonts set per language in src/lib/fonts*.ts).
+   Arabic is never letter-spaced, uppercased or set in italics; English words inside Arabic text carry lang="en"
+   (and dir="ltr") so these rules leave them alone. Unlayered, so they win over the utility classes. */
+html:lang(ar) {
+  --font-serif: var(--font-amiri), "Amiri", Georgia, serif;
+  --font-sans: var(--font-plex-arabic), system-ui, sans-serif;
+}
+:lang(ar) { letter-spacing: normal; text-transform: none; font-style: normal; }
+:lang(ar) :is(h1, h2, h3) { font-weight: 700; line-height: 1.35; }
+/* the second line of a two-line heading: regular Amiri, same colour as the first line (no handwritten script) */
+.script-line:lang(ar) { font-family: var(--font-serif); font-size: 1em; font-weight: 400; line-height: 1.35; }

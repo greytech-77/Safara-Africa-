@@ -61,6 +61,7 @@ export default function Footer() {
             <h2 className="ftr__heading">Travel styles</h2>
             <ul className="ftr__links">
               {travelStyles.map((s) => <li key={s.slug}><Link href={`/travel-styles/${s.slug}`}>{s.name}</Link></li>)}
+              <li><Link href="/habibi-in-serengeti">Habibi in Serengeti</Link></li>
               <li><Link href="/tours">View all journeys</Link></li>
             </ul>
           </nav>

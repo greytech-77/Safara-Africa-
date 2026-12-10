@@ -8,6 +8,7 @@ import SectionHeading from "@/components/home/SectionHeading";
 import Carousel, { type CarouselItem } from "@/components/home/Carousel";
 import Inspiration, { type Mood } from "@/components/home/Inspiration";
 import DestinationTiles from "@/components/home/DestinationTiles";
+import { HABIBI } from "@/content/habibi";
 import { img, site } from "@/content/site";
 import { tours, usd } from "@/content/tours";
 import { getDestination } from "@/content/destinations";
@@ -45,6 +46,7 @@ const moods: Mood[] = [
   { pill: "Fly-in", line: "Link the parks and the coast by light aircraft.", image: img("1707410436217-9ac6188cd762", 1400), alt: "A hot-air balloon above acacia trees on the plains", href: "/travel-styles/fly-in-safaris" },
   { pill: "Group", line: "Friends, families and clubs on one private safari.", image: img("1507088164404-020d1e905959", 1400), alt: "A pride of lionesses walking together through dry grass", href: "/travel-styles/group-safaris" },
   { pill: "Zanzibar", line: "Stone Town, spice farms and white-sand beaches.", image: img("1575999502951-4ab25b5ca889", 1400), alt: "Turquoise water and a white-sand beach on Zanzibar", href: "/destinations/zanzibar" },
+  { pill: "Habibi in Serengeti", line: "Arabic-speaking guides, halal meals and prayer times respected.", image: HABIBI.hero.image, alt: "Safari vehicles among wildebeest herds on the Serengeti plains", href: "/habibi-in-serengeti" },
 ];
 
 // 3.7 Destination mosaic
