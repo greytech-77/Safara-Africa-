@@ -1,9 +1,5 @@
 # Safara Africa Expeditions website (Next.js)
 
-Design inspired by the layout and feel of vayaadventures.com, destinations like gie.co.tz, and all the
-content from the existing Safara site (27 journeys with day-by-day plans, 38 parks/islands/mountains/countries,
-16 lodges, journal, FAQs, booking terms and privacy).
-
 ## Run it
     npm install
     npm run dev        # http://localhost:3000
