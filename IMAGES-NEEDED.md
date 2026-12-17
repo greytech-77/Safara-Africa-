@@ -18,7 +18,7 @@ The homepage uses the best photos already in the project. These slots would be b
 | Before you travel | Insurance | Acacias and Kilimanjaro | Airport arrivals |
 | Before you travel | What is included | Vehicles among wildebeest | Safari vehicle at sunrise |
 | Closing call to action | Background | Sunset over the savanna | Campfire under the stars |
-| Who we are | Founder portrait | [PLACEHOLDER] block | Founder portrait, 560px tall |
+| Our story | Founder portrait | Not shown until added in `src/content/site.ts` | Founder portrait, portrait shape, 1200px tall |
 
 The slot definitions are in `src/app/page.tsx` (the `moods`, `tiles` and `faqCards` lists and the section markup).
 
@@ -76,15 +76,18 @@ The month guide reuses these photos (one for the dry/best months, one for the ra
 | Country | Slot | Using now | Wanted |
 |---|---|---|---|
 | Tanzania | Hero | Kilimanjaro above the plains | Kilimanjaro with elephants |
-| Tanzania | Region: Northern circuit | Lionesses | Ngorongoro from the rim |
+| Tanzania | Region: Northern circuit | Ngorongoro from the rim (done) | — |
 | Tanzania | Region: Southern circuit | Nyerere river photo | Boat safari on the Rufiji |
 | Tanzania | Region: Coast & islands | Zanzibar beach | Dhow off Nungwi |
 | Tanzania | Region: Mountains | Acacias and Kilimanjaro | Kilimanjaro above the clouds |
 | Tanzania | Region: Western Tanzania | Chimpanzee (Uganda tour photo) | Chimpanzee at Mahale |
-| Tanzania | Reasons: Climb Kilimanjaro | Kilimanjaro snow cap | Uhuru Peak |
+| Tanzania | Reasons: Climb Kilimanjaro | Uhuru Peak sign (done) | — |
 | Tanzania | Reasons: Ngorongoro | Lionesses | Crater floor |
 | Tanzania | People and culture | [PLACEHOLDER] block | Maasai elders at a boma, with the community's consent |
 | Tanzania | Closing call to action | Country photo (migration) | Dhow at sunset |
+| Rwanda | Hero | Gorilla mother and baby, Volcanoes NP (was an aerial of Kigali) | Volcanoes in mist |
+| Rwanda | Card, tile and closing photo | Lake Kivu hills (also the Lake Kivu card) | Volcanoes in mist |
+| All countries | Hero sharpness | Stock photos are 2000px wide, soft on large and retina screens | Originals at least 3000px wide |
 | Kenya, Uganda, Rwanda | Continue tiles | Each country's photo | Maasai Mara sunset; gorilla in Bwindi; volcanoes in mist |
 
 # Travel-style pages (/travel-styles/…)
@@ -123,20 +126,15 @@ Lodge page details live in `src/content/lodge-details.ts` (all optional; empty s
 
 | Lodge | Slot | Using now | Wanted |
 |---|---|---|---|
-| Gibb’s Farm | Hero and gallery 01 | The lodge’s own garden photo (the only real one) | Veranda at golden hour |
-| Gibb’s Farm | Gallery 02 “Coffee grown here” | **Stand-in:** gardens at Legendary Lodge, Arusha | Coffee fields |
-| Gibb’s Farm | Gallery 03 “Your cottage” and room “Farm cottage” | **Stand-in:** a room at Arusha Coffee Lodge | Cottage interior with the fire lit |
-| Gibb’s Farm | Room “Family cottage” | **Stand-in:** a suite at Arusha Coffee Lodge | One photo per room type |
-| Gibb’s Farm | Gallery 04 “From the garden” | **Stand-in:** a lawn at Legendary Lodge | Garden lunch |
-| Gibb’s Farm | Gallery 05 “Walks and quiet corners” | **Stand-in:** the crater from the rim | Forest walk |
-| Gibb’s Farm | Gallery 06 “Highland evenings” | **Stand-in:** another lodge at dusk | The lawn at night |
+| Gibb’s Farm | Hero | The lodge’s own garden photo (the only real one) | Veranda at golden hour |
 | Gibb’s Farm | A day here (5 moments) | Reuses the photos above | One photo per moment |
 | Tarangire Treetops, Four Seasons Serengeti | Photo row and lightbox | Real photos already in the project | More from the media kits |
 | All other lodges | Hero only | One photo each (most from `public/images/lodges/placeholders/`) | Media kits: rooms, gallery, day moments |
 | Overview | “Can’t decide?” photo | Campfire at Tarangire Treetops | — |
 
-## Lodge placeholders (do not publish while these show)
-- Gibb’s Farm: number of cottages; room names, descriptions and features; gallery captions marked [PLACEHOLDER] (coffee, cottage, walks); the afternoon activity; all driving times; children, meals (board basis), Wi-Fi and accessibility; “our tip”; nights we suggest (TO CHECK).
+## Lodge facts to collect
+- Gibb’s Farm: the page shows only its garden photo and confirmed text. Ask the lodge for rooms, gallery photos, driving times, children, Wi-Fi and accessibility, then add them to `lodge-details.ts`.
+- &Beyond Ngorongoro Crater Lodge: the old photo was of another lodge, so the page shows crater wildlife until you have the lodge’s own photo.
 - Overview: check every lodge’s one-line description (the existing summaries are used), and the three “How we choose” texts, especially “Good for the land”.
 
 ## Habibi in Serengeti (/habibi-in-serengeti and /ar/habibi-in-serengeti)
@@ -150,3 +148,16 @@ Lodge page details live in `src/content/lodge-details.ts` (all optional; empty s
 | Lodges we have checked for you | 3 lodge photos | Section hidden (no lodge has confirmed in writing yet) | Set `habibi: { confirmed: true, features }` in src/content/lodge-details.ts |
 | Share images | 1200×630, one per language | Generated: photo + "Habibi in Serengeti" in English only (the generator cannot join Arabic letters) | Designed images with the Arabic mark «حبيبي في سيرينغيتي» |
 | Packages | 72×56 thumbnails | Tour photos; honeymoon uses the candlelit pool table | Optional: one photo chosen per package |
+
+# Team page
+
+People and words are set in `src/content/team.ts`. A person without a portrait file is not shown on the live site.
+
+| Slot | Using now | Wanted |
+|---|---|---|
+| Top photo | **Stand-in:** sunrise over a lodge garden in Arusha | The whole team in the garden, landscape, at least 2400px wide |
+| Portraits | None yet, so the departments are hidden on the live site | One portrait per person, 4:5, about 1000×1250px, same light and background, saved as `public/images/team/<slug>.jpg` |
+
+Roles expected: Senior Safari Guide, Safari Guides, Mountain Guide; Travel Consultant, Sales Manager, Reservations Manager, Reservations Executive; Operations (Arusha), Marketing Manager, Brand and Content Lead.
+
+Words still needed from the business: the year Safara began, who founded it and why, and for each person their name, role, languages, year joined and a short quote.

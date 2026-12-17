@@ -1,5 +1,6 @@
 // Parks, mountains, islands and countries, from the existing Safara site (src/content/data/places.json).
 import data from "./data/places.json";
+import { publish } from "./site";
 import { destinationExtras, type DestinationExtras } from "./destination-extras";
 
 export type Place = DestinationExtras & {
@@ -32,7 +33,8 @@ export type Place = DestinationExtras & {
   experiences?: string[][];
 };
 
-// places.json plus the optional extras in destination-extras.ts
+// places.json plus the optional extras in destination-extras.ts, for the countries in `publish` (src/content/site.ts)
+const live = (p: Place) => publish.countries.includes(p.country);
 const raw: Record<string, Place> = Object.fromEntries(
   Object.entries(data as Record<string, Place>).map(([slug, p]) => [slug, { ...p, ...destinationExtras[slug] }]),
 );
@@ -52,7 +54,8 @@ const ORDER = ["serengeti", "ngorongoro", "tarangire", "lake-manyara", "arusha-n
   "uganda", "bwindi", "kibale", "queen-elizabeth", "murchison-falls", "lake-bunyonyi",
   "rwanda", "volcanoes", "nyungwe", "akagera", "lake-kivu"];
 
-export const destinations: Place[] = ORDER.filter((s) => raw[s]).map((s) => raw[s]);
-export const getDestination = (slug: string) => raw[slug];
+export const destinations: Place[] = ORDER.filter((s) => raw[s] && live(raw[s])).map((s) => raw[s]);
+export const getDestination = (slug: string): Place | undefined => (raw[slug] && live(raw[slug]) ? raw[slug] : undefined);
+export const isHeldDestination = (slug: string) => !!raw[slug] && !live(raw[slug]);
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const REGIONS = ["Northern Circuit", "Southern Circuit", "Western Tanzania", "Mountains", "Coast & islands"] as const;

@@ -14,7 +14,7 @@ const TXT = {
     name: "Full name", email: "Email", phone: "Phone / WhatsApp, with country code", country: "Country of residence", choose: "Choose…",
     adults: "Adults", children: "Children", month: "Travel month", notSure: "Not sure yet", pkg: "Package", noPkg: "Not sure yet / tailor-made",
     reply: "Reply in", arabic: "Arabic", english: "English", message: "Anything we should know?", send: "Send enquiry", sending: "Sending…",
-    errName: "Please enter your name.", errEmail: "Please enter a valid email address.", errForm: "We could not send your enquiry. Please try again or message us on WhatsApp.",
+    errName: "Please enter your name.", errEmail: "Please enter a valid email address.", errForm: "We could not send your enquiry. Please try again or email us.",
     done: "Thank you. Our team will reply within one working day.", required: "required",
     other: "Other country",
   },
@@ -120,11 +120,11 @@ export default function HabibiEnquiry({ locale, packages }: { locale: Locale; pa
   };
 
   if (state === "done")
-    return <p ref={doneRef} tabIndex={-1} role="status" className="rounded-[4px] bg-linen p-8 text-center font-serif text-[26px] text-ink outline-none">{t.done}</p>;
+    return <p ref={doneRef} tabIndex={-1} role="status" className="border border-line bg-white p-8 text-center font-serif text-[26px] text-ink outline-none">{t.done}</p>;
 
   const id = (k: string) => `${uid}-${k}`;
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5 rounded-[4px] bg-linen p-6 sm:grid-cols-2 sm:p-10">
+    <form onSubmit={submit} noValidate className="grid gap-5 border border-line bg-white p-6 sm:grid-cols-2 sm:p-10">
       <div className="sm:col-span-2">
         <h3 className="font-serif text-[30px] font-medium leading-tight text-ink">{t.title}</h3>
         <p className="mt-1 text-[16px] text-stone">{t.intro}</p>

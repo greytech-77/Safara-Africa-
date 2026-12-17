@@ -46,7 +46,7 @@ export default function ItineraryState({ it, tiers, defaultTier, children }: { i
   return <Ctx.Provider value={{ it, tiers, tier, setTier, adults, kids, setAdults, setKids }}>{children}</Ctx.Provider>;
 }
 
-// Live price for the current selection. Children use childFactor when the data has one.
+// Price for the current selection. Children use childFactor when the data has one.
 export function useQuote() {
   const { it, tier, adults, kids } = useItinerary();
   const group = adults + kids;
@@ -55,5 +55,5 @@ export function useQuote() {
   const total = pp === null ? null : pp * adults + (kids ? (childPP ?? 0) * kids : 0);
   const childOnRequest = kids > 0 && childPP === null;
   const summary = `${TIER_LABEL[tier]} level · ${adults} adult${adults > 1 ? "s" : ""}${kids ? ` + ${kids} child${kids > 1 ? "ren" : ""}` : ""}`;
-  return { pp, total, group, childOnRequest, summary, placeholder: !!it.placeholderPrices };
+  return { pp, total, group, childOnRequest, summary };
 }

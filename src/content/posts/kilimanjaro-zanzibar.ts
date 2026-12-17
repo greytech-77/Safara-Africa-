@@ -19,7 +19,7 @@ export const kiliZanzibarPosts: PostInput[] = [
     inShort: [
       "**No climbing skills needed:** Kilimanjaro is a long, high walk, not a technical climb.",
       "**The real challenge is altitude,** not fitness. More days on the mountain help most.",
-      "**Train for 8–12 weeks:** regular hiking, stairs and long walks in your boots.",
+      "**Train for 8-12 weeks:** regular hiking, stairs and long walks in your boots.",
       "**Go slowly:** \"pole pole\", slowly slowly, is the guides' first rule.",
     ],
     faqs: [
@@ -47,9 +47,9 @@ export const kiliZanzibarPosts: PostInput[] = [
       { tour: "kilimanjaro-machame-7-days" },
       { h2: "A simple 12-week training plan" },
       { table: { head: ["Weeks", "Focus", "What to do"], rows: [
-        ["1 – 4", "Build a base", "Three walks or runs a week of 30–60 minutes; one longer walk at the weekend"],
-        ["5 – 8", "Build endurance", "Add hills or stairs; weekend hikes of 3–5 hours in your boots with a daypack"],
-        ["9 – 11", "Back-to-back days", "Hike on two days in a row at the weekend; keep up the stairs"],
+        ["1 - 4", "Build a base", "Three walks or runs a week of 30-60 minutes; one longer walk at the weekend"],
+        ["5 - 8", "Build endurance", "Add hills or stairs; weekend hikes of 3-5 hours in your boots with a daypack"],
+        ["9 - 11", "Back-to-back days", "Hike on two days in a row at the weekend; keep up the stairs"],
         ["12", "Rest and prepare", "Easy walks only; check your kit and break in nothing new"],
       ] } },
       { p: "If you have a health condition, talk to your doctor before you start training and before you book." },
@@ -110,9 +110,9 @@ export const kiliZanzibarPosts: PostInput[] = [
       { table: { head: ["Days", "Where", "Highlights"], rows: [
         ["1", "Arusha", "Arrive, rest in a garden lodge"],
         ["2", "Tarangire", "Elephants and baobabs"],
-        ["3 – 5", "Serengeti", "Three nights in a tented camp; optional balloon safari"],
+        ["3 - 5", "Serengeti", "Three nights in a tented camp; optional balloon safari"],
         ["6", "Ngorongoro", "A morning in the crater, then fly to Zanzibar"],
-        ["7 – 10", "Zanzibar", "Stone Town, the beach, a sunset dhow; fly home"],
+        ["7 - 10", "Zanzibar", "Stone Town, the beach, a sunset dhow; fly home"],
       ] } },
       { tour: "honeymoon-bush-and-beach-10-days" },
       { h2: "The safari" },
@@ -140,7 +140,7 @@ export const kiliZanzibarPosts: PostInput[] = [
         "Travel insurance is worth it for an expensive trip, in case plans change.",
       ] },
       { h2: "Budget" },
-      { p: "A honeymoon is a good time to choose fewer, better places. Our honeymoon safaris start from **[YOUR PRICE]** per person. See [what a safari costs](/journal/tanzania-safari-cost) for how prices are built." },
+      { p: "A honeymoon is a good time to choose fewer, better places. Tell us your budget and we will show you where it makes the most difference. See [what a safari costs](/journal/tanzania-safari-cost) for how prices are built." },
     ],
   },
 ];

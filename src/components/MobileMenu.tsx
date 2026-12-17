@@ -9,10 +9,9 @@ import type { NavData, NavLink } from "@/content/nav";
 import { site } from "@/content/site";
 import { MENU_LINKS } from "@/content/menu-links";
 import { usePathname } from "next/navigation";
-import { waAboutPage, waLink } from "@/lib/whatsapp";
+import { telHref, waAboutPage, waLink } from "@/lib/whatsapp";
 import { track } from "@/lib/track";
 
-const tel = `tel:${site.phone.replace(/\s/g, "")}`;
 const icon = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 const WhatsAppIcon = () => (
   <svg {...icon}>
@@ -42,12 +41,12 @@ export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; op
 
   const items: Item[] = [
     { label: "Home", href: "/", active: (p) => p === "/" },
+    { label: "Safaris", href: "/tours", active: (p) => p.startsWith("/tours") || p.startsWith("/travel-styles"), sub: nav.styles }, // the shared Safaris list (src/content/safari-menu.ts)
     {
       label: "Destinations", href: "/destinations",
       active: (p) => p.startsWith("/destinations") && !MENU_LINKS.some((l) => l.href === p),
-      sub: [{ label: "All destinations", href: "/destinations" }, ...nav.countries],
+      sub: [{ label: "All destinations", href: "/destinations" }, ...nav.places],
     },
-    { label: "Safaris", href: "/travel-styles", active: (p) => p.startsWith("/travel-styles"), sub: nav.styles },
     ...MENU_LINKS.map((l) => ({ ...l, active: (p: string) => p === l.href || p.startsWith(l.href + "/") })),
     { label: "Plan your journey", href: "/contact", active: (p) => p === "/contact" },
   ];
@@ -110,8 +109,8 @@ export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; op
       className="mm lg:hidden"
     >
       <div className="flex min-h-full flex-col items-center justify-center px-6 pb-14 pt-[104px] text-center">
-        <Link href="/" aria-label={`${site.name} home`} className="mm__item block w-[180px]" style={step()}>
-          <Image src="/brand/logo-espresso.png" alt="" width={902} height={266} sizes="180px" className="h-auto w-full" />
+        <Link href="/" aria-label={`${site.name} home`} className="mm__item block w-[220px]" style={step()}>
+          <Image src="/brand/logo-wildebeest.png" alt="" width={1461} height={348} sizes="220px" className="h-auto w-full" />
         </Link>
 
         <nav aria-label="Mobile" className="mt-10">
@@ -137,7 +136,7 @@ export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; op
                       {it.sub.map((s, i) => (
                         <li key={s.href} className={i === 0 ? "pt-4" : i === it.sub!.length - 1 ? "pb-1" : ""}>
                           <Link href={s.href} aria-current={pathname === s.href ? "page" : undefined}
-                            className={`text-[14px] tracking-[2px] transition-colors duration-[250ms] hover:text-gold focus-visible:text-gold ${pathname === s.href ? "text-gold" : "text-stone"}`}>
+                            className={`text-[14px] tracking-[0.12em] transition-colors duration-[250ms] hover:text-gold focus-visible:text-gold ${pathname === s.href ? "text-gold" : "text-stone"}`}>
                             {s.label}
                           </Link>
                         </li>
@@ -155,12 +154,13 @@ export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; op
           Plan your journey
         </Link>
         <div className="mm__item mt-6 flex flex-col items-center gap-4" style={step()}>
-          <a href={tel} className="text-[15px] tracking-[1px] text-ink transition-colors duration-[250ms] hover:text-gold">{site.phone}</a>
+          {telHref && <a href={telHref} className="text-[15px] tracking-[1px] text-ink transition-colors duration-[250ms] hover:text-gold">{site.phone}</a>}
+          <a href={`mailto:${site.email}`} className="text-[15px] text-ink transition-colors duration-[250ms] hover:text-gold">{site.email}</a>
           <div className="flex items-center gap-2">
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat with Safara Africa on WhatsApp" onClick={() => track("whatsapp_click", { page: pathname, placement: "mobile-menu" })}
-              className="grid size-11 place-items-center text-ink transition-colors duration-[250ms] hover:text-gold"><WhatsAppIcon /></a>
-            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Safara Africa on Instagram"
-              className="grid size-11 place-items-center text-ink transition-colors duration-[250ms] hover:text-gold"><InstagramIcon /></a>
+            {waLink() && <a href={waLink()!} target="_blank" rel="noopener noreferrer" aria-label="Chat with Safara Africa on WhatsApp" onClick={() => track("whatsapp_click", { page: pathname, placement: "mobile-menu" })}
+              className="grid size-11 place-items-center text-ink transition-colors duration-[250ms] hover:text-gold"><WhatsAppIcon /></a>}
+            {site.social.instagram && <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Safara Africa on Instagram"
+              className="grid size-11 place-items-center text-ink transition-colors duration-[250ms] hover:text-gold"><InstagramIcon /></a>}
           </div>
         </div>
       </div>
@@ -209,18 +209,18 @@ export function StickyContactBar() {
     return (
       <div
         inert={!show}
-        className={`fixed inset-x-0 bottom-0 z-[900] flex gap-2.5 border-t border-[#e6dfd3] bg-linen px-4 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] transition-transform duration-300 lg:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
+        className={`fixed inset-x-0 bottom-0 z-[900] flex gap-2.5 border-t border-[#E7E4DF] bg-linen px-4 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] transition-transform duration-300 lg:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
       >
         <a href="#enquire" className="flex min-h-[44px] flex-1 items-center justify-center rounded-[2px] bg-[#5C3F26] text-[14px] font-semibold text-linen">Enquire</a>
-        <a
-          href={waAboutPage(title || "the Safara Journal")}
+        {waAboutPage("") && <a
+          href={waAboutPage(title || "the Safara Journal")!}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track("whatsapp_click", { page: pathname ?? "", placement: "mobile-bar" })}
           className="flex min-h-[44px] flex-1 items-center justify-center border border-line-strong text-[14px] font-semibold text-ink"
         >
           WhatsApp
-        </a>
+        </a>}
       </div>
     );
   }
@@ -230,8 +230,8 @@ export function StickyContactBar() {
       inert={!visible}
       className={`fixed inset-x-0 bottom-0 z-[900] flex items-center gap-3 border-t border-line bg-linen px-4 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] transition-transform duration-300 lg:hidden ${visible ? "translate-y-0" : "translate-y-full"}`}
     >
-      <a href={tel} className="min-w-0 flex-1 truncate text-[15px] font-medium text-ink">{site.phone}</a>
-      <Link href="/contact" className="shrink-0 rounded-[2px] bg-espresso px-4 py-2 text-[14px] text-linen">Plan your journey</Link>
+      {telHref && <a href={telHref} className="min-w-0 flex-1 truncate text-[15px] font-medium text-ink">{site.phone}</a>}
+      <Link href="/contact" className={`flex min-h-[44px] items-center justify-center rounded-[2px] bg-espresso px-4 text-[15px] text-linen ${telHref ? "shrink-0" : "flex-1"}`}>Plan your journey</Link>
       <button onClick={dismiss} aria-label="Dismiss" className="shrink-0 p-1 text-stone hover:text-ink"><X size={20} /></button>
     </div>
   );

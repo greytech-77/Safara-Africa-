@@ -37,7 +37,7 @@ export const destinationExtras: Record<string, DestinationExtras> = {
       { title: "Calving season", line: "Thousands of calves born on the southern plains, January to March.", image: img("1518459384564-ecfd8e80721f", 1200), imageAlt: "Wildebeest herds on the southern plains" },
     ],
     monthIntro: "Choose a month to see where the herds usually are.",
-    // TO CHECK: Safara guides must review this month-by-month text before the page is published.
+    // Have a guide review this month-by-month text once a year.
     monthGuide: [
       { month: "January", season: "Calving season", where: "Southern plains and Ndutu", text: "The herds graze the short-grass plains of the south, and the first calves are born.", ...CALVING },
       { month: "February", season: "Calving season", where: "Southern plains and Ndutu", text: "The peak of the calving, with predators close by. One of the most exciting months of the year.", ...CALVING },

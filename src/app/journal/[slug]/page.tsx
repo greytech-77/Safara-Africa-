@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { CrumbArrow } from "@/components/Arrow";
+import TripsBand from "@/components/TripsBand";
+import { popularTrips, tripsForTours } from "@/content/trip-cards";
+import { tours } from "@/content/tours";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -45,6 +49,8 @@ export default async function ArticlePage({ params }: Props) {
   if (!p) notFound();
   const toc = [{ id: "in-short", text: "In short" }, ...headings(p), ...(p.faqs.length ? [{ id: "faqs", text: "FAQs" }] : [])];
   const related = p.relatedPostSlugs.map(getPost).filter((x) => !!x).slice(0, 3);
+  const own = p.relatedTourSlug ? tripsForTours(tours.filter((t) => t.slug === p.relatedTourSlug)) : [];
+  const articleTrips = [...own, ...popularTrips(8).filter((c) => !own.some((o) => o.slug === c.slug))];
   const url = `/journal/${p.slug}`;
   const topicUrl = `/journal/topic/${categorySlug(p.category)}`;
 
@@ -75,30 +81,24 @@ export default async function ArticlePage({ params }: Props) {
     <>
       <JsonLd data={jsonLd} />
       {/* space under the fixed (white) header */}
-      <div aria-hidden className="h-[101px] bg-white" />
 
       <header className={`${wrap} pb-8 pt-10`}>
         <nav aria-label="Breadcrumb" className="mb-6 text-[13px] text-[#6b665e]">
           <ol className="flex flex-wrap gap-1.5">
-            <li><Link href="/" className="hover:text-ink">Home</Link> ›</li>
-            <li><Link href="/journal" className="hover:text-ink">Journal</Link> ›</li>
+            <li><Link href="/" className="hover:text-ink">Home</Link> <CrumbArrow /></li>
+            <li><Link href="/journal" className="hover:text-ink">Journal</Link> <CrumbArrow /></li>
             <li><Link href={topicUrl} className="hover:text-ink">{p.category}</Link></li>
           </ol>
         </nav>
-        <p className="mb-3.5 text-[12px] tracking-[0.18em] text-[#8A6532]">{p.category.toUpperCase()}{p.destination ? ` · ${p.destination.toUpperCase()}` : ""}</p>
+        <p className="mb-3.5 text-[13px] tracking-[0.12em] text-gold-dark">{p.category.toUpperCase()}{p.destination ? ` · ${p.destination.toUpperCase()}` : ""}</p>
         <h1 className="m-0 max-w-[980px] font-serif text-[40px] font-medium leading-[1.06] text-ink md:text-[56px] lg:text-[64px] lg:leading-[1.04]">
           {p.title}
           {p.titleAccent && <> <em className="not-italic">{p.titleAccent}</em></>}
         </h1>
         <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3.5 text-[13px] text-[#4a4f57]">
-          {/* author photo spot (byline text hidden until the real names are in) */}
-          <span aria-hidden className="size-11 shrink-0 rounded-full bg-[#c9b48f]" />
           <span>Updated <time dateTime={p.updatedAt}>{fmtDate(p.updatedAt)}</time></span>
           <span>{p.readingTime} min read</span>
-          <span className="flex items-center gap-1.5">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2f7a4f" strokeWidth="2" aria-hidden><path d="M20 6 9 17l-5-5" /></svg>
-            Checked by our Arusha team
-          </span>
+          <span>By {site.name}</span>
         </div>
       </header>
 
@@ -106,7 +106,7 @@ export default async function ArticlePage({ params }: Props) {
         <div className="relative h-[280px] bg-[#b9a27a] sm:h-[400px] lg:h-[520px]">
           <Image src={p.heroImage.src} alt={p.heroImage.alt} fill priority quality={85} sizes="(min-width:1280px) 1280px, 100vw" className="object-cover" />
         </div>
-        {p.heroImage.caption && <figcaption className="mt-2 text-[12px] text-[#6b665e]">{p.heroImage.caption}</figcaption>}
+        {p.heroImage.caption && <figcaption className="mt-2 text-[13px] text-[#6b665e]">{p.heroImage.caption}</figcaption>}
       </figure>
 
       <div className={`${wrap} flex flex-wrap items-start gap-10 pb-16 pt-12`}>
@@ -117,15 +117,15 @@ export default async function ArticlePage({ params }: Props) {
 
         <article className="min-w-0 max-w-[720px] flex-[999_1_520px]">
           {/* contents for smaller screens */}
-          <details className="mb-6 border border-[#e6dfd3] p-4 xl:hidden">
-            <summary className="cursor-pointer text-[11px] tracking-[0.2em] text-[#6b665e]">ON THIS PAGE</summary>
+          <details className="mb-6 border border-[#E7E4DF] p-4 xl:hidden">
+            <summary className="cursor-pointer text-[13px] tracking-[0.12em] text-[#6b665e]">ON THIS PAGE</summary>
             <ol className="mt-3 flex flex-col gap-2 text-[14px]">
-              {toc.map((t) => <li key={t.id}><a href={`#${t.id}`} className="text-ink hover:text-[#8A6532]">{t.text}</a></li>)}
+              {toc.map((t) => <li key={t.id}><a href={`#${t.id}`} className="text-ink hover:text-gold-dark">{t.text}</a></li>)}
             </ol>
           </details>
 
-          <div id="in-short" className="mb-8 scroll-mt-32 border-t-[3px] border-[#8A6532] bg-[#F1EADF] px-7 py-6">
-            <p className="mb-2.5 text-[12px] tracking-[0.18em] text-[#8A6532]">IN SHORT</p>
+          <div id="in-short" className="mb-8 scroll-mt-32 border-t-[3px] border-[#8A6532] border-x border-b border-x-line border-b-line bg-white px-7 py-6">
+            <p className="mb-2.5 text-[13px] tracking-[0.12em] text-gold-dark">IN SHORT</p>
             <ul className="list-disc space-y-1 pl-[18px] text-[15px] leading-[1.8] text-[#2d333c]">
               {p.inShort.map((s, i) => <li key={i}><Inline text={s} /></li>)}
             </ul>
@@ -142,20 +142,22 @@ export default async function ArticlePage({ params }: Props) {
         </article>
 
         {/* right: enquiry box */}
-        <aside id="enquire" aria-labelledby="enquire-title" className="flex w-full scroll-mt-28 flex-col gap-3 self-start border border-[#e6dfd3] p-7 sm:max-w-[360px] sm:flex-[1_1_300px] lg:sticky lg:top-[120px]">
-          <p className="text-[11px] tracking-[0.2em] text-[#8A6532]">PLAN THIS TRIP</p>
-          <h2 id="enquire-title" className="font-serif text-[28px] font-medium leading-[1.1] text-ink">{p.enquiryTitle ?? "Plan your Tanzania trip with a local guide"}</h2>
-          <p className="text-[13px] text-[#4a4f57]">Free, tailor-made proposal in 24 hours.</p>
+        <aside id="enquire" aria-labelledby="enquire-title" className="flex w-full scroll-mt-28 flex-col gap-3 self-start border border-[#E7E4DF] p-7 sm:max-w-[360px] sm:flex-[1_1_300px] lg:sticky lg:top-[120px]">
+          <p className="text-[13px] tracking-[0.12em] text-gold-dark">PLAN THIS TRIP</p>
+          <h2 id="enquire-title" className="font-serif text-[28px] font-medium leading-[1.1] text-ink">{p.enquiryTitle ?? "Plan your Tanzania trip with us"}</h2>
+          <p className="text-[13px] text-[#4a4f57]">A free, tailor-made proposal. We reply within one working day.</p>
           <ArticleEnquiry pageSlug={p.slug} />
           <WhatsAppLink pageTitle={p.fullTitle} page={p.slug} className="flex min-h-[48px] items-center justify-center border border-line-strong px-4 py-3 text-[14px] text-ink transition-colors hover:border-ink">
             Chat on WhatsApp
           </WhatsAppLink>
-          <p className="text-[12px] leading-relaxed text-[#6b665e]">Licensed operator · [LICENCE NO.] · [RATING] on Tripadvisor</p>
+          {site.licenceNumber && <p className="text-[14px] text-[#6b665e]">TALA licence {site.licenceNumber}</p>}
         </aside>
       </div>
 
+      <TripsBand tone="linen" title="Trips" italic="to start from" cards={articleTrips} />
+
       {related.length > 0 && (
-        <section aria-labelledby="keep-planning" className="bg-[#F1EADF] px-[5%] py-16">
+        <section aria-labelledby="keep-planning" className="border-y border-line bg-linen px-[5%] py-[48px]">
           <div className="mx-auto max-w-[1280px]">
             <h2 id="keep-planning" className="mb-7 font-serif text-[34px] font-medium md:text-[40px]">Keep <em className="not-italic">planning</em></h2>
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-7">
@@ -164,11 +166,11 @@ export default async function ArticlePage({ params }: Props) {
                 return (
                   <li key={r.slug}>
                     <Link href={`/journal/${r.slug}`} className="group flex flex-col gap-2.5 text-ink">
-                      <span className="relative block h-[180px] overflow-hidden bg-[#e6dfd3]">
+                      <span className="relative block h-[180px] overflow-hidden bg-tint">
                         <Image src={c.image} alt={c.alt} fill sizes="(min-width:1024px) 400px, 100vw" quality={80} className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                       </span>
-                      <span className="text-[11px] tracking-[0.16em] text-[#8A6532]">{c.category.toUpperCase()}</span>
-                      <span className="font-serif text-[24px] font-medium leading-[1.15] transition-colors group-hover:text-[#8A6532]">{c.title}</span>
+                      <span className="text-[13px] tracking-[0.16em] text-gold-dark">{c.category.toUpperCase()}</span>
+                      <span className="font-serif text-[24px] font-medium leading-[1.15] transition-colors group-hover:text-gold-dark">{c.title}</span>
                     </Link>
                   </li>
                 );
@@ -178,10 +180,10 @@ export default async function ArticlePage({ params }: Props) {
         </section>
       )}
 
-      <section className="bg-[#5C3F26] px-[5%] py-16 text-center text-white">
+      <section className="bg-[#5C3F26] px-[5%] py-[48px] text-center text-white">
         <h2 className="mb-3 font-serif text-[36px] font-medium md:text-[44px]">Ready to see it for yourself?</h2>
         <p className="mb-6 text-[15px] text-[#c3cad4]">Tell us when you&apos;d like to travel. We&apos;ll plan the right parks, camps and pace for your dates.</p>
-        <a href="#enquire" className="inline-flex min-h-[48px] items-center bg-[#FAF7F2] px-[30px] py-4 text-[14px] font-semibold text-ink transition-colors hover:bg-[#F1EADF]">Start planning</a>
+        <a href="#enquire" className="inline-flex min-h-[48px] items-center bg-[#FDFCFA] px-[30px] py-4 text-[14px] font-semibold text-ink transition-colors hover:bg-tint">Start planning</a>
       </section>
     </>
   );

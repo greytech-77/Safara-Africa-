@@ -1,14 +1,15 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { ItineraryCard } from "@/content/itineraries";
 import ItineraryCardView from "./itinerary/ItineraryCardView";
 
 // Itineraries index: filter by trip type (?category=), length, travel month and country.
 const lengths: [string, (c: ItineraryCard) => boolean][] = [
-  ["Any length", () => true], ["1–3 days", (c) => c.days <= 3], ["4–7 days", (c) => c.days >= 4 && c.days <= 7], ["8–11 days", (c) => c.days >= 8 && c.days <= 11], ["12+ days", (c) => c.days >= 12],
+  ["Any length", () => true], ["1-3 days", (c) => c.days <= 3], ["4-7 days", (c) => c.days >= 4 && c.days <= 7], ["8-11 days", (c) => c.days >= 8 && c.days <= 11], ["12+ days", (c) => c.days >= 12],
 ];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const sel = "min-h-[44px] border-b border-ink/25 bg-transparent py-2 pr-6 text-[13px] uppercase tracking-[0.14em] focus:border-ochre focus:outline-none";
+const sel = "min-h-[44px] border-b border-ink/25 bg-transparent py-2 pr-6 text-[16px] focus:border-ochre focus:outline-none";
 
 export default function TourFilter({ cards }: { cards: ItineraryCard[] }) {
   const categories = useMemo(() => ["All", ...new Set(cards.map((c) => c.category))], [cards]);
@@ -43,24 +44,29 @@ export default function TourFilter({ cards }: { cards: ItineraryCard[] }) {
 
   return (
     <>
-      <div role="group" aria-label="Trip type" className="mb-6 flex flex-wrap gap-2">
+      <div role="group" aria-label="Trip type" className="mb-6 flex flex-wrap justify-center gap-2">
         {categories.map((t) => (
-          <button key={t} type="button" aria-pressed={cat === t} onClick={() => pick(t)} className={`min-h-[44px] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${cat === t ? "border border-ink bg-ink text-linen" : "border border-line-strong text-ink hover:border-ink"}`}>{t}</button>
+          <button key={t} type="button" aria-pressed={cat === t} onClick={() => pick(t)} className={`min-h-[44px] px-4 py-2 text-[15px] transition-colors rounded-[2px] ${cat === t ? "border border-ink bg-ink text-linen" : "border border-line-strong text-ink hover:border-ink"}`}>{t}</button>
         ))}
       </div>
-      <div className="mb-14 flex flex-wrap items-center gap-6">
+      <div className="mb-10 flex flex-wrap items-center justify-center gap-6">
         <select aria-label="Length" className={sel} value={len} onChange={(e) => setLen(+e.target.value)}>{lengths.map(([l], i) => <option key={l} value={i}>{l}</option>)}</select>
         <select aria-label="Travel month" className={sel} value={month} onChange={(e) => setMonth(+e.target.value)}>
           <option value={0}>Any month</option>
           {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
         </select>
-        <select aria-label="Country" className={sel} value={country} onChange={(e) => setCountry(e.target.value)}>{countries.map((c) => <option key={c}>{c}</option>)}</select>
-        <p className="ml-auto text-sm text-stone" aria-live="polite">{list.length} {list.length === 1 ? "journey" : "journeys"}</p>
+        {countries.length > 2 && <select aria-label="Country" className={sel} value={country} onChange={(e) => setCountry(e.target.value)}>{countries.map((c) => <option key={c}>{c}</option>)}</select>}
+        <p className="text-sm text-stone" aria-live="polite">{list.length} {list.length === 1 ? "journey" : "journeys"}</p>
       </div>
-      <ul className="grid gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-6 lg:grid-cols-2 lg:gap-8">
         {list.map((c) => <li key={c.slug}><ItineraryCardView c={c} /></li>)}
       </ul>
-      {list.length === 0 && <p className="py-20 text-center text-stone">No journeys match those filters. Tell us what you have in mind and we will design one.</p>}
+      {list.length === 0 && (
+        <div className="py-20 text-center">
+          <p className="text-[17px] text-body">No trips match those filters. Tell us what you have in mind and we will design one.</p>
+          <Link href="/contact" className="btn-primary mt-6">Plan your journey</Link>
+        </div>
+      )}
     </>
   );
 }

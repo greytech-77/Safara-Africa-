@@ -1,283 +1,297 @@
 // Static (server-rendered) sections of an itinerary page.
+import Image from "next/image";
 import Link from "next/link";
-import type { Itinerary, ItineraryCard, Tier } from "@/content/itineraries";
-import { GROUP_SIZES, TIER_LABEL, TIER_NOTE, usd } from "@/content/itineraries";
+import { BedDouble, CalendarDays, Compass, Download, Sun } from "lucide-react";
+import { Arrow, CrumbArrow } from "@/components/Arrow";
+import type { Itinerary, Tier } from "@/content/itineraries";
+import { fromPrice, pricedSizes, tiersOf, toItineraryCard, TIER_LABEL, TIER_NOTE, usd } from "@/content/itineraries";
 import type { Post } from "@/content/journal";
-import { site } from "@/content/site";
+import { REPLY } from "@/content/site";
+import Inclusions from "./Inclusions";
 import ItineraryCardView from "./ItineraryCardView";
+import PhotoStrip from "./PhotoStrip";
+import PriceOptions from "./PriceOptions";
+import RouteJourney, { type RouteStop } from "./RouteJourney";
+import TripHighlights from "./TripHighlights";
 
-const h2 = "font-serif text-[32px] font-medium leading-tight text-ink md:text-[38px]";
+const h2 = "font-serif text-[30px] font-medium leading-tight text-ink md:text-[36px]";
 
+// A card with the title, trip facts and price, beside photos from the stops. On phones the photos sit above the card.
 export function ItineraryHero({ it }: { it: Itinerary }) {
+  const title = it.titleAccent ? `${it.title} ${it.titleAccent}` : it.title;
+  const accent = it.titleAccent?.replace(/^- */, "").replace(/^./, (c) => c.toUpperCase()); // shown as a second, smaller line, so no dash
+  const from = fromPrice(it);
+  const photos = it.heroImages.slice(0, 4).map((p) => ({ ...p, caption: p.alt === title ? undefined : p.alt }));
+  const facts = [
+    { Icon: CalendarDays, label: "Length", value: `${it.days} ${it.days === 1 ? "day" : "days"}${it.nights ? `, ${it.nights} ${it.nights === 1 ? "night" : "nights"}` : ""}` },
+    { Icon: Sun, label: "Best time", value: it.bestMonths.replaceAll(" - ", "\u00a0-\u00a0") },
+    it.nights
+      ? { Icon: BedDouble, label: "Comfort", value: tiersOf(it).map((t) => TIER_LABEL[t]).join(" or ") }
+      : { Icon: Compass, label: "Trip type", value: it.category },
+  ];
   return (
-    <header className="mx-auto w-[90%] max-w-[1280px] pb-6 pt-8">
-      <nav aria-label="Breadcrumb" className="mb-5 text-[13px] text-[#6b665e]">
-        <ol className="flex flex-wrap gap-1.5">
-          <li><Link href="/" className="hover:text-ink">Home</Link> ›</li>
-          <li><Link href="/tours" className="hover:text-ink">Itineraries</Link> ›</li>
-          <li><Link href={`/tours?category=${encodeURIComponent(it.category)}`} className="hover:text-ink">{it.category}</Link></li>
-        </ol>
-      </nav>
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div className="min-w-0 flex-[1_1_640px]">
-          <h1 className="m-0 font-serif text-[38px] font-medium leading-[1.05] text-ink md:text-[50px] lg:text-[60px] lg:leading-[1.04]">
-            {it.title}{it.titleAccent && <> <em className="not-italic">{it.titleAccent}</em></>}
-          </h1>
-        </div>
-        <div className="flex flex-wrap gap-2.5">
-          <a href="#pdf" className="flex min-h-[48px] items-center gap-2 rounded-[6px] border border-line-strong px-[18px] text-[13px] text-ink transition-colors hover:border-ink">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" /></svg>
-            Download PDF
+    <header className="border-b border-line">
+      <div className="mx-auto w-[90%] max-w-[1280px] pb-7 pt-3">
+        <div className="mb-1 flex items-center justify-between gap-4 text-[13px] text-stone">
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap gap-1.5">
+              <li><Link href="/" className="hover:text-ink">Home</Link> <CrumbArrow /></li>
+              <li><Link href="/tours" className="hover:text-ink">Itineraries</Link> <CrumbArrow /></li>
+              <li><Link href={`/tours?category=${encodeURIComponent(it.category)}`} className="hover:text-ink">{it.category}</Link></li>
+            </ol>
+          </nav>
+          <a href="#pdf" aria-label="Download PDF" className="flex min-h-[44px] shrink-0 items-center gap-1.5 text-[14px] text-ink underline decoration-gold-light underline-offset-4 transition-colors hover:decoration-ink">
+            <Download aria-hidden strokeWidth={1.5} className="size-4 text-gold" />
+            <span><span className="max-sm:hidden">Download </span>PDF</span>
           </a>
-          <a href="#book" className="flex min-h-[48px] items-center rounded-[6px] bg-[#5C3F26] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#6E4D2F]">Request this trip</a>
+        </div>
+        {/* the gap matches the one between the photo slices, so the card reads as the first panel of the strip */}
+        <div className="grid gap-1.5 lg:min-h-[380px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="flex flex-col rounded-[2px] border border-line bg-white p-5 sm:p-7">
+            <h1 className="m-0 text-balance font-serif text-[34px] font-medium leading-[1.08] text-ink md:text-[42px]">
+              {accent ? it.title.replace(/:$/, "") : it.title}
+              {it.titleAccent && <span className="mt-1.5 block text-[22px] leading-snug text-stone md:text-[24px]"><span className="sr-only">: </span>{accent}</span>}
+            </h1>
+            <dl className="mb-6 mt-5 divide-y divide-line border-y border-line">
+              {facts.map(({ Icon, label, value }) => (
+                <div key={label} className="flex items-center justify-between gap-5 py-3">
+                  <dt className="flex shrink-0 items-center gap-2.5 text-[14px] text-stone"><Icon aria-hidden strokeWidth={1.5} className="size-[18px] text-gold" />{label}</dt>
+                  <dd className="text-balance text-right text-[15px] font-medium leading-snug text-ink">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+              <p className="text-[14px] leading-tight text-stone">
+                {from === null ? (
+                  <>Price<span className="mt-1 block text-[24px] font-semibold leading-none text-ink">On request</span></>
+                ) : (
+                  <>From<span className="mt-1 block whitespace-nowrap"><span className="text-[32px] font-semibold leading-none text-ink">{usd(from)}</span> per person</span></>
+                )}
+              </p>
+              <a href="#book" className="flex min-h-[50px] min-w-[150px] flex-1 items-center justify-center rounded-[2px] bg-espresso px-6 text-[15px] font-semibold text-white transition-colors hover:bg-espresso-dark sm:max-w-[230px]">Request this trip</a>
+            </div>
+          </div>
+          <PhotoStrip photos={photos} className="h-[200px] max-lg:order-first sm:h-[300px] lg:h-full" />
         </div>
       </div>
     </header>
   );
 }
 
-export function FactsStrip({ it }: { it: Itinerary }) {
-  const route = it.route.map((r) => r.place).filter((p, i, a) => a.indexOf(p) === i).join(" · ");
-  return (
-    <div className="mx-auto mt-5 flex w-[90%] max-w-[1280px] flex-wrap gap-x-8 gap-y-2.5 border-b border-[#e6dfd3] pb-5 text-[13px] text-[#4a4f57]">
-      <span><strong className="text-ink">{it.days} {it.days === 1 ? "day" : "days"}</strong>{it.nights ? ` · ${it.nights} ${it.nights === 1 ? "night" : "nights"}` : ""}</span>
-      {route && <span><strong className="text-ink">Route:</strong> {route}</span>}
-      <span><strong className="text-ink">Best:</strong> {it.bestMonths}</span>
-      <span><strong className="text-ink">Private</strong> · daily departures</span>
-      <span><strong className="text-ink">Rated</strong> [RATING] ([N] reviews)</span>
-    </div>
-  );
-}
-
 export function Highlights({ it }: { it: Itinerary }) {
   return (
-    <section id="overview" aria-labelledby="overview-title" className="scroll-mt-44">
-      <h2 id="overview-title" className={`${h2} mb-4`}>About this journey</h2>
-      <p className="mb-6 text-[16px] leading-[1.8] text-[#2d333c]">{it.overview}</p>
-      {it.highlights.length > 0 && (
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3">
-          {it.highlights.map((h) => (
-            <li key={h.title} className="flex flex-col gap-1.5 bg-[#F1EADF] p-[18px]">
-              <span className="font-serif text-[22px] font-medium leading-tight text-ink">{h.title}</span>
-              {h.text && <span className="text-[13px] leading-normal text-[#4a4f57]">{h.text}</span>}
-            </li>
-          ))}
-        </ul>
-      )}
+    <section id="overview" aria-labelledby="overview-title" className="scroll-mt-16">
+      <h2 id="overview-title" className={`${h2} mb-3`}>About this journey</h2>
+      <p className="text-[18px] leading-[1.65] text-body">{it.overview}</p>
+      <TripHighlights items={it.highlights} />
+      {it.route.length > 1 && <RouteJourney stops={routeStops(it)} />}
     </section>
   );
 }
 
-// Simple drawn map: stops projected from lat/lng, solid lines for road, dashed for flights.
-function RouteMap({ route }: { route: Itinerary["route"] }) {
-  const pts = route.filter((r) => typeof r.lat === "number" && typeof r.lng === "number") as (Itinerary["route"][number] & { lat: number; lng: number })[];
-  if (pts.length < 2) return null;
-  const W = 800, H = 300, pad = 46;
-  const lats = pts.map((p) => p.lat), lngs = pts.map((p) => p.lng);
-  let [minX, maxX, minY, maxY] = [Math.min(...lngs), Math.max(...lngs), Math.min(...lats), Math.max(...lats)];
-  if (maxX - minX < 1) { minX -= 0.5; maxX += 0.5; }
-  if (maxY - minY < 1) { minY -= 0.5; maxY += 0.5; }
-  const s = Math.min((W - pad * 2) / (maxX - minX), (H - pad * 2) / (maxY - minY));
-  const ox = (W - (maxX - minX) * s) / 2, oy = (H - (maxY - minY) * s) / 2;
-  const xy = (p: { lat: number; lng: number }) => [ox + (p.lng - minX) * s, oy + (maxY - p.lat) * s] as const;
-  // place each label above, below, right or left of its pin, avoiding earlier labels and pins
-  const boxes: [number, number, number, number][] = pts.map((p) => { const [x, y] = xy(p); return [x - 10, y - 10, x + 10, y + 10]; });
-  const seen = new Set<string>();
-  const labels = pts.map((p) => {
-    const key = `${p.lat},${p.lng}`;
-    if (seen.has(key)) return null;
-    seen.add(key);
-    const [x, y] = xy(p);
-    const w = p.place.length * 8.2, h = 16;
-    const options: [number, number, "middle" | "start" | "end"][] = [[x, y - 15, "middle"], [x, y + 26, "middle"], [x + 14, y + 5, "start"], [x - 14, y + 5, "end"]];
-    const fits = ([lx, ly, a]: (typeof options)[number]) => {
-      const x0 = a === "middle" ? lx - w / 2 : a === "start" ? lx : lx - w;
-      const b: [number, number, number, number] = [x0, ly - h + 3, x0 + w, ly + 3];
-      const inside = b[0] >= 2 && b[2] <= W - 2 && b[1] >= 2 && b[3] <= H - 2;
-      return inside && !boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) ? b : null;
-    };
-    for (const o of options) {
-      const b = fits(o);
-      if (b) { boxes.push(b); return { x: o[0], y: o[1], anchor: o[2], text: p.place }; }
-    }
-    return { x: options[0][0], y: options[0][1], anchor: options[0][2], text: p.place };
+// "About 2 h to Tarangire, then about 1.5 h to Karatu" -> 3.5 (to the nearest half hour)
+function hoursIn(text: string): number | undefined {
+  const minutes = [...text.matchAll(/([\d.]+) (h|min)\b/g)].reduce((n, [, v, unit]) => n + Number(v) * (unit === "h" ? 60 : 1), 0);
+  return minutes ? Math.round(minutes / 30) / 2 || 0.5 : undefined;
+}
+
+// The stops with how you reach each one: from the route itself when it says so, else from the day you arrive there.
+function routeStops(it: Itinerary): RouteStop[] {
+  const onFoot = it.category === "Kilimanjaro" || it.category === "Trekking";
+  let from = 0;
+  return it.route.map((r, i) => {
+    const at = it.dayPlan.findIndex((d, n) => n >= from && d.location === r.place);
+    if (at >= 0) from = at + 1;
+    const how = r.transfer || it.dayPlan[at]?.transfer || "";
+    const stop = { place: r.place, nights: r.nights };
+    if (i === 0) return stop;
+    if (onFoot) return { ...stop, by: "foot" };
+    if (r.flight) return { ...stop, by: "air", hours: hoursIn(how) };
+    // a text such as "1.5 h to the airstrip, then a flight" gives the drive, not the flight, so no time is shown
+    if (/flight/i.test(how)) return { ...stop, by: "air" };
+    return { ...stop, by: "road", hours: hoursIn(how) };
   });
-  return (
-    <figure className="mt-3">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Route map: ${pts.map((p) => p.place).join(", ")}`} className="h-auto w-full bg-[#efe9dd]">
-        <defs>
-          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e2d9c8" strokeWidth="1" /></pattern>
-        </defs>
-        <rect width={W} height={H} fill="url(#grid)" />
-        {pts.slice(1).map((p, i) => {
-          const [x1, y1] = xy(pts[i]), [x2, y2] = xy(p);
-          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#5C3F26" strokeWidth={2} strokeDasharray={p.flight ? "7 6" : undefined} strokeLinecap="round" />;
-        })}
-        {pts.map((p, i) => {
-          const [x, y] = xy(p);
-          return labels[i] ? <circle key={i} cx={x} cy={y} r={9} fill="#8A6532" stroke="#fff" strokeWidth={2} /> : null;
-        })}
-        {labels.map((l, i) => l && (
-          <text key={`t${i}`} x={l.x} y={l.y} textAnchor={l.anchor} fontSize="14" fontFamily="Montserrat, sans-serif" fill="#2B2620" stroke="#efe9dd" strokeWidth={4} paintOrder="stroke">{l.text}</text>
-        ))}
-      </svg>
-      <figcaption className="mt-2 flex flex-wrap gap-5 text-[12px] text-[#6b665e]">
-        <span className="flex items-center gap-2"><svg width="28" height="4" aria-hidden><line x1="0" y1="2" x2="28" y2="2" stroke="#5C3F26" strokeWidth="2" /></svg>By road</span>
-        <span className="flex items-center gap-2"><svg width="28" height="4" aria-hidden><line x1="0" y1="2" x2="28" y2="2" stroke="#5C3F26" strokeWidth="2" strokeDasharray="5 4" /></svg>Flight</span>
-        <span>Map not to scale</span>
-      </figcaption>
-    </figure>
-  );
-}
-
-export function RouteStrip({ it }: { it: Itinerary }) {
-  if (!it.route.length) return null;
-  return (
-    <section aria-labelledby="route-title">
-      <h2 id="route-title" className={`${h2} mb-5`}>Your route</h2>
-      <ol className="flex flex-wrap border border-[#e6dfd3]">
-        {it.route.map((r, i) => (
-          <li key={i} className="flex flex-[1_1_120px] flex-col gap-1 border-b border-r border-[#e6dfd3] px-4 py-[18px]">
-            <span className="text-[11px] tracking-[0.14em] text-[#8A6532]">{r.nights ? `${r.nights} ${r.nights === 1 ? "NIGHT" : "NIGHTS"}` : "VISIT"}</span>
-            <span className="font-serif text-[21px] font-medium leading-[1.1] text-ink">{r.place}</span>
-            {r.transfer && <span className="text-[12px] text-[#6b665e]">{r.transfer}</span>}
-          </li>
-        ))}
-      </ol>
-      <RouteMap route={it.route} />
-    </section>
-  );
 }
 
 const cell = (it: Itinerary, tier: Tier, size: number) => {
-  if (it.placeholderPrices) return "[PRICE]";
-  const r = it.rates.find((x) => x.tier === tier);
-  const v = r?.perPerson[size];
+  const v = it.rates.find((x) => x.tier === tier)?.perPerson[size];
   return typeof v === "number" ? usd(v) : "On request";
 };
 
-export function PriceTable({ it }: { it: Itinerary }) {
+function PriceTable({ it }: { it: Itinerary }) {
   const rows = it.rates;
-  const multi = rows.length > 1;
+  const sizes = pricedSizes(it);
+  const green = rows.some((r) => typeof it.greenSeason?.[r.tier] === "number");
+  // at most one group size: the price of each level says it all, no table needed
+  if (sizes.length < 2 && !green)
+    return (
+      <>
+        <PriceOptions size={sizes[0]} />
+        <p className="mt-3.5 text-[14px] leading-normal text-stone">
+          {sizes.length
+            ? <>{rows[0].season} guide price in USD for {sizes[0]} {sizes[0] === 1 ? "guest" : "guests"}, park fees included. Your written quote confirms it for your dates and group.</>
+            : <>The price depends on your dates, group size and camps. Send us your dates and you will get a written price per person, with park fees included, {REPLY}.</>}
+        </p>
+        {/* the booking form is beside this on wide screens, but far below on small ones */}
+        <a href="#book" className="btn-primary mt-4 w-full font-semibold sm:w-auto lg:hidden">{sizes.length ? "Request this trip" : "Ask for a price"}</a>
+      </>
+    );
   return (
-    <section id="prices" aria-labelledby="prices-title" className="scroll-mt-44">
-      <h2 id="prices-title" className={`${h2} mb-2`}>{rows[0]?.season ?? "2027"} prices per person</h2>
-      <p className="mb-4 text-[14px] text-[#4a4f57]">USD per person sharing, private vehicle, park fees included. Prices drop as your group grows.</p>
-      <div className="overflow-x-auto border border-[#e6dfd3]" tabIndex={0} role="region" aria-label="Prices per person by group size">
-        <table className="w-full min-w-[620px] border-collapse text-left text-[14px]">
+    <>
+      <div className="overflow-x-auto border border-line" tabIndex={0} role="region" aria-label="Prices per person by group size">
+        <table className="w-full min-w-[420px] border-collapse text-left text-[15px]">
           <thead>
-            <tr className="bg-ink text-linen">
-              <th scope="col" className="px-4 py-3.5 font-semibold">Level</th>
-              {GROUP_SIZES.map((g) => <th key={g} scope="col" className="whitespace-nowrap px-4 py-3.5 font-semibold">{g} {g === 1 ? "guest" : "guests"}</th>)}
-              <th scope="col" className="whitespace-nowrap px-4 py-3.5 font-semibold">Green season (Apr–May)</th>
+            <tr className="bg-tint text-ink">
+              <th scope="col" className="px-4 py-3 font-semibold">Level</th>
+              {sizes.map((g) => <th key={g} scope="col" className="whitespace-nowrap px-4 py-3 font-semibold">{g} {g === 1 ? "guest" : "guests"}</th>)}
+              {green && <th scope="col" className="whitespace-nowrap px-4 py-3 font-semibold">Green season (Apr-May)</th>}
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.tier} className={multi && r.tier === "luxury" ? "bg-[#F1EADF]" : ""}>
-                <th scope="row" className="border-b border-[#e6dfd3] px-4 py-3.5 align-top font-semibold text-ink">
+              <tr key={r.tier} className="border-t border-line bg-white">
+                <th scope="row" className="px-4 py-3 align-top font-semibold text-ink">
                   {TIER_LABEL[r.tier]}
-                  {multi && r.tier === "luxury" && <span className="ml-1.5 bg-[#FAF7F2] px-1.5 py-0.5 text-[11px] text-ink">MOST BOOKED</span>}
-                  <br /><span className="text-[12px] font-normal text-[#6b665e]">{TIER_NOTE[r.tier]}</span>
+                  <br /><span className="text-[13px] font-normal text-stone">{TIER_NOTE[r.tier]}</span>
                 </th>
-                {GROUP_SIZES.map((g) => <td key={g} className="whitespace-nowrap border-b border-[#e6dfd3] px-4 py-3.5 align-top">{cell(it, r.tier, g)}</td>)}
-                <td className="whitespace-nowrap border-b border-[#e6dfd3] px-4 py-3.5 align-top">
-                  {it.placeholderPrices ? "[PRICE]" : typeof it.greenSeason?.[r.tier] === "number" ? usd(it.greenSeason[r.tier]!) : "On request"}
-                </td>
+                {sizes.map((g) => <td key={g} className="whitespace-nowrap px-4 py-3 align-top">{cell(it, r.tier, g)}</td>)}
+                {green && <td className="whitespace-nowrap px-4 py-3 align-top">{typeof it.greenSeason?.[r.tier] === "number" ? usd(it.greenSeason[r.tier]!) : "On request"}</td>}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {!it.placeholderPrices && <p className="mt-2 text-[12px] text-[#6b665e]">Prices shown for 2 guests sharing; ask us for other group sizes.</p>}
-    </section>
+      <p className="mt-2.5 text-[14px] leading-normal text-stone">{rows[0].season} guide prices in USD, per person sharing, park fees included. Your written quote confirms them for your dates.</p>
+    </>
   );
 }
 
-export function Inclusions({ it }: { it: Itinerary }) {
+// One section for money questions: the price, then what it covers.
+export function PriceAndInclusions({ it }: { it: Itinerary }) {
   return (
-    <section id="incl" aria-label="What's included" className="flex scroll-mt-44 flex-wrap gap-8">
-      <div className="flex-[1_1_260px]">
-        <h2 className="mb-3.5 font-serif text-[28px] font-medium text-ink">Included</h2>
-        <ul className="space-y-2.5">
-          {it.included.map((x) => (
-            <li key={x} className="flex gap-2.5 text-[14px] leading-normal text-[#2d333c]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f7a4f" strokeWidth="2" aria-hidden className="mt-0.5 shrink-0"><path d="M20 6 9 17l-5-5" /></svg>{x}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="flex-[1_1_260px]">
-        <h2 className="mb-3.5 font-serif text-[28px] font-medium text-ink">Not included</h2>
-        <ul className="space-y-2.5">
-          {it.excluded.map((x) => (
-            <li key={x} className="flex gap-2.5 text-[14px] leading-normal text-[#2d333c]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a3452f" strokeWidth="2" aria-hidden className="mt-0.5 shrink-0"><path d="M18 6 6 18M6 6l12 12" /></svg>{x}
-            </li>
-          ))}
-        </ul>
+    <section id="prices" aria-labelledby="prices-title" className="scroll-mt-16">
+      <h2 id="prices-title" className={`${h2} mb-4`}>Price and what’s included</h2>
+      <div className="overflow-hidden rounded-[2px] border border-line bg-white">
+        <div className="p-5 sm:p-7"><PriceTable it={it} /></div>
+        <Inclusions included={it.included} excluded={it.excluded} />
       </div>
     </section>
   );
 }
 
-// Real reviews only. Until there are some, point to the review sites instead of inventing quotes.
+// Real reviews only. Hidden until there are some.
 export function Reviews({ it }: { it: Itinerary }) {
+  if (!it.reviews?.length) return null;
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="scroll-mt-44">
+    <section id="reviews" aria-labelledby="reviews-title" className="scroll-mt-16">
       <h2 id="reviews-title" className={`${h2} mb-4`}>What travellers say</h2>
-      {it.reviews?.length ? (
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
           {it.reviews.map((r) => (
-            <li key={r.name + r.month} className="border border-[#e6dfd3] p-[22px] text-[14px] leading-[1.7] text-[#4a4f57]">
-              <p aria-label={`${r.rating} out of 5`} className="text-[#8A6532]">{"★".repeat(r.rating)}</p>
+            <li key={r.name + r.month} className="border border-[#E7E4DF] p-[22px] text-[14px] leading-[1.7] text-[#5E554A]">
+              <p aria-label={`${r.rating} out of 5`} className="text-gold-dark">{"★".repeat(r.rating)}</p>
               <p className="mt-2">“{r.text}”</p>
               <p className="mt-3 text-[13px] font-semibold text-ink">{r.name}, {r.country} · {r.month} · {r.source}</p>
             </li>
           ))}
         </ul>
-      ) : (
-        <div className="border border-[#e6dfd3] p-[22px] text-[14px] leading-[1.7] text-[#4a4f57]">
-          Reviews for this itinerary are coming soon. Meanwhile, read what our guests say on{" "}
-          <a href={site.social.tripadvisor} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#8A6532] underline underline-offset-4">Tripadvisor</a>.
-        </div>
-      )}
     </section>
   );
 }
 
+// Guides from the journal: the most relevant one large with its summary, the others smaller beside it.
 export function JournalLinks({ posts }: { posts: Post[] }) {
   if (!posts.length) return null;
+  const [lead, ...rest] = posts;
+  const meta = (p: Post) => <span className="block text-[13px] text-gold-dark">{p.category} · {p.readingTime} min read</span>;
+  const photo = (p: Post, sizes: string, className: string) => (
+    <span className={`relative block shrink-0 overflow-hidden bg-tint ${className}`}>
+      <Image src={p.heroImage.src} alt="" fill sizes={sizes} quality={85} className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none" />
+    </span>
+  );
+  const card = "group flex overflow-hidden rounded-[2px] border border-line bg-white text-ink transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[0_14px_30px_-20px_rgba(43,38,32,0.4)]";
   return (
     <section aria-labelledby="guides-title">
-      <h2 id="guides-title" className={`${h2} mb-4`}>Plan with our guides</h2>
-      <ul className="divide-y divide-[#e6dfd3] border-y border-[#e6dfd3]">
-        {posts.map((p) => (
-          <li key={p.slug}>
-            <Link href={`/journal/${p.slug}`} className="group flex items-center justify-between gap-4 py-4 text-ink">
-              <span>
-                <span className="block text-[11px] tracking-[0.14em] text-[#8A6532]">{p.category.toUpperCase()} · {p.readingTime} MIN READ</span>
-                <span className="font-serif text-[21px] font-medium leading-tight group-hover:text-[#8A6532]">{p.fullTitle}</span>
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+        <div>
+          <h2 id="guides-title" className={h2}>Plan with our guides</h2>
+          <p className="mt-1 text-[15px] text-stone">Short reads from our team to help you prepare for this trip.</p>
+        </div>
+        <Link href="/journal" className="flex min-h-[44px] items-center gap-1.5 text-[14px] text-gold-dark underline-offset-4 hover:underline">All travel guides <Arrow /></Link>
+      </div>
+      <ul className="grid gap-3 sm:gap-4">
+        <li>
+          <Link href={`/journal/${lead.slug}`} className={`${card} flex-col sm:flex-row`}>
+            {photo(lead, "(min-width:640px) 380px, 100vw", "h-[190px] sm:h-auto sm:min-h-[230px] sm:w-[44%]")}
+            <span className="flex flex-1 flex-col p-5 sm:p-7">
+              {meta(lead)}
+              <span className="mt-2 font-serif text-[25px] font-medium leading-[1.15] transition-colors group-hover:text-gold-dark md:text-[27px]">{lead.fullTitle}</span>
+              <span className="mt-2.5 text-[15px] leading-[1.6] text-body">{lead.excerpt}</span>
+              <span className="mt-auto flex items-center gap-1.5 pt-4 text-[14px] font-medium text-ink">
+                Read the guide <Arrow className="text-gold transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
               </span>
-              <span aria-hidden className="text-[#8A6532]">→</span>
-            </Link>
+            </span>
+          </Link>
+        </li>
+        {rest.length > 0 && (
+          <li>
+            <ul className={`grid gap-3 sm:gap-4 ${rest.length > 1 ? "sm:max-lg:grid-cols-2 xl:grid-cols-2" : ""}`}>
+              {rest.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/journal/${p.slug}`} className={`${card} h-full`}>
+                    {photo(p, "120px", "w-[104px] sm:w-[120px]")}
+                    <span className="flex min-h-[110px] flex-1 flex-col justify-center gap-1.5 p-4">
+                      {meta(p)}
+                      <span className="font-serif text-[19px] font-medium leading-[1.2] transition-colors group-hover:text-gold-dark">{p.fullTitle}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </li>
-        ))}
+        )}
       </ul>
     </section>
   );
 }
 
-export function SimilarItineraries({ cards }: { cards: ItineraryCard[] }) {
-  if (!cards.length) return null;
+// How another trip differs from this one, in two short notes: its length, and the places it adds (or leaves out).
+const GATEWAYS = /^(arusha|moshi|karatu|nairobi|kigali|entebbe|dar es salaam)$/i // towns for a night on the way, not places people choose a trip for;
+const areaKey = (p: string) => p.toLowerCase().replace(/^(central|northern|southern|western|eastern) /, "");
+function differences(base: Itinerary, other: Itinerary): string[] {
+  const d = other.days - base.days;
+  const notes = [d === 0 ? "Same length" : `${Math.abs(d)} ${Math.abs(d) === 1 ? "day" : "days"} ${d > 0 ? "longer" : "shorter"}`];
+  const places = (x: Itinerary) => [...new Set(x.route.map((r) => r.place).filter((p) => !GATEWAYS.test(p)))];
+  const has = (x: Itinerary, p: string) => places(x).some((q) => areaKey(q) === areaKey(p));
+  const adds = places(other).filter((p) => !has(base, p));
+  const skips = places(base).filter((p) => !has(other, p));
+  const list = (a: string[]) => (a.length > 2 ? `${a.slice(0, 2).join(", ")} and more` : a.join(" and "));
+  if (adds.length) notes.push(`Adds ${list(adds)}`);
+  else if (skips.length) notes.push(`Without ${list(skips)}`);
+  return notes;
+}
+
+// Other trips to compare, each saying how it differs from this one. Swipe through them on phones.
+export function SimilarItineraries({ base, trips }: { base: Itinerary; trips: Itinerary[] }) {
+  if (!trips.length) return null;
   return (
-    <section aria-labelledby="similar-title" className="bg-[#F1EADF] px-[5%] py-16">
-      <div className="mx-auto max-w-[1280px]">
-        <h2 id="similar-title" className="mb-7 font-serif text-[34px] font-medium md:text-[40px]">Similar <em className="not-italic">journeys</em></h2>
-        <ul className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {cards.map((c) => <li key={c.slug}><ItineraryCardView c={c} /></li>)}
-        </ul>
+    <section aria-labelledby="similar-title" className="border-y border-line bg-linen py-12 md:py-14">
+      <div className="mx-auto w-[90%] max-w-[1280px]">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+          <div>
+            <h2 id="similar-title" className={h2}>Similar journeys</h2>
+            <p className="mt-1 text-[15px] text-stone">Not quite right? Compare these with the trip above.</p>
+          </div>
+          <Link href="/tours" className="flex min-h-[44px] items-center gap-1.5 text-[14px] text-gold-dark underline-offset-4 hover:underline">All journeys <Arrow /></Link>
+        </div>
       </div>
+      {/* a swipeable strip on phones and tablets, two in a row from laptop width up */}
+      <ul className="no-scrollbar mx-auto flex w-full max-w-[1280px] snap-x snap-mandatory gap-4 overflow-x-auto px-[5%] pb-2 lg:grid lg:w-[90%] lg:grid-cols-2 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0 max-lg:scroll-px-[5%]">
+        {trips.map((t) => (
+          <li key={t.slug} className="w-[min(560px,86%)] shrink-0 snap-start lg:w-auto">
+            <ItineraryCardView c={toItineraryCard(t)} notes={differences(base, t)} homeCountry={base.country} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

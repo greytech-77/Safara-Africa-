@@ -36,11 +36,11 @@ export default function ArticleToc({ items, title, slug }: { items: { id: string
       setTimeout(() => setCopied(false), 2000);
     } catch { /* clipboard blocked */ }
   };
-  const btn = "grid size-11 place-items-center border border-[#cfc6b8] bg-white text-ink transition-colors hover:border-ink";
+  const btn = "grid size-11 place-items-center border border-[#CFCBC4] bg-white text-ink transition-colors hover:border-ink";
 
   return (
     <nav aria-label="On this page" className="flex flex-col gap-3 text-[13px]">
-      <p className="text-[11px] tracking-[0.2em] text-[#6b665e]">ON THIS PAGE</p>
+      <p className="text-[13px] tracking-[0.12em] text-[#6b665e]">ON THIS PAGE</p>
       <ol className="flex flex-col gap-3">
         {items.map((i) => (
           <li key={i.id}>
@@ -54,14 +54,14 @@ export default function ArticleToc({ items, title, slug }: { items: { id: string
           </li>
         ))}
       </ol>
-      <div className="mt-2 flex items-center gap-2.5 border-t border-[#e6dfd3] pt-4">
+      <div className="mt-2 flex items-center gap-2.5 border-t border-[#E7E4DF] pt-4">
         <button type="button" onClick={share} aria-label="Share on WhatsApp" className={btn}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z" /></svg>
         </button>
         <button type="button" onClick={copy} aria-label="Copy link" className={btn}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" /><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></svg>
         </button>
-        <span role="status" className="text-[12px] text-[#2f7a4f]">{copied ? "Link copied" : ""}</span>
+        <span role="status" className="text-[13px] text-[#2f7a4f]">{copied ? "Link copied" : ""}</span>
       </div>
     </nav>
   );

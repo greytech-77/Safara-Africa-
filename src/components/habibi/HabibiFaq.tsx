@@ -28,7 +28,7 @@ export default function HabibiFaq({ items }: { items: { q: string; a: string }[]
                 </span>
               </button>
             </h3>
-            <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} hidden={!isOpen} className="pb-6 pe-14 text-[16px] font-light leading-[1.8] text-body">
+            <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} hidden={!isOpen} className="pb-6 pe-14 text-[16px] leading-[1.8] text-body">
               {it.a}
             </div>
           </li>

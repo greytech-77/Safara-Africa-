@@ -16,7 +16,7 @@ export function GET() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#c3cad4" }}>
           <span>Safari · Kilimanjaro · Zanzibar · Travel rules</span>
-          <span>Safara Africa Expeditions · Arusha</span>
+          <span>Safara Africa Expeditions · Tanzania</span>
         </div>
       </div>
     ),

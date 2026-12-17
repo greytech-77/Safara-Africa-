@@ -47,7 +47,8 @@
    "All meals and drinks included",
    "Crater-rim views"
   ],
-  "image": "/images/lodges/placeholders/andbeyond-ngorongoro-crater-lodge.jpg"
+  "image": "1507088164404-020d1e905959",
+  "imageAlt": "Lions in the Ngorongoro Crater"
  },
  "angama-mara": {
   "slug": "angama-mara",
@@ -72,7 +73,8 @@
    "Shop and photo studio",
    "Full board"
   ],
-  "image": "/images/lodges/placeholders/angama-mara.jpg"
+  "image": "1518459384564-ecfd8e80721f",
+  "imageAlt": "Wildebeest on the plains of the Maasai Mara ecosystem"
  },
  "tarangire-treetops": {
   "slug": "tarangire-treetops",
@@ -122,7 +124,8 @@
    "Kitchen garden",
    "Full board"
   ],
-  "image": "/images/lodges/placeholders/tortilis-camp.jpg"
+  "image": "1489392191049-fc10c97e64b6",
+  "imageAlt": "Acacia trees on the plains below Mount Kilimanjaro"
  },
  "gibbs-farm": {
   "slug": "gibbs-farm",
@@ -197,7 +200,8 @@
    "Hillside views",
    "Full board"
   ],
-  "image": "/images/lodges/placeholders/saruni-samburu.jpg"
+  "image": "1702498257321-6b5907efcda5",
+  "imageAlt": "A giraffe in soft morning light"
  },
  "clouds-mountain-gorilla-lodge": {
   "slug": "clouds-mountain-gorilla-lodge",
@@ -222,7 +226,8 @@
    "Massage treatments",
    "Full board"
   ],
-  "image": "/images/lodges/placeholders/clouds-mountain-gorilla-lodge.jpg"
+  "image": "1653645800971-b46f2322da3c",
+  "imageAlt": "Walkers in a misty rainforest"
  },
  "bwindi-lodge": {
   "slug": "bwindi-lodge",
@@ -297,7 +302,8 @@
    "Exclusive area of the park",
    "Full board"
   ],
-  "image": "/images/lodges/placeholders/magashi.jpg"
+  "image": "1664793484534-497c51a08efb",
+  "imageAlt": "Zebras on open grassland"
  },
  "one-and-only-gorillas-nest": {
   "slug": "one-and-only-gorillas-nest",
@@ -322,7 +328,8 @@
    "Fireplaces",
    "Close to the park headquarters"
   ],
-  "image": "/images/lodges/placeholders/one-and-only-gorillas-nest.jpg"
+  "image": "1773975006646-04184f1eb137",
+  "imageAlt": "A mountain gorilla among green leaves"
  },
  "primate-lodge-kibale": {
   "slug": "primate-lodge-kibale",
@@ -347,7 +354,8 @@
    "Short walk to the tracking start",
    "Full board"
   ],
-  "image": "/images/lodges/placeholders/primate-lodge-kibale.jpg"
+  "image": "1782664467973-7d3c93f8c47e",
+  "imageAlt": "A chimpanzee resting in the forest"
  },
  "bisate-lodge": {
   "slug": "bisate-lodge",
@@ -372,7 +380,8 @@
    "Lounge and dining area",
    "Full board"
   ],
-  "image": "/images/lodges/placeholders/bisate-lodge.jpg"
+  "image": "1773975006646-04184f1eb137",
+  "imageAlt": "A mountain gorilla among green leaves"
  },
  "one-and-only-nyungwe-house": {
   "slug": "one-and-only-nyungwe-house",
@@ -397,6 +406,7 @@
    "Tea plantation setting",
    "Forest views"
   ],
-  "image": "/images/lodges/placeholders/one-and-only-nyungwe-house.jpg"
+  "image": "1489640818597-89b1edc97db5",
+  "imageAlt": "A road through thick green forest"
  }
 }

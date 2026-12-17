@@ -2,10 +2,10 @@
 import Image from "next/image";
 import Link from "next/link";
 
-// Section band: edge-to-edge padding, alternating white and cream grounds.
-export function Band({ id, tone = "white", label, children, className = "", tight = false }: { id?: string; tone?: "white" | "cream"; label?: string; children: React.ReactNode; className?: string; tight?: boolean }) {
+// Section band: edge-to-edge padding, all on the one warm white; tone line adds a hairline above and below.
+export function Band({ id, tone = "plain", label, children, className = "", tight = false }: { id?: string; tone?: "plain" | "line"; label?: string; children: React.ReactNode; className?: string; tight?: boolean }) {
   return (
-    <section id={id} aria-label={label} className={`scroll-mt-16 ${tight ? "py-10 lg:py-14" : "py-16 lg:py-24"} ${tone === "cream" ? "bg-cream" : "bg-white"} ${className}`}>
+    <section id={id} aria-label={label} className={`scroll-mt-16 ${tight ? "py-10 lg:py-14" : "py-[48px] lg:py-[64px]"} ${tone === "line" ? "border-y border-line bg-linen" : "bg-linen"} ${className}`}>
       <div className="container-x">{children}</div>
     </section>
   );
@@ -25,7 +25,7 @@ export function ImageCards({ items, columns = 3 }: { items: CardItem[]; columns?
       {items.map((it) => {
         const body = (
           <>
-            <div className="relative aspect-[3/2] overflow-hidden bg-sand">
+            <div className="relative aspect-[3/2] overflow-hidden bg-tint">
               <Image src={it.image} alt={it.title} fill quality={85} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.06]" />
             </div>
             <h3 className="mt-4 font-serif text-[1.65rem] font-normal leading-tight text-ink transition-colors duration-300 group-hover:text-ochre">{it.title}</h3>
@@ -47,7 +47,7 @@ export function LodgeCards({ lodges, className = "" }: { lodges: LodgeTile[]; cl
       {lodges.map((l) => (
         <li key={l.slug}>
           <Link href={`/lodges/${l.slug}`} className="group block">
-            <div className="relative mb-4 aspect-[31/40] overflow-hidden bg-sand">
+            <div className="relative mb-4 aspect-[31/40] overflow-hidden bg-tint">
               <Image src={l.image} alt={l.name} fill quality={85} sizes="(min-width:1024px) 66vw, (min-width:640px) 100vw, 200vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
             </div>
             <p className="text-ink/75">{l.area}, {l.country}</p>

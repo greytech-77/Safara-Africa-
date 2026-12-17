@@ -39,7 +39,7 @@ export default function SearchOverlay({ items, open, onClose }: { items: SearchI
       aria-label="Search"
       inert={!open}
       onKeyDown={onKey}
-      className={`fixed inset-0 z-[1100] overflow-y-auto bg-white text-ink transition-[opacity,visibility] duration-[250ms] ${open ? "visible opacity-100" : "invisible opacity-0"}`}
+      className={`fixed inset-0 z-[1100] overflow-y-auto bg-linen text-ink transition-[opacity,visibility] duration-[250ms] ${open ? "visible opacity-100" : "invisible opacity-0"}`}
     >
       <div className="container-x max-w-3xl pt-8 sm:pt-16">
         <div className="flex justify-end">
@@ -65,7 +65,7 @@ export default function SearchOverlay({ items, open, onClose }: { items: SearchI
             <li key={r.href} id={`sr-${i}`} role="option" aria-selected={i === sel}>
               <Link href={r.href} onClick={onClose} onMouseEnter={() => setSel(i)} className={`flex items-baseline justify-between gap-6 border-b border-line py-4 ${i === sel ? "text-ochre" : ""}`}>
                 <span className="font-serif text-xl">{r.label}</span>
-                <span className="shrink-0 text-right text-[12px] uppercase tracking-[0.14em] text-stone">{r.kind}{r.meta ? ` · ${r.meta}` : ""}</span>
+                <span className="shrink-0 text-right text-[13px] uppercase tracking-[0.14em] text-stone">{r.kind}{r.meta ? ` · ${r.meta}` : ""}</span>
               </Link>
             </li>
           ))}

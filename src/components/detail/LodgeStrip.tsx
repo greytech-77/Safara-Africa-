@@ -83,7 +83,7 @@ export default function LodgeStrip({
                 href={`/lodges/${l.slug}`}
                 className="group block outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ochre"
               >
-                <span className="relative block h-[var(--hm)] w-full overflow-hidden bg-sand md:h-[var(--h)]">
+                <span className="relative block h-[var(--hm)] w-full overflow-hidden bg-tint md:h-[var(--h)]">
                   <Image
                     src={l.image}
                     alt={l.name}
@@ -94,7 +94,7 @@ export default function LodgeStrip({
                     className="object-cover"
                   />
                 </span>
-                <span className="mt-4 block text-[11px] uppercase tracking-[0.18em] text-stone">{l.location}</span>
+                <span className="mt-4 block text-[13px] uppercase tracking-[0.12em] text-stone">{l.location}</span>
                 <span className="mt-1.5 inline-block border-b border-transparent font-serif text-[22px] leading-tight text-ink transition-colors duration-300 group-hover:border-ink/60 group-hover:text-ochre-dark md:text-[26px]">{l.name}</span>
               </Link>
             </li>

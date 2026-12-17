@@ -1,20 +1,27 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import Image from "next/image";
-import { itineraries, getItinerary, tiersOf, toItineraryCard, priceFor, type Itinerary } from "@/content/itineraries";
+import { notFound, redirect } from "next/navigation";
+import { itineraries, getItinerary, tiersOf, priceFor, type Itinerary } from "@/content/itineraries";
+import { isHeldTour } from "@/content/tours";
 import { posts, getPost, type Post } from "@/content/journal";
 import { site } from "@/content/site";
 import { abs, breadcrumbs, ld, publisher } from "@/lib/seo";
 import JsonLd from "@/components/journal/JsonLd";
-import FaqAccordion from "@/components/journal/FaqAccordion";
 import ItineraryState from "@/components/itinerary/ItineraryState";
-import { TierSwitch, DayPlan } from "@/components/itinerary/TierAndDays";
+import TripQuestions from "@/components/itinerary/TripQuestions";
+import { DayPlan } from "@/components/itinerary/TierAndDays";
 import { BookingSidebar, MobileBookingBar, PdfBand } from "@/components/itinerary/Booking";
-import { ItineraryHero, Highlights, PriceTable, Inclusions, JournalLinks, SimilarItineraries } from "@/components/itinerary/Sections";
+import SectionNav, { type SectionLink } from "@/components/detail/SectionNav";
+import { ItineraryHero, Highlights, PriceAndInclusions, JournalLinks, Reviews, SimilarItineraries } from "@/components/itinerary/Sections";
+
+const SECTIONS: SectionLink[] = [
+  { id: "overview", label: "Overview" },
+  { id: "days", label: "Day by day" },
+  { id: "prices", label: "Price" },
+  { id: "faq", label: "Questions" },
+];
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
 export function generateStaticParams() {
   return itineraries.map((i) => ({ slug: i.slug }));
 }
@@ -50,11 +57,13 @@ function guidesFor(it: Itinerary): Post[] {
 }
 
 export default async function ItineraryPage({ params }: Props) {
-  const it = getItinerary((await params).slug);
+  const { slug } = await params;
+  if (isHeldTour(slug)) redirect("/tours"); // kept off the site for now, see `publish` in content/site.ts
+  const it = getItinerary(slug);
   if (!it) notFound();
   const tiers = tiersOf(it);
-  const defaultTier = tiers.find((t) => priceFor(it, t, 2) !== null) ?? (tiers.includes("luxury") && tiers.length > 1 ? "luxury" : tiers[0] ?? "midrange");
-  const similar = it.relatedSlugs.map(getItinerary).filter((x): x is Itinerary => !!x).slice(0, 3).map(toItineraryCard);
+  const defaultTier = tiers.find((t) => priceFor(it, t, 2) !== null) ?? tiers[0] ?? "midrange";
+  const similar = it.relatedSlugs.map(getItinerary).filter((x): x is Itinerary => !!x).slice(0, 2);
   const guides = guidesFor(it);
   const url = `/tours/${it.slug}`;
   const title = fullTitle(it);
@@ -82,7 +91,7 @@ export default async function ItineraryPage({ params }: Props) {
           },
         })),
       },
-      ...(prices.length && !it.placeholderPrices
+      ...(prices.length
         ? { offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), availability: "https://schema.org/InStock", url: abs(url) } }
         : {}),
       provider: publisher,
@@ -94,36 +103,24 @@ export default async function ItineraryPage({ params }: Props) {
   return (
     <ItineraryState it={it} tiers={tiers} defaultTier={defaultTier}>
       <JsonLd data={jsonLd} />
-      {/* space under the fixed (white) header */}
-      <div aria-hidden className="h-[101px] bg-white" />
-
       <ItineraryHero it={it} />
-      {/* one hero photo under the title */}
-      {it.heroImages[0] && (
-        <div className="relative mx-auto h-[280px] w-[90%] max-w-[1280px] overflow-hidden bg-[#e6dfd3] sm:h-[420px] lg:h-[520px]">
-          <Image src={it.heroImages[0].src} alt={it.heroImages[0].alt} fill priority quality={90} sizes="(min-width:1280px) 1280px, 90vw" className="object-cover" />
-        </div>
-      )}
+      <SectionNav label={`${title} sections`} links={SECTIONS} />
 
-      <div className="mx-auto flex w-[90%] max-w-[1280px] flex-wrap items-start gap-14 pb-16 pt-12">
-        <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-14">
+      <div className="mx-auto flex w-[90%] max-w-[1280px] flex-wrap items-start gap-12 pb-14 pt-9 lg:flex-nowrap">
+        <div className="flex w-full min-w-0 flex-col gap-12 lg:flex-1">
           <Highlights it={it} />
 
-          <section id="days" aria-labelledby="days-title" className="scroll-mt-44">
-            <div className="mb-2 flex flex-wrap items-end justify-between gap-4">
-              <h2 id="days-title" className="font-serif text-[32px] font-medium leading-tight text-ink md:text-[38px]">Day by day</h2>
-              <TierSwitch />
-            </div>
+          <section id="days" aria-labelledby="days-title" className="scroll-mt-16">
             <DayPlan days={it.dayPlan} />
           </section>
 
-          <PriceTable it={it} />
-          <Inclusions it={it} />
+          <PriceAndInclusions it={it} />
           <PdfBand />
+          <Reviews it={it} />
 
-          <section id="faq" aria-labelledby="faq-title" className="scroll-mt-44">
-            <h2 id="faq-title" className="mb-2 font-serif text-[32px] font-medium leading-tight text-ink md:text-[38px]">Questions about this trip</h2>
-            <FaqAccordion faqs={it.faqs} id={`faq-${it.slug}`} />
+          <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16">
+            <h2 id="faq-title" className="mb-3 font-serif text-[30px] font-medium leading-tight text-ink md:text-[36px]">Questions about this trip</h2>
+            <TripQuestions faqs={it.faqs} title={title} />
           </section>
 
           <JournalLinks posts={guides} />
@@ -132,7 +129,7 @@ export default async function ItineraryPage({ params }: Props) {
         <BookingSidebar title={title} />
       </div>
 
-      <SimilarItineraries cards={similar} />
+      <SimilarItineraries base={it} trips={similar} />
       <MobileBookingBar />
     </ItineraryState>
   );

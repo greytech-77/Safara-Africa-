@@ -7,11 +7,11 @@ import { Inline } from "./Inline";
 export default function FaqAccordion({ faqs, id }: { faqs: Faq[]; id: string }) {
   const [open, setOpen] = useState(0);
   return (
-    <div className="flex flex-col border-t border-[#e6dfd3]">
+    <div className="flex flex-col border-t border-[#E7E4DF]">
       {faqs.map((f, i) => {
         const on = open === i;
         return (
-          <div key={f.q} className="border-b border-[#e6dfd3]">
+          <div key={f.q} className="border-b border-[#E7E4DF]">
             <h3 className="m-0">
               <button
                 type="button"
@@ -22,7 +22,7 @@ export default function FaqAccordion({ faqs, id }: { faqs: Faq[]; id: string }) 
                 className="flex min-h-[44px] w-full items-center justify-between gap-4 py-5 text-left font-serif text-[22px] font-medium leading-snug text-ink"
               >
                 {f.q}
-                <span aria-hidden className="font-sans text-[20px] text-[#8A6532]">{on ? "−" : "+"}</span>
+                <span aria-hidden className="font-sans text-[20px] text-gold-dark">{on ? "−" : "+"}</span>
               </button>
             </h3>
             <div id={`${id}-a${i}`} role="region" aria-labelledby={`${id}-q${i}`} hidden={!on}>

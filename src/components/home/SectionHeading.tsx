@@ -1,7 +1,7 @@
-// Two-line section heading: the second line is in the handwritten script, on its own line.
-// e.g. <SectionHeading title="Your tailor-made" italic="journey" />
-// Both lines share one colour (ink, or linen on dark bands); the second line is in the handwritten script.
-// italicClassName may add classes to the second line, but its text colours are ignored so the line always matches the first.
+// Two-line section heading, e.g. <SectionHeading title="Your tailor-made" italic="journey" />
+// The second line is in Cormorant italic. `script` switches it to the handwritten font: use that for one heading per page
+// at most, so it stays an accent and the headings stay easy to read.
+// Both lines share one colour; text colours in italicClassName are ignored so the line always matches the first.
 export default function SectionHeading({
   title,
   italic,
@@ -11,25 +11,29 @@ export default function SectionHeading({
   className = "",
   color,
   italicClassName = "",
+  script = false,
+  oneLine = false,
   as: Tag = "h2",
 }: {
   title: string;
-  italic: string;
+  italic?: string; // leave out for a one-line heading
   light?: boolean;
   center?: boolean;
   id?: string;
   className?: string;
   color?: string;
   italicClassName?: string;
+  script?: boolean;
+  oneLine?: boolean; // both parts on one line on desktop and smaller on phones, to save height
   as?: "h1" | "h2";
 }) {
   return (
     <Tag
       id={id}
-      className={`font-serif text-[clamp(40px,4.2vw,58px)] font-medium leading-[1.05] ${color ?? (light ? "text-linen" : "text-ink")} ${center ? "text-center" : ""} ${className}`}
+      className={`font-serif ${oneLine ? "text-[34px] sm:text-[clamp(40px,4.2vw,58px)]" : "text-[clamp(40px,4.2vw,58px)]"} font-medium leading-[1.05] ${color ?? (light ? "text-linen" : "text-ink")} ${center ? "text-center" : ""} ${className}`}
     >
-      <span className="block">{title}</span>
-      <span className={`script-line block ${italicClassName.split(" ").filter((c) => !c.startsWith("text-")).join(" ")}`}>{italic}</span>
+      <span className={oneLine ? "block lg:inline" : "block"}>{title}</span>{oneLine && " "}
+      {italic && <span className={`${script ? "script-line" : "font-normal italic"} ${oneLine ? "block lg:inline" : "block"} ${italicClassName.split(" ").filter((c) => !c.startsWith("text-")).join(" ")}`}>{italic}</span>}
     </Tag>
   );
 }

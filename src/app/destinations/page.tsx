@@ -6,7 +6,7 @@ import { Band, H2, ImageCards } from "@/components/detail/Cards";
 import { destinations, getDestination, REGIONS } from "@/content/destinations";
 import { img } from "@/content/site";
 
-export const metadata: Metadata = { title: "Destinations", description: "Tanzania’s national parks, mountains and islands, and safaris in Kenya, Uganda and Rwanda." };
+export const metadata: Metadata = { title: "Destinations", alternates: { canonical: "/destinations" }, description: "The parks, mountains and islands of Tanzania, Kenya, Uganda and Rwanda: where each one is, when to go and what you will see." };
 
 const blurbs: Record<string, string> = {
   "Northern Circuit": "The classic safari: the Serengeti, the Ngorongoro Crater, Tarangire and Lake Manyara, all within reach of Arusha.",
@@ -38,21 +38,24 @@ export default function DestinationsPage() {
 
   return (
     <>
-      <PageHero image="1580145575237-75fec2a0320b" eyebrow="Where we travel" title={<>Tanzania & <span className="hand">East Africa</span></>} intro="We are based in Tanzania and plan safaris across East Africa. Most journeys combine more than one place, in whatever order suits you." />
+      <PageHero script image="1580145575237-75fec2a0320b" title={countries.length > 1 ? "Tanzania and East Africa" : "Parks, peaks and islands of Tanzania"} intro="Most trips combine two or three of these places, in whatever order suits you." />
 
-      <Band tone="cream" label="Countries">
-        <ImageCards columns={4} items={countries.map(card)} />
-      </Band>
+
+      {countries.length > 1 && (
+        <Band label="Countries">
+          <ImageCards columns={4} items={countries.map(card)} />
+        </Band>
+      )}
 
       {groups.map((g, i) => (
-        <Band key={g.key} tone={i % 2 ? "cream" : "white"} label={g.key}>
+        <Band key={g.key} tone={i % 2 ? "plain" : "line"} label={g.key}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
               <H2>{g.key}</H2>
               <p className="mt-3 leading-7 text-ink/75">{blurbs[g.key]}</p>
             </div>
             {g.country && (
-              <Link href={`/destinations/${g.country}`} className="rounded-full border border-line-strong px-6 py-3 text-[15px] font-medium text-ink transition-colors hover:border-ink">
+              <Link href={`/destinations/${g.country}`} className="btn-secondary">
                 {g.key} overview
               </Link>
             )}

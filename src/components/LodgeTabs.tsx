@@ -11,7 +11,7 @@ export default function LodgeTabs({ title, intro, countries }: { title: React.Re
   const current = countries.find((c) => c.name === active) ?? countries[0];
 
   return (
-    <section aria-labelledby="home-lodges-title" className="bg-cream py-12 lg:py-16">
+    <section aria-labelledby="home-lodges-title" className="border-y border-line bg-linen py-12 lg:py-16">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-3xl">
@@ -36,10 +36,10 @@ export default function LodgeTabs({ title, intro, countries }: { title: React.Re
           {current?.lodges.slice(0, 4).map((l) => (
             <li key={l.slug}>
               <Link href={`/lodges/${l.slug}`} className="group block outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ochre">
-                <span className="relative block aspect-[6/7] w-full overflow-hidden bg-sand">
+                <span className="relative block aspect-[6/7] w-full overflow-hidden bg-tint">
                   <Image src={l.image} alt={l.name} fill quality={90} sizes="(min-width:1024px) 300px, 50vw" className="object-cover" />
                 </span>
-                <span className="mt-4 block text-[11px] uppercase tracking-[0.18em] text-stone">{l.location}</span>
+                <span className="mt-4 block text-[13px] uppercase tracking-[0.12em] text-stone">{l.location}</span>
                 <span className="mt-1.5 inline-block border-b border-transparent font-serif text-[22px] leading-tight text-ink transition-colors duration-300 group-hover:border-ink/60 group-hover:text-ochre-dark md:text-[24px]">{l.name}</span>
               </Link>
             </li>
@@ -47,7 +47,7 @@ export default function LodgeTabs({ title, intro, countries }: { title: React.Re
         </ul>
 
         <div className="mt-10 flex justify-center">
-          <Link href="/lodges" className="inline-flex items-center gap-2 rounded-[6px] border border-accent bg-accent px-7 py-3.5 text-[14px] font-medium text-white transition-colors duration-[250ms] hover:border-ochre-dark hover:bg-ochre-dark">
+          <Link href="/lodges" className="inline-flex items-center gap-2 rounded-[2px] border border-accent bg-accent px-7 py-3.5 text-[14px] font-medium text-white transition-colors duration-[250ms] hover:border-ochre-dark hover:bg-ochre-dark">
             View all accommodations
           </Link>
         </div>

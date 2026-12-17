@@ -5,25 +5,29 @@
     npm run dev        # http://localhost:3000
     npm run build && npm start
 
-## Your own photos
-Copy the `public/images` folder from your old project into this project's `public/` folder.
-The site then uses your hero photo and lodge photos automatically; until then it shows stock photos.
+## What to edit
+| You want to change | File |
+|---|---|
+| Phone, WhatsApp, address, licence, memberships, payments, reviews, founder | `src/content/site.ts` |
+| Which countries, trips and pages are public | `publish` in `src/content/site.ts` |
+| Trips and prices | `src/content/data/tours.json` |
+| Parks, mountains, islands | `src/content/data/places.json` |
+| Lodges | `src/content/data/lodges.json`, `src/content/lodge-details.ts` |
+| Journal | `src/content/data/journal.json`, `src/content/posts/` |
+| FAQs, team | `src/content/data/faqs.json`, `src/content/team.ts` |
 
-## Enquiry form email
-1. Create a free account at https://resend.com and verify your domain.
-2. Copy `.env.example` to `.env.local` and fill in RESEND_API_KEY, ENQUIRY_TO and ENQUIRY_FROM.
-3. Restart the site. Without a key, enquiries are only logged in the server console.
+A value that is `null` or empty is not shown anywhere on the site. Fill it in and it appears everywhere it belongs.
+Keep it that way: do not put sample phone numbers, scores or licence numbers in the files.
 
-## Where to edit content
-- `src/content/site.ts`            phone, email, address, WhatsApp, licence numbers, review figures
-- `src/content/data/tours.json`    journeys, prices, itineraries, inclusions
-- `src/content/data/places.json`   parks, mountains, islands, countries
-- `src/content/data/lodges.json`, `journal.json`, `faqs.json`, `styles.json`, `team.json`
-- `src/app/terms/page.tsx`         fill in the [__] deposit and balance figures
-- Logos: `public/brand/`
+Before launch, work through [docs/owner-checklist.md](docs/owner-checklist.md).
 
-## Before launch
-- Replace placeholder phone (+255 000 000 000), address, WhatsApp and licence numbers in `site.ts`.
-- Review figures are samples: replace them and set `reviewsAreSamples: false` (or remove the section).
-- Have the privacy policy and booking terms checked, then remove the draft notes on those pages.
-- Old site URLs (/parks/..., /beaches/..., /trekking/..., /accommodations/...) redirect to the new pages.
+## How enquiries reach you
+Every form uses `src/lib/deliver.ts`. Copy `.env.example` to `.env.local` and set one or both:
+
+1. **Email**: `RESEND_API_KEY`. The team gets the enquiry and the visitor gets a confirmation with a reference.
+2. **Enquiry sheet**: `LEADS_WEBHOOK_URL`. Follow the steps at the top of `docs/enquiry-sheet.gs`.
+
+With neither set, forms tell the visitor to email you instead. They never pretend an enquiry was sent.
+
+## Photos
+Stock photos are in `public/images/stock`. `IMAGES-NEEDED.md` lists the ones to replace with your own.

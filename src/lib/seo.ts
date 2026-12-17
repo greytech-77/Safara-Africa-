@@ -10,10 +10,11 @@ export const publisher = {
   "@id": `${SITE_URL}/#organization`,
   name: site.name,
   url: SITE_URL,
-  logo: { "@type": "ImageObject", url: abs("/brand/logo-navy.png") },
-  telephone: site.phone,
+  logo: { "@type": "ImageObject", url: abs("/brand/logo-wildebeest.png") },
+  ...(site.phone ? { telephone: site.phone } : {}),
   email: site.email,
-  address: { "@type": "PostalAddress", addressLocality: "Arusha", addressCountry: "TZ" },
+  address: { "@type": "PostalAddress", ...(site.address ? { streetAddress: site.address[0] } : {}), addressLocality: "Arusha", addressCountry: "TZ" },
+  ...(Object.values(site.social).some(Boolean) ? { sameAs: Object.values(site.social).filter(Boolean) } : {}),
 };
 
 export const breadcrumbs = (items: { name: string; path: string }[]) => ({

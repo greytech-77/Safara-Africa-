@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-broken/
 /out/
 
 # production
@@ -32,6 +33,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -42,3 +44,5 @@ next-env.d.ts
 
 # local test copy, never commit
 /.habibi-verify/
+
+.vercel

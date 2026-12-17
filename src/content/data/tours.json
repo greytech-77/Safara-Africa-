@@ -41,7 +41,7 @@
    "A short flight from the safari straight to the coast, with no long drive back"
   ],
   "bestTime": "June to October and December to February are the driest months for both the safari and the beach; June to October is also when Tarangire’s elephants gather along the river.",
-  "season": "Jun–Oct, Dec–Feb",
+  "season": "Jun-Oct, Dec-Feb",
   "start": "Kilimanjaro Airport",
   "end": "Stone Town",
   "stays": [
@@ -263,7 +263,7 @@
    "Ngorongoro",
    "Central Serengeti"
   ],
-  "image": "1779218449605-792bf0bef5e0",
+  "image": "lioness-green-plains",
   "featured": true,
   "price": 5645,
   "summary": "Ten fully private days in the finest camps of Tarangire, the Ngorongoro highlands and the Serengeti, with your own guide, a balloon flight and a light-aircraft flight back to Arusha.",
@@ -285,7 +285,7 @@
    "A sunrise balloon flight over the Serengeti, then a light-aircraft flight back instead of a long drive"
   ],
   "bestTime": "June to October is Tarangire’s dry season, when its elephant herds gather along the river. It is also the busiest time on the northern circuit, so the lodges book up first.",
-  "season": "Jun–Oct, Dec–Feb",
+  "season": "Jun-Oct, Dec-Feb",
   "start": "Kilimanjaro Airport",
   "end": "Arusha",
   "stays": [
@@ -509,7 +509,7 @@
    "The whole Serengeti, north to south, plus the Ngorongoro Crater"
   ],
   "bestTime": "River crossings: the herds are usually in the northern Serengeti from July to October. Crossings cannot be timed or guaranteed, and the northern camps fill early for these months.",
-  "season": "Jul–Oct",
+  "season": "Jul-Oct",
   "start": "Kilimanjaro Airport",
   "end": "Arusha",
   "stays": [
@@ -713,7 +713,7 @@
    "Your own private guide and vehicle throughout"
   ],
   "bestTime": "June to October is the dry season, when Tarangire’s elephants gather along the river; the Serengeti herds are on the southern plains from December to March.",
-  "season": "Jun–Oct, Dec–Feb",
+  "season": "Jun-Oct, Dec-Feb",
   "start": "Arusha",
   "end": "Arusha",
   "stays": [
@@ -888,7 +888,7 @@
    "The Serengeti and the Ngorongoro Crater on the same journey"
   ],
   "bestTime": "Calving season: the herds gather on the southern plains from about January to March, and most calves are born within a few weeks, often in February. Camps near Ndutu fill early for these months.",
-  "season": "Jan–Mar",
+  "season": "Jan-Mar",
   "start": "Kilimanjaro Airport",
   "end": "Arusha",
   "stays": [
@@ -1074,7 +1074,7 @@
    "Tarangire and the Ngorongoro Crater on the same journey"
   ],
   "bestTime": "The herds usually move through the central Serengeti in April to June on their way north, and again in November and December as they return south.",
-  "season": "Apr–Jun, Nov–Dec",
+  "season": "Apr-Jun, Nov-Dec",
   "start": "Kilimanjaro Airport",
   "end": "Arusha",
   "stays": [
@@ -1253,7 +1253,7 @@
    "Every climate zone on one mountain, from rainforest to arctic summit"
   ],
   "bestTime": "The driest months on Kilimanjaro are January to early March and June to October, the most popular times to climb, so book early for these dates.",
-  "season": "Jan–Feb, Jun–Oct",
+  "season": "Jan-Feb, Jun-Oct",
   "start": "Moshi",
   "end": "Moshi",
   "stays": [
@@ -1483,7 +1483,7 @@
    "Every climate zone on one mountain, from rainforest to arctic summit"
   ],
   "bestTime": "The driest months on Kilimanjaro are January to early March and June to October, the most popular times to climb, so book early for these dates.",
-  "season": "Jan–Feb, Jun–Oct",
+  "season": "Jan-Feb, Jun-Oct",
   "start": "Moshi",
   "end": "Moshi",
   "stays": [
@@ -1738,7 +1738,7 @@
    "Experienced mountain guides and porters throughout"
   ],
   "bestTime": "The driest months on Kilimanjaro are January to early March and June to October, the most popular times to climb, so book early for these dates.",
-  "season": "Jan–Feb, Jun–Oct",
+  "season": "Jan-Feb, Jun-Oct",
   "start": "Moshi",
   "end": "Moshi",
   "stays": [
@@ -1939,7 +1939,7 @@
    "A quieter mountain, ideal before Kilimanjaro or on its own"
   ],
   "bestTime": "The driest months on Mount Meru are June to October and December to February, the best times for clear summit views.",
-  "season": "Jun–Oct, Dec–Feb",
+  "season": "Jun-Oct, Dec-Feb",
   "start": "Arusha",
   "end": "Arusha",
   "stays": [
@@ -2085,7 +2085,7 @@
    "Your own private guide and vehicle throughout"
   ],
   "bestTime": "June to October is the dry season, when Tarangire’s elephants gather along the river and the crater’s grass is short for easy viewing.",
-  "season": "Jun–Oct, Dec–Feb",
+  "season": "Jun-Oct, Dec-Feb",
   "start": "Arusha",
   "end": "Arusha",
   "stays": [
@@ -2183,7 +2183,7 @@
    "A private guide who plans each day around recent sightings"
   ],
   "bestTime": "The Serengeti is rewarding all year; between December and March the herds are usually on the southern plains, and June to October brings dry, clear days.",
-  "season": "Jun–Oct, Dec–Feb",
+  "season": "Jun-Oct, Dec-Feb",
   "start": "Arusha",
   "end": "Arusha",
   "stays": [
@@ -2302,7 +2302,7 @@
    "Your own private guide and vehicle throughout"
   ],
   "bestTime": "June to October is the dry season: Tarangire’s elephants gather along the river, and the clear days are ideal for the Serengeti.",
-  "season": "Jun–Oct, Dec–Feb",
+  "season": "Jun-Oct, Dec-Feb",
   "start": "Arusha",
   "end": "Arusha",
   "stays": [
@@ -2441,7 +2441,7 @@
    "Three relaxed days on the white sands of the east coast"
   ],
   "bestTime": null,
-  "season": "Jun–Oct, Dec–Feb",
+  "season": "Jun-Oct, Dec-Feb",
   "start": "Stone Town",
   "end": "Stone Town",
   "stays": [
@@ -2586,7 +2586,7 @@
    "Ruaha’s big lion prides and kudu, far from the crowds"
   ],
   "bestTime": "June to October is the dry season in both the Serengeti and Ruaha, when wildlife gathers near water and the flying weather is at its best.",
-  "season": "Jun–Oct",
+  "season": "Jun-Oct",
   "start": "Kilimanjaro Airport",
   "end": "Stone Town",
   "stays": [
@@ -2805,7 +2805,7 @@
    "Nyerere, once part of the Selous Game Reserve, a UNESCO World Heritage Site"
   ],
   "bestTime": "June to October and January to February are the driest months in Nyerere, when wildlife gathers along the Rufiji River.",
-  "season": "Jan–Feb, Jun–Oct",
+  "season": "Jan-Feb, Jun-Oct",
   "start": "Stone Town",
   "end": "Stone Town",
   "stays": [
@@ -2902,7 +2902,7 @@
    "A small, quiet island far from the crowds"
   ],
   "bestTime": "Whale sharks are usually around Mafia from about October to March; sightings depend on the sharks and are never guaranteed.",
-  "season": "Oct–Mar",
+  "season": "Oct-Mar",
   "start": "Dar es Salaam",
   "end": "Dar es Salaam",
   "stays": [
@@ -3022,7 +3022,7 @@
    "A quiet island with few other visitors"
   ],
   "bestTime": null,
-  "season": "Jun–Feb",
+  "season": "Jun-Feb",
   "start": "Stone Town",
   "end": "Stone Town",
   "stays": [
@@ -3120,7 +3120,7 @@
   "route": [
    "Lake Natron"
   ],
-  "image": "1494500764479-0c8f2919a3d8",
+  "image": "1710136678658-a12caee832a7",
   "featured": false,
   "price": 545,
   "summary": "Three days at Lake Natron with a night climb of Ol Doinyo Lengai, the Maasai “Mountain of God”, to see sunrise from the crater rim of an active volcano.",
@@ -3142,7 +3142,7 @@
    "Rift Valley landscapes few travellers ever see"
   ],
   "bestTime": null,
-  "season": "Jun–Oct, Dec–Feb",
+  "season": "Jun-Oct, Dec-Feb",
   "start": "Arusha",
   "end": "Arusha",
   "stays": [
@@ -3246,7 +3246,7 @@
    "A quiet, green side of the country few visitors see"
   ],
   "bestTime": "The Usambara Mountains are pleasant most of the year; the drier months, June to October and December to February, are best for walking.",
-  "season": "Jun–Oct, Dec–Feb",
+  "season": "Jun-Oct, Dec-Feb",
   "start": "Arusha",
   "end": "Arusha",
   "stays": [
@@ -3353,7 +3353,7 @@
    "A picnic lunch at a viewpoint above the Tarangire River"
   ],
   "bestTime": "June to October is Tarangire’s dry season, when its elephant herds gather along the river, the best time for this day trip.",
-  "season": "Jun–Oct",
+  "season": "Jun-Oct",
   "start": "Arusha",
   "end": "Arusha",
   "stays": [],
@@ -3417,7 +3417,7 @@
    "Picnic lunch by a hippo pool on the crater floor"
   ],
   "bestTime": null,
-  "season": "Jun–Oct, Dec–Feb",
+  "season": "Jun-Oct, Dec-Feb",
   "start": "Arusha",
   "end": "Arusha",
   "stays": [],
@@ -3484,7 +3484,7 @@
    "Three classic Kenyan parks with your own guide"
   ],
   "bestTime": "July to October is when the migration herds are usually in the Maasai Mara, the most popular time to visit, so camps fill early.",
-  "season": "Jan–Feb, Jul–Oct",
+  "season": "Jan-Feb, Jul-Oct",
   "start": "Nairobi",
   "end": "Nairobi",
   "stays": [
@@ -3593,7 +3593,7 @@
     "lead": "One last morning drive, then back to Nairobi.",
     "body": "You enjoy a final early game drive, when the cats are most active, then fly or drive back to Nairobi for your onward connection.",
     "caption": "A last early-morning drive on the Mara",
-    "meta": "A short flight or about 5–6 h by road to Nairobi",
+    "meta": "A short flight or about 5-6 h by road to Nairobi",
     "activities": [
      "Morning game drive"
     ]
@@ -3649,7 +3649,7 @@
    "Light-aircraft flights between them, with no long drives"
   ],
   "bestTime": "July to October is when the migration herds are usually in the Maasai Mara, and January to February is dry and quieter in both Samburu and the Mara.",
-  "season": "Jan–Feb, Jul–Oct",
+  "season": "Jan-Feb, Jul-Oct",
   "start": "Nairobi",
   "end": "Nairobi",
   "stays": [
@@ -3778,7 +3778,6 @@
    }
   ],
   "includes": [
-   "$1,600",
    "Light-aircraft flights between parks",
    "Small camps and lodges, full board",
    "Shared game drives (private vehicle on request)",
@@ -3827,7 +3826,7 @@
    "A guide who handles every permit and every mile of the journey"
   ],
   "bestTime": "June to September and December to February are the driest months for gorilla trekking, when forest paths are easier; permits are limited each day, so book early.",
-  "season": "Jun–Sep, Dec–Feb",
+  "season": "Jun-Sep, Dec-Feb",
   "start": "Entebbe",
   "end": "Entebbe",
   "stays": [
@@ -3975,7 +3974,7 @@
    "A short, seamless journey from Kigali"
   ],
   "bestTime": "June to September and December to February are the driest months for gorilla trekking, when forest paths are easier; permits are limited each day, so book early.",
-  "season": "Jun–Sep, Dec–Feb",
+  "season": "Jun-Sep, Dec-Feb",
   "start": "Kigali",
   "end": "Kigali",
   "stays": [
@@ -4082,7 +4081,7 @@
    "A complete journey across Rwanda with your own guide"
   ],
   "bestTime": "June to September and December to February are the driest months for gorilla trekking, when forest paths are easier; permits are limited each day, so book early.",
-  "season": "Jun–Sep, Dec–Feb",
+  "season": "Jun-Sep, Dec-Feb",
   "start": "Kigali",
   "end": "Kigali",
   "stays": [

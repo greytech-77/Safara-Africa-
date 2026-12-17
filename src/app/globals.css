@@ -2,36 +2,44 @@
 
 @theme {
   /* Safara palette */
-  --color-linen: #faf7f2;      /* main page background */
-  --color-sand: #f1eadf;       /* alternate section background */
-  --color-cream: #f1eadf;      /* older name for the alternate background */
+  --color-linen: #FDFCFA;      /* the one page background, on every page: a warm white */
+  --color-tint: #f3f2f0;       /* faint grey: photo placeholders, hovers, icon circles. Never a section */
   --color-espresso: #5c3f26;   /* primary filled buttons only */
   --color-espresso-dark: #4a3220;
   --color-ebony: #2b2620;      /* body text, footer */
   --color-olive: #5f6449;      /* one feature band only */
-  --color-gold: #8a6532;       /* small labels, icons, numbers on linen */
-  --color-gold-dark: #7e5b2c;  /* small labels on sand, italic heading lines */
+  --color-gold: #7e5b2c;       /* small labels, icons, numbers on linen */
+  --color-gold-dark: #7e5b2c;  /* small labels, italic heading lines */
   --color-gold-light: #b8925a; /* link underlines only, never text */
-  --color-line-strong: #cdbfa9; /* outline buttons, pills, carousel arrows */
+  --color-line-strong: #CFCBC4; /* outline buttons, pills, carousel arrows */
   --color-stone: #5e554a;      /* secondary text */
-  --color-line: #e6dccd;       /* hairline dividers */
+  --color-line: #E7E4DF;       /* hairline dividers */
   --color-body: #3a332b;       /* paragraph text */
   /* older names, mapped onto the palette so every page follows it */
   --color-navy: #5c3f26;
   --color-navy-deep: #4a3220;
   --color-ink: #2b2620;
-  --color-ochre: #8a6532;
+  --color-ochre: #7e5b2c;
   --color-ochre-dark: #4a3220;
   --color-accent: #5c3f26;     /* the one button colour */
   --color-text: #2b2620;       /* header menu text (ink) */
-  --font-serif: var(--font-display), Georgia, serif;
+  --color-sand: #E4D3B4;       /* trip card borders on the lodge pages */
+  --font-serif: "Safara Dash", var(--font-display), Georgia, serif;
   --font-sans: var(--font-body), system-ui, sans-serif;
   --font-script: var(--font-hand), var(--font-pinyon), cursive;
 }
 
+/* Cormorant's hyphen is a hairline that almost vanishes in "7-Day". This face covers only the hyphen
+   (U+002D), so serif headings take a solid, plain dash from Georgia and every letter stays Cormorant. */
+@font-face { font-family: "Safara Dash"; src: local("Georgia"), local("Noto Serif"), local("DejaVu Serif"); unicode-range: U+002D; font-weight: 100 550; }
+@font-face { font-family: "Safara Dash"; src: local("Georgia Bold"), local("Georgia-Bold"), local("Noto Serif Bold"), local("DejaVu Serif Bold"); unicode-range: U+002D; font-weight: 551 900; }
+
 /* Cormorant is fine-stroked: serif text without its own weight class gets medium (500) so small titles stay
    readable. In the base layer, so explicit weights (e.g. the light hero and section headings) still win. */
 @layer base { .font-serif { font-weight: 500; } }
+
+/* every section sits on the same warm white; two hairline sections in a row share one line */
+section.border-y + section.border-y { border-top-width: 0; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 /* standard (lining) numbers everywhere: Cormorant otherwise draws old-style figures that dip below the line */
@@ -53,11 +61,21 @@ body {
 /* handwritten accent word inside a heading: larger, since the script runs small, and sits on the same line */
 /* accent words inside a heading: Cormorant italic (the new look has no handwriting font) */
 @utility hand { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
-/* script wordmark: Pinyon Script, used only for the Serengeti tile name */
+/* script wordmark: Pinyon Script, for short lines such as the home hero title */
 @utility script { font-family: var(--font-script); font-weight: 400; font-style: normal; letter-spacing: 0; text-transform: none; }
 /* second line of a two-line heading in the handwritten script: same colour as the first line, drawn larger as the script runs small */
 @utility script-line { font-family: var(--font-script); font-weight: 400; font-style: normal; font-size: 1.3em; line-height: 1.15; letter-spacing: 0; text-transform: none; }
 @utility h-display { @apply font-serif font-normal leading-[1.05] tracking-[-0.01em]; }
+
+/* page heroes: one simple title size, and a photo that fits on the first screen under the header */
+@utility hero-title { @apply font-serif font-medium leading-[1.06]; font-size: clamp(38px, 4.2vw, 60px); text-wrap: balance; }
+/* the same title in the High Empathy handwriting, for destinations and camps & lodges. Drawn larger as the script runs small, so it looks the same size */
+@utility hero-script { font-family: var(--font-script); font-weight: 400; font-style: normal; line-height: 1.15; font-size: clamp(48px, 5.4vw, 78px); text-wrap: balance; }
+@utility hero-h {
+  min-height: clamp(340px, calc(100svh - 161px), 600px);
+  /* short screens (a phone held sideways): fit the space under the 101px header instead of running past it */
+  @media (max-height: 560px) { min-height: max(240px, calc(100svh - 101px)); }
+}
 
 @utility btn { @apply rounded-[2px] inline-flex items-center justify-center gap-2 px-[30px] py-[15px] text-[14px] font-normal tracking-[0.02em] transition-colors duration-300; }
 
@@ -65,7 +83,7 @@ body {
 
 @utility btn-secondary { @apply btn border border-line-strong text-ink hover:border-ink; }
 
-@utility btn-light { @apply btn bg-linen text-ink hover:bg-sand; }
+@utility btn-light { @apply btn bg-linen text-ink hover:bg-tint; }
 
 @utility btn-navy { @apply btn bg-navy text-white hover:bg-navy-deep; }
 
@@ -87,6 +105,10 @@ body {
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s cubic-bezier(.2,.65,.3,1), transform 1s cubic-bezier(.2,.65,.3,1); }
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+/* soft fade-in on load, opacity only (the Our story page) */
+.soft-fade { animation: soft-fade 0.9s ease-out both; }
+@keyframes soft-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .soft-fade { animation: none; } }
 
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -105,12 +127,9 @@ body {
 /* ---------- home hero ---------- */
 .hero-in { opacity: 0; transform: translateY(20px); animation: hero-in 600ms ease-out forwards; }
 @keyframes hero-in { to { opacity: 1; transform: none; } }
-/* thin down-arrow at the bottom of the hero */
-.hero-nudge { animation: hero-nudge 2.2s ease-in-out infinite; }
-@keyframes hero-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in, .hero-in, .hero-nudge { animation: none; opacity: 1; transform: none; }
+  .fade-in, .hero-in { animation: none; opacity: 1; transform: none; }
 }
 
 /* ---------- CTA card + footer (components/CtaBand.tsx, components/Footer.tsx) ---------- */
@@ -125,82 +144,99 @@ body {
   .ftr__inner { width: min(100% - 48px, 1240px); margin-inline: auto; }
 
   /* CTA card, on the light page background just above the footer */
-  .cta { background: #fff; padding-block: 56px; }
-  .cta__card { position: relative; isolation: isolate; overflow: hidden; border-radius: 16px; padding: 56px; background: var(--color-navy); }
+  .cta { background: var(--color-linen); padding-block: 56px; }
+  .cta__card { position: relative; isolation: isolate; overflow: hidden; border-radius: 2px; padding: 56px; background: var(--color-navy); }
   .cta__photo { z-index: -2; object-fit: cover; }
   .cta__card::before { content: ""; position: absolute; inset: 0; z-index: -1;
     background: linear-gradient(90deg, rgba(43, 38, 32, 0.94) 0%, rgba(43, 38, 32, 0.78) 45%, rgba(43, 38, 32, 0.2) 100%); }
   .cta__body { max-width: 58%; color: #fff; }
+  /* centred variant: the photo shows evenly behind a flat dark wash, text and buttons in the middle */
+  .cta__card--center { padding-block: 72px; }
+  .cta__card--center::before { background: rgba(43, 38, 32, 0.6); }
+  .cta__card--center .cta__body { max-width: 720px; margin-inline: auto; text-align: center; }
+  .cta__card--center .cta__title { margin-inline: auto; max-width: 20ch; }
+  .cta__card--center .cta__text { margin-inline: auto; }
+  .cta__card--center .cta__actions { justify-content: center; }
   .cta__title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; max-width: 16ch; }
   .cta__text { margin-top: 16px; max-width: 46ch; font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, 0.85); }
   .cta__actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .cta__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px;
+  .cta__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 2px;
     font-size: 15px; font-weight: 500; white-space: nowrap; border: 1px solid transparent; transition: background-color .25s, border-color .25s, color .25s; }
   .cta__btn--primary { background: #fff; color: var(--color-ink); }
-  .cta__btn--primary:hover { background: var(--color-sand); }
+  .cta__btn--primary:hover { background: var(--color-tint); }
   .cta__btn--brand { background: var(--color-ochre); color: #fff; }
   .cta__btn--brand:hover { background: var(--color-ochre-dark); }
   .cta__btn--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
   .cta__btn--ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
 
-  /* Footer */
-  .ftr { background: var(--ftr-bg); color: var(--ftr-text); font-weight: 500; font-size: 15px; line-height: 1.6; padding-top: 52px; }
-  .ftr a { color: var(--ftr-link); transition: color .2s; }
-  .ftr a:hover { color: #e4d3b4; }
-  .ftr__top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--ftr-border); }
-  .ftr__home { display: inline-flex; align-items: center; }
-  .ftr__logo { width: 180px; height: auto; }
-  .ftr__mark { display: grid; place-items: center; width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; background: #fff; }
-  .ftr__mark img { width: 52px; height: auto; }
-  .ftr__name { max-width: 9em; font-size: 20px; font-weight: 500; line-height: 1.25; color: #fff; }
-  .ftr__about { margin-top: 14px; max-width: 34ch; }
-  .ftr__social { margin-top: 14px; display: flex; gap: 8px; }
-  .ftr__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #fff !important; transition: background-color .2s, border-color .2s; }
-  .ftr__icon:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.45); }
-  .ftr__news { margin-top: 18px; }
-  .ftr__label { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ftr-text); }
-  .ftr__heading { margin-bottom: 12px; font-size: 17px; font-weight: 600; letter-spacing: 0.04em; color: var(--ftr-heading); }
-  .ftr__links { display: grid; row-gap: 3px; }
-  .ftr__links a { display: inline-block; padding-block: 2px; }
-  .ftr__contact { display: grid; row-gap: 8px; font-style: normal; }
-  .ftr__contact > * { display: flex; align-items: flex-start; gap: 10px; }
-  .ftr__contact svg { flex-shrink: 0; margin-top: 4px; color: var(--ftr-text); }
-  .ftr__cta { margin-top: 16px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 30px; border-radius: 2px; background: var(--color-linen);
-    color: var(--color-ink) !important; font-size: 14px; transition: background-color .2s; }
-  .ftr__cta:hover { background: var(--color-sand); }
-  .ftr__licence { margin-top: 8px; font-size: 13.5px; }
-  .ftr__pill { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.25); color: #fff !important; font-size: 14px; transition: background-color .2s, border-color .2s; }
-  .ftr__pill:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.5); }
+  /* Footer: one centred column */
+  .ftr { --ftr-link-c: rgba(255, 255, 255, 0.8); --ftr-muted: rgba(255, 255, 255, 0.65); --ftr-hair: rgba(255, 255, 255, 0.4); --ftr-gold: #b8925a; --ftr-tile: #fdfcfa;
+    background: var(--ftr-bg); color: var(--ftr-text); font-family: var(--font-body), sans-serif; font-size: 15px; line-height: 1.6; }
+  .ftr__label { display: block; margin-bottom: 4px; font-size: 14px; color: var(--ftr-text); } /* used by components/Accreditation.tsx */
+  .ftr .ftr__inner { width: 100%; max-width: calc(1000px + 64px); padding: 48px 32px 28px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .ftr a:focus-visible, .ftr button:focus-visible, .ftr input:focus-visible { outline: 2px solid var(--ftr-gold); outline-offset: 3px; }
 
-  /* payment methods centred, with the licence/membership line centred underneath */
-  .ftr__pay { display: flex; flex-direction: column; align-items: center; padding-block: 0; border-bottom: 1px solid var(--ftr-border); text-align: center; }
-  .ftr__pay > * { width: 100%; padding-block: 14px; }
-  .ftr__pay > * + * { border-top: 1px solid var(--ftr-border); }
-  .ftr__pay-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; }
-  .ftr__creds { justify-content: center; }
-  .ftr__pay-list .ftr__label { margin: 0; }
-  .ftr__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .ftr__chip { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 40px; height: 26px; padding-inline: 6px; border-radius: 4px;
-    background: #fff; color: var(--color-ink); font-size: 11px; font-weight: 600; }
-  .ftr__chip--wide { padding-inline: 8px; }
-  .ftr__creds { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; }
+  /* 1. logo between hairlines */
+  .ftr__brand { display: flex; align-items: center; gap: 32px; width: 100%; }
+  .ftr__rule { flex: 1; height: 1px; background: var(--ftr-hair); }
+  .ftr__logo { flex: none; display: block; width: 220px; }
+  .ftr__logo img { display: block; width: 100%; height: auto; }
 
-  .ftr__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-block: 10px; font-size: 13.5px; }
-  .ftr__legal { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-  .ftr__legal a { display: inline-block; padding-block: 8px; }
+  /* 2. links | socials + newsletter | links */
+  /* three equal columns, no gap, so the centre one (~333px) holds the 320px form */
+  .ftr__nav { margin-top: 32px; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; }
+  .ftr__col { justify-self: center; }
+  .ftr__centre { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .ftr__links { display: grid; gap: 12px; justify-items: center; }
+  .ftr__link { color: var(--ftr-link-c); transition: color 0.2s ease; }
+  .ftr__link:hover, .ftr__link[aria-current="page"] { color: var(--ftr-gold); }
+  .ftr__links .ftr__link { font-size: 12px; line-height: 1.4; font-weight: 400; text-transform: uppercase; letter-spacing: 0.18em; }
+  .ftr__social { display: flex; justify-content: center; gap: 24px; }
+  .ftr__social a, .ftr__social span { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ftr-link-c); transition: color 0.2s ease; }
+  .ftr__social a:hover { color: var(--ftr-gold); }
+
+  /* centre column: line, heading, newsletter */
+  .ftr__vrule { display: block; width: 1px; height: 28px; margin: 8px 0 16px; background: var(--ftr-hair); }
+  .ftr__heading { margin-bottom: 14px; font-size: 14px; font-weight: 500; line-height: 1.2; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ftr-text); }
+  .ftr__news { width: 100%; max-width: 320px; display: flex; flex-direction: column; border: 1px solid rgba(255, 255, 255, 0.5); }
+  .ftr__news-input { height: 44px; padding-inline: 16px; background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    color: var(--ftr-text); font-size: 14px; text-align: center; }
+  .ftr__news-input::placeholder { color: var(--ftr-muted); opacity: 1; }
+  .ftr__news-input:focus-visible { outline-offset: -2px; }
+  .ftr__news-btn { height: 44px; width: 100%; background: var(--ftr-gold); color: var(--ftr-bg); font-size: 12px; font-weight: 600; letter-spacing: 0.24em;
+    text-transform: uppercase; cursor: pointer; transition: background-color 0.2s ease; }
+  .ftr__news-btn:hover { background: #c7a26c; }
+  .ftr__news-btn:disabled { opacity: 0.7; cursor: default; }
+  .ftr__news-done { font-size: 15px; color: rgba(255, 255, 255, 0.85); }
+  .ftr__news-error { margin-top: 8px; font-size: 14px; color: #f0b8a8; }
+
+  /* 7. legal line */
+  .ftr__legal { margin-top: 32px; font-size: 11px; line-height: 1.8; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ftr-muted); }
+  .ftr__legal .ftr__link { color: var(--ftr-muted); }
+  .ftr__legal .ftr__link:hover { color: var(--ftr-gold); }
+  .ftr__dot { margin-inline: 0.6em; }
+
+  /* room for the sticky "Plan your journey" bar on smaller screens */
+  @media (max-width: 1023px) { .ftr .ftr__inner { padding-bottom: 96px; } }
+
+  @media (max-width: 759.98px) {
+    .ftr .ftr__inner { padding-inline: 20px; }
+    .ftr__brand { gap: 20px; }
+    .ftr__logo { width: 170px; }
+    /* mobile: the two link columns side by side, the centre stack full width below them */
+    .ftr__nav { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .ftr__nav > .ftr__col--right { grid-column: 2; grid-row: 1; }
+    .ftr__centre { grid-column: 1 / -1; grid-row: 2; }
+    .ftr__news { max-width: none; }
+    .ftr__legal > span { display: block; }
+    .ftr__legal-links > .ftr__dot:first-child { display: none; }
+  }
+
 
   @media (max-width: 1024px) {
-    .ftr__top { grid-template-columns: 1fr 1fr; }
-    .ftr__brand { grid-column: 1 / -1; }
     .cta__body { max-width: 100%; }
   }
   @media (max-width: 640px) {
-    .ftr { padding-top: 44px; }
-    .ftr__top { grid-template-columns: 1fr 1fr; gap: 28px 20px; } /* the two link lists sit side by side */
-    .ftr__top > :last-child { grid-column: 1 / -1; }
-    .ftr__bottom { flex-direction: column; align-items: flex-start; }
     .cta { padding-block: 40px; }
     .cta__card { padding: 40px 24px; }
     .cta__card::before { background: linear-gradient(180deg, rgba(43, 38, 32, 0.88), rgba(43, 38, 32, 0.7)); }
@@ -265,11 +301,11 @@ body {
 .burger[data-state="open"] span:nth-child(3) { transform: rotate(-45deg); }
 
 .mm { position: fixed; inset: 0; z-index: 995; height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
-  background: rgba(250, 247, 242, 0.97); color: var(--color-ink); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: rgba(253, 252, 250, 0.97); color: var(--color-ink); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   transform: translateY(-100%); visibility: hidden;
   /* closing: wait for the items to fade, slide up, then hide */
   transition: transform 500ms var(--mm-ease) 100ms, visibility 0s linear 600ms; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .mm { background: #faf7f2; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .mm { background: #FDFCFA; } }
 .mm[data-state="open"] { transform: none; visibility: visible; transition: transform 600ms var(--mm-ease), visibility 0s; }
 
 .mm__item { opacity: 0; transform: translateY(14px); transition: opacity 150ms linear, transform 0s linear 150ms; }
@@ -295,10 +331,6 @@ body {
   .burger span, .mm__acc, .mm__link, .mm__link::after { transition: none; }
 }
 
-/* Travel-style pages: the private luxury page uses the darkest footer */
-body:has([data-style-page="private-luxury"]) .ftr { --ftr-bg: #0f0c09; }
-body:has([data-style-page="private-luxury"]) { background: #17130f; }
-
 /* ARABIC (RTL)
    Amiri for headings, IBM Plex Sans Arabic for text (fonts set per language in src/lib/fonts*.ts).
    Arabic is never letter-spaced, uppercased or set in italics; English words inside Arabic text carry lang="en"
@@ -310,4 +342,4 @@ html:lang(ar) {
 :lang(ar) { letter-spacing: normal; text-transform: none; font-style: normal; }
 :lang(ar) :is(h1, h2, h3) { font-weight: 700; line-height: 1.35; }
 /* the second line of a two-line heading: regular Amiri, same colour as the first line (no handwritten script) */
-.script-line:lang(ar) { font-family: var(--font-serif); font-size: 1em; font-weight: 400; line-height: 1.35; }
+.script-line:lang(ar), h2 > .italic:lang(ar) { font-family: var(--font-serif); font-size: 1em; font-weight: 400; line-height: 1.35; }

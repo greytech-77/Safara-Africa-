@@ -1,5 +1,5 @@
-// Travel Rules articles. Facts on the inbound insurance rule come from the brief (verified December 2026).
-// Anything not verified is marked [PLACEHOLDER]: confirm against the official portals before publishing.
+// Travel Rules articles. Facts on the inbound insurance rule were verified in December 2026.
+// Where a figure is not confirmed, the article sends readers to the official source. Confirm, then add the figure and update `updatedAt`.
 import type { PostInput } from "../journal";
 
 export const rulesPosts: PostInput[] = [
@@ -29,7 +29,6 @@ export const rulesPosts: PostInput[] = [
       { q: "Does my own travel insurance count?", a: "No. Private travel insurance does not replace the government policy. You need both: the mandatory policy for entry, and your own comprehensive cover for a safari." },
       { q: "I'm flying straight to Zanzibar. Which policy do I need?", a: "If Zanzibar is your first point of entry, you buy the inbound policy from the Zanzibar Insurance Corporation (ZIC), under the scheme Zanzibar has run since October 2024." },
       { q: "Where does the rule come from?", a: "The Insurance (Inbound Travel Insurance) Regulations 2026, published as Government Notice No. 256 on 4 September 2026." },
-      { q: "Can Safara buy the policy for me?", a: "[PLACEHOLDER: confirm whether you can buy the policy on behalf of guests, or link guests to the official portal.]" },
     ],
     relatedTourSlug: "northern-circuit-classic-7-days",
     relatedPostSlugs: ["tanzania-e-visa-guide", "tanzania-safari-cost", "tanzania-national-park-fees"],
@@ -46,23 +45,23 @@ export const rulesPosts: PostInput[] = [
       { table: { head: ["", "Mainland Tanzania", "Zanzibar (first entry)"], rows: [
         ["Mandatory since", "1 October 2026", "October 2024"],
         ["Bought from", "NIC (National Insurance Corporation)", "ZIC (Zanzibar Insurance Corporation)"],
-        ["Price", "About $44 per person", "[PLACEHOLDER: confirm current ZIC price]"],
-        ["Valid for", "Up to 92 days", "[PLACEHOLDER: confirm]"],
-        ["Exempt", "Residents of EAC and SADC countries", "[PLACEHOLDER: confirm]"],
+        ["Price", "About $44 per person", "Check with ZIC"],
+        ["Valid for", "Up to 92 days", "Check with ZIC"],
+        ["Exempt", "Residents of EAC and SADC countries", "Check with ZIC"],
       ] } },
       { h2: "Mainland or Zanzibar: which policy?" },
       { p: "It depends on where you **first enter** the country. Arrive on the mainland, for example at Kilimanjaro for a [northern circuit safari](/tours/northern-circuit-classic-7-days), and you buy the policy from **NIC**. If your first point of entry is Zanzibar, you buy from **ZIC** instead: Zanzibar has had its own inbound insurance scheme since October 2024." },
       { p: "Most of our guests fly into Kilimanjaro, go on safari, then [end on Zanzibar](/journal/safari-and-zanzibar). If your route includes both, ask us before you book and we will confirm which policy covers your whole stay." },
-      { cta: { title: "Not sure which policy you need?", text: "Send us your route and dates. We reply within 24 hours with the entry rules that apply to you.", button: "Ask our team" } },
+      { cta: { title: "Not sure which policy you need?", text: "Send us your route and dates. We reply within one working day with the entry rules that apply to you.", button: "Ask our team" } },
       { h2: "Does my own travel insurance count?" },
       { p: "No. **Private travel insurance does not replace the government policy**, even if your own cover is more comprehensive. You need the government policy to meet the entry rule." },
       { p: "We still strongly recommend your own full travel insurance as well. A safari is an expensive trip: you want cover for cancellation, lost luggage and medical evacuation from a remote park, which a basic entry policy may not include. Read the policy wording on the official portal to see exactly what it covers." },
       { h2: "How to buy it" },
       { ul: [
-        "Buy the policy before you travel, through the official channel: [PLACEHOLDER: official NIC portal link].",
-        "For Zanzibar arrivals, use the ZIC channel: [PLACEHOLDER: official ZIC portal link].",
+        "Buy the policy before you travel, through NIC, the National Insurance Corporation of Tanzania. Use its official website, not a reseller.",
+        "For Zanzibar arrivals, buy from ZIC, the Zanzibar Insurance Corporation.",
         "Keep the certificate on your phone and a printed copy with your passport and visa.",
-        "Buy one policy per traveller, including children: [PLACEHOLDER: confirm whether children need their own policy].",
+        "Check whether each child needs a policy of their own when you buy.",
       ] },
       { h2: "The legal basis" },
       { p: "The requirement comes from the **Insurance (Inbound Travel Insurance) Regulations 2026**, published as **Government Notice No. 256 of 4 September 2026**. Rules like this can be adjusted after they come in, so always check the official portal shortly before you fly. We update this guide whenever the rules change." },
@@ -93,14 +92,14 @@ export const rulesPosts: PostInput[] = [
     inShort: [
       "**Most visitors need a visa,** including travellers from the US, UK and EU.",
       "**Apply online** through the official Tanzania Immigration e-visa portal before you fly.",
-      "**Allow time:** apply well ahead; [PLACEHOLDER: confirm current processing time].",
+      "**Allow time:** apply as soon as your flights are booked. The official portal shows the current processing time.",
       "**Also required now:** the mandatory inbound travel insurance, bought separately.",
     ],
     faqs: [
       { q: "Do US, UK and EU citizens need a visa for Tanzania?", a: "Yes, most do. Apply for an e-visa online before you travel. Check the official Tanzania Immigration portal for your nationality's rules." },
-      { q: "Can I get a visa on arrival at Kilimanjaro airport?", a: "Visa on arrival has been available at main entry points for eligible nationalities, but rules change and queues can be long. We recommend applying online before you fly. [PLACEHOLDER: confirm current visa-on-arrival rules]." },
-      { q: "Single or multiple entry?", a: "Most travellers need a single-entry visa. Choose multiple entry if you will leave and re-enter Tanzania, for example to visit Kenya's Maasai Mara or Rwanda and come back. [PLACEHOLDER: confirm which visa types are offered to your nationality]." },
-      { q: "How long does a Tanzania e-visa take?", a: "[PLACEHOLDER: confirm current processing time on the official portal.] Apply as early as you can once your flights are booked." },
+      { q: "Can I get a visa on arrival at Kilimanjaro airport?", a: "Visa on arrival has been available at main entry points for eligible nationalities, but rules change and queues can be long. We recommend applying online before you fly. Check the current rules on the official portal." },
+      { q: "Single or multiple entry?", a: "Most travellers need a single-entry visa. Choose multiple entry if you will leave and re-enter Tanzania, for example to visit Kenya's Maasai Mara or Rwanda and come back. The official portal lists the visa types for your nationality." },
+      { q: "How long does a Tanzania e-visa take?", a: "It varies. The official portal shows the current processing time. Apply as early as you can once your flights are booked." },
       { q: "Is the visa the same as the new travel insurance?", a: "No. Since 1 October 2026 you also need the government's inbound travel insurance policy. It is bought separately from the visa." },
     ],
     relatedTourSlug: "northern-circuit-classic-7-days",
@@ -109,19 +108,19 @@ export const rulesPosts: PostInput[] = [
     body: [
       { p: "If you are travelling from the United States, the UK or the European Union, you will almost certainly need a visa for Tanzania. The easiest way is the official e-visa, applied for online before you fly. This guide walks through the process, and the documents to have ready." },
       { h2: "Do I need a visa?" },
-      { p: "Most visitors do, including citizens of the US, UK and EU countries. A small number of nationalities can enter without one. Check your nationality on the **official Tanzania Immigration e-visa portal** ([PLACEHOLDER: official portal link]) rather than a third-party site, which may charge extra." },
+      { p: "Most visitors do, including citizens of the US, UK and EU countries. A small number of nationalities can enter without one. Check your nationality on the **official Tanzania Immigration e-visa portal** rather than a third-party site, which may charge extra." },
       { h2: "Single or multiple entry" },
       { p: "A **single-entry** visa covers most trips: you land, go on safari, climb Kilimanjaro or visit Zanzibar, and fly home. Zanzibar is part of Tanzania, so a trip to the island does not count as leaving the country." },
-      { p: "Consider a **multiple-entry** visa if you will leave Tanzania and come back, for example to add the [Maasai Mara in Kenya](/tours/kenya-mara-amboseli) or gorillas in Rwanda mid-trip. The options offered depend on your nationality: [PLACEHOLDER: confirm current visa types and fees for US, UK and EU citizens]." },
+      { p: "Consider a **multiple-entry** visa if you will leave Tanzania and come back, for example to add the Maasai Mara in Kenya or gorillas in Rwanda mid-trip. The options and fees depend on your nationality, and the official portal lists them." },
       { table: { head: ["", "What to check"], rows: [
         ["Visa type", "Single entry for most trips; multiple entry if you will leave and re-enter"],
-        ["Fee", "[PLACEHOLDER: confirm on the official portal]"],
-        ["Processing time", "[PLACEHOLDER: confirm on the official portal]"],
+        ["Fee", "Depends on nationality and visa type: see the official portal"],
+        ["Processing time", "See the official portal, and apply early"],
         ["Where to apply", "Official Tanzania Immigration e-visa portal"],
       ] } },
       { h2: "Documents to prepare" },
       { ul: [
-        "A passport with enough validity left after your trip and blank pages for stamps: [PLACEHOLDER: confirm the current minimum validity].",
+        "A passport with enough validity left after your trip and blank pages for stamps. At least six months is the usual advice: check the official portal.",
         "A recent passport-style photo as a digital file.",
         "A scan of your passport's photo page.",
         "Your return or onward flight details.",
@@ -139,7 +138,7 @@ export const rulesPosts: PostInput[] = [
       ] },
       { cta: { title: "Booking a safari or climb with us?", text: "We send a personal entry checklist with your confirmation, so nothing is missed.", button: "Start planning" } },
       { h2: "Visa on arrival" },
-      { p: "Visa on arrival has been available at main entry points, including Kilimanjaro International Airport, for eligible nationalities. It can mean long queues after a long flight, and rules change. We recommend the e-visa instead. [PLACEHOLDER: confirm current visa-on-arrival rules.]" },
+      { p: "Visa on arrival has been available at main entry points, including Kilimanjaro International Airport, for eligible nationalities. It can mean long queues after a long flight, and rules change. We recommend the e-visa instead." },
       { h2: "Don't forget the travel insurance rule" },
       { p: "Since 1 October 2026, visitors to mainland Tanzania must also buy the **government's inbound travel insurance**. It is separate from the visa, and your own insurance does not replace it. Read our [guide to the new insurance rule](/journal/tanzania-mandatory-travel-insurance)." },
       { h2: "Health requirements" },

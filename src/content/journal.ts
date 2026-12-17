@@ -49,27 +49,10 @@ export type PostInput = {
 
 export type Post = PostInput & { readingTime: number; authorInfo: Author; fullTitle: string };
 
-// PLACEHOLDERS: replace names, years, certifications and add a photo (public/images/team/...).
-export const AUTHORS = {
-  guide: {
-    name: "[GUIDE NAME]",
-    role: "Head guide",
-    experience: "[N] years in the Serengeti",
-    bio: "Born in Arusha, [N] years guiding in the Serengeti, [CERT]. Has followed the herds across every season.",
-  },
-  mountain: {
-    name: "[MOUNTAIN GUIDE NAME]",
-    role: "Lead mountain guide",
-    experience: "[N] Kilimanjaro summits",
-    bio: "Licensed Kilimanjaro guide trained in wilderness first aid, [CERT]. Has led climbers on every main route.",
-  },
-  planner: {
-    name: "[CONSULTANT NAME]",
-    role: "Travel consultant, Arusha",
-    experience: "[N] years planning Tanzania trips",
-    bio: "Plans safaris, climbs and beach stays from our Arusha office, and keeps our travel-rules guides up to date.",
-  },
-} satisfies Record<string, Author>;
+// Who wrote each article. Articles are credited to the company until real people are named here.
+// When you add them: use real names, real years of experience and real certificates, and a photo (public/images/team/...).
+const company: Author = { name: "Safara Africa Expeditions", role: "Safari company, Tanzania", experience: "", bio: "" };
+export const AUTHORS = { guide: company, mountain: company, planner: company } satisfies Record<string, Author>;
 
 // ---------- helpers ----------
 export const slugify = (s: string) =>
@@ -81,10 +64,10 @@ export const categoryFromSlug = (s: string) => CATEGORIES.find((c) => categorySl
 export const CATEGORY_INTROS: Record<Category, string> = {
   "Plan & Prices": "What a Tanzania trip really costs, how long to stay and how to choose who you travel with, explained by the team that plans it.",
   Safari: "Seasons, wildlife and the parks: when to go, what you will see and how to make the most of every game drive.",
-  Kilimanjaro: "Routes, training and what to expect on Africa's highest mountain, from guides who climb it every month.",
+  Kilimanjaro: "Routes, training and what to expect on Africa's highest mountain, explained step by step.",
   Zanzibar: "Ending a safari on the coast: where to stay, how many nights and what to do beyond the beach.",
-  "Travel Rules": "Visas, insurance and entry rules for Tanzania, kept up to date by our Arusha office.",
-  Stories: "Notes and stories from our guides in the field.",
+  "Travel Rules": "Visas, insurance and entry rules for Tanzania, with the date each guide was last checked.",
+  Stories: "Notes and stories from the field.",
 };
 
 const text = (b: Block[]) =>

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { CrumbArrow } from "@/components/Arrow";
+import TripsBand from "@/components/TripsBand";
+import { popularTrips } from "@/content/trip-cards";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { posts, CATEGORIES, CATEGORY_INTROS, categoryFromSlug, categorySlug, postsIn, toCard } from "@/content/journal";
@@ -54,25 +57,26 @@ export default async function TopicPage({ params }: Props) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <section className="bg-[#5C3F26] px-[5%] pb-16 pt-[150px] text-white">
+      <section className="bg-[#5C3F26] px-[5%] pb-14 pt-12 text-white">
         <div className="mx-auto max-w-[1280px]">
           <nav aria-label="Breadcrumb" className="mb-6 text-[13px] text-[#c3cad4]">
             <ol className="flex flex-wrap gap-1.5">
-              <li><Link href="/" className="hover:text-white">Home</Link> ›</li>
-              <li><Link href="/journal" className="hover:text-white">Journal</Link> ›</li>
+              <li><Link href="/" className="hover:text-white">Home</Link> <CrumbArrow /></li>
+              <li><Link href="/journal" className="hover:text-white">Journal</Link> <CrumbArrow /></li>
               <li aria-current="page">{c}</li>
             </ol>
           </nav>
-          <p className="mb-3.5 text-[12px] tracking-[0.22em] text-[#c99a5b]">THE SAFARA JOURNAL</p>
-          <h1 className="font-serif text-[44px] font-medium leading-[1.04] md:text-[64px]">{c} <em className="not-italic text-[#c99a5b]">guides</em></h1>
+          <p className="mb-3.5 text-[13px] tracking-[0.12em] text-[#c99a5b]">THE SAFARA JOURNAL</p>
+          <h1 className="hero-title">{c} <em className="not-italic text-[#c99a5b]">guides</em></h1>
           <p className="mt-5 max-w-[620px] text-[16px] leading-[1.7] text-[#c3cad4]">{CATEGORY_INTROS[c]}</p>
         </div>
       </section>
-      <section className="px-[5%] py-16">
+      <section className="px-[5%] py-[48px]">
         <div className="mx-auto max-w-[1280px]">
           <PostGrid cards={list.map(toCard)} topics={[...live()]} lockedTopic={c} />
         </div>
       </section>
+      <TripsBand title="Popular trips" italic="and prices" cards={popularTrips(8)} />
     </>
   );
 }

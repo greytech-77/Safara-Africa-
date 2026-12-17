@@ -37,10 +37,10 @@ export default function Lightbox({ photos, start = 0, title, onClose }: { photos
 
   const p = photos[i];
   return (
-    <div ref={box} role="dialog" aria-modal="true" aria-label={`${title} photos`} onKeyDown={onKey} className="fixed inset-0 z-[100] flex flex-col bg-[#14110e]/97 text-linen">
+    <div ref={box} role="dialog" aria-modal="true" aria-label={`${title} photos`} onKeyDown={onKey} className="fixed inset-0 z-[1100] flex flex-col bg-[#14110e]/97 text-linen">
       <div className="flex items-center justify-between px-5 py-4 md:px-8">
         <p className="text-[14px] tracking-[0.08em]" aria-live="polite">{i + 1} / {n}</p>
-        <button type="button" onClick={onClose} aria-label="Close photos" className="grid size-11 place-items-center rounded-full border border-white/30 transition-colors hover:bg-white/10">
+        <button type="button" onClick={onClose} aria-label="Close photos" className="grid size-11 place-items-center border border-white/30 transition-colors hover:bg-white/10">
           <X aria-hidden size={20} strokeWidth={1.6} />
         </button>
       </div>
@@ -48,10 +48,10 @@ export default function Lightbox({ photos, start = 0, title, onClose }: { photos
         <Image key={p.image} src={p.image} alt={p.alt} fill sizes="100vw" className="object-contain px-4 md:px-24" />
         {n > 1 && (
           <>
-            <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-black/40 transition-colors hover:bg-black/70 md:left-6">
+            <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center bg-black/40 transition-colors hover:bg-black/70 md:left-6">
               <ChevronLeft aria-hidden size={24} strokeWidth={1.5} />
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next photo" className="absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-black/40 transition-colors hover:bg-black/70 md:right-6">
+            <button type="button" onClick={() => go(1)} aria-label="Next photo" className="absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center bg-black/40 transition-colors hover:bg-black/70 md:right-6">
               <ChevronRight aria-hidden size={24} strokeWidth={1.5} />
             </button>
           </>

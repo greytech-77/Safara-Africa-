@@ -37,7 +37,7 @@ export default function LodgeFeature({ heading, lodges }: { heading: ReactNode; 
         <div className="flex flex-col justify-center p-8 md:p-12">
           <p className="text-[13px] uppercase tracking-[0.14em] text-gold">{[l.area, l.type].filter(Boolean).join(" · ")}</p>
           <h3 className="mt-3 font-serif text-[32px] font-medium leading-[1.1] text-ink md:text-[36px]">{l.name}</h3>
-          <p className="mt-4 text-[17px] font-light leading-[1.8] text-body">{l.text}</p>
+          <p className="mt-4 text-[17px] leading-[1.8] text-body">{l.text}</p>
           {l.bestFor && <p className="mt-3 text-[15px] text-stone">Best for: {l.bestFor}</p>}
           <Link href={`/lodges/${l.slug}`} className="text-link mt-6 self-start">Discover the lodge</Link>
         </div>

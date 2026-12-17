@@ -1,12 +1,15 @@
 // Extra, optional details for the single lodge pages (/lodges/[slug]) and the overview (/lodges).
-// Every field is optional: a section with no data is hidden. Text in [brackets] is a placeholder to replace
-// before publishing (see IMAGES-NEEDED.md). Photos marked STAND-IN are not of the lodge itself.
+// Every field is optional: a section with no data is hidden, so add facts and photos only once the lodge has confirmed them.
+// Never use a photo of a different lodge here.
 
 export type LodgePhoto = { image: string; alt: string };
 export type LodgeDetails = {
   // Habibi in Serengeti: set confirmed to true only once the lodge has confirmed halal meals, privacy and
   // alcohol-free stays in writing. Features are short lines in both languages, e.g. { en: "Halal kitchen", ar: "مطبخ حلال" }.
   habibi?: { confirmed: boolean; features: { en: string; ar: string }[] };
+  // hero headline: a script line, then a serif line (set in heroLines below). No heroScript: the hero shows the lodge name.
+  heroScript?: string;
+  heroSerif?: string;
   tagline?: string;
   style?: string;
   roomsSummary?: string;
@@ -28,66 +31,46 @@ export type LodgeDetails = {
 
 const ACC = (f: string) => `/images/accomodations/${f}`;
 const LOD = (f: string) => `/images/lodges/${f}`;
-const GIBBS = LOD("placeholders/gibbs-farm.jpg");
+
+// Hero headlines for the lodge pages: [script line, serif line], 2-3 words each, drawn only from the lodge's own description.
+export const heroLines: Record<string, [string, string]> = {
+  "tarangire-treetops": ["Sleep among", "the baobabs"],
+  "four-seasons-safari-lodge-serengeti": ["Raised above", "the waterhole"],
+  "andbeyond-ngorongoro-crater-lodge": ["On the rim", "of the crater"],
+  "angama-mara": ["High above", "the Mara"],
+  "tortilis-camp": ["In view of", "Kilimanjaro"],
+  "gibbs-farm": ["A working", "coffee farm"],
+  "giraffe-manor": ["Breakfast with", "the giraffes"],
+  "saruni-samburu": ["Built into", "the hillside"],
+  "clouds-mountain-gorilla-lodge": ["High on", "the ridge"],
+  "bwindi-lodge": ["Looking into", "the forest"],
+  "kyambura-gorge-lodge": ["On the edge", "of the gorge"],
+  "magashi": ["On the shore", "of the lake"],
+  "one-and-only-gorillas-nest": ["Among the", "eucalyptus"],
+  "primate-lodge-kibale": ["Deep inside", "the forest"],
+  "bisate-lodge": ["Inside a", "volcanic cone"],
+  "one-and-only-nyungwe-house": ["On a", "tea estate"],
+};
 
 export const lodgeDetails: Record<string, LodgeDetails> = {
   "gibbs-farm": {
     featured: true,
     tagline: "A working farm in the highlands, minutes from the Ngorongoro Crater.",
     style: "Farm lodge, cottages",
-    roomsSummary: "[Number] cottages",
     bestFor: "Couples, families, food lovers",
     pairsWith: "Ngorongoro Crater",
     aboutHeading: "A farm in the highlands,",
     aboutHeadingItalic: "a world of its own",
-    // about: the two existing paragraphs (body) are used
-    gallery: [
-      { image: GIBBS, alt: "Gibb’s Farm: a red-roofed cottage and a lunch table on the lawn, with forest behind", title: "Arrive in the highlands", line: "Red roofs, green lawns and the forest behind." },
-      { image: ACC("Legendary-Lodge-Arusha-Sunrise.jpg"), alt: "Gardens and cottages among flowering trees at sunrise (stand-in photo)", title: "Coffee grown here", line: "[PLACEHOLDER] The farm’s own coffee, from the field to your cup." }, // STAND-IN
-      { image: ACC("ArushaCoffeeLodge---Plantation-Room.jpg"), alt: "A cottage room with a fireplace and a four-poster bed (stand-in photo)", title: "Your cottage", line: "[PLACEHOLDER] A fire for the cool highland evenings." }, // STAND-IN
-      { image: ACC("egendary-arusha-lodge.jpg"), alt: "Chairs and tables on a garden lawn (stand-in photo)", title: "From the garden", line: "Farm-to-table food from the lodge’s own organic vegetable farm." }, // STAND-IN
-      { image: ACC("Ngorongoro-1001.jpg"), alt: "The Ngorongoro Crater seen from the forested rim", title: "Walks and quiet corners", line: "[PLACEHOLDER] Forest paths to waterfalls and caves." }, // STAND-IN
-      { image: ACC("merera.jpg"), alt: "Cottages and a lit garden path at dusk (stand-in photo)", title: "Highland evenings", line: "Cool highland air and a slow dinner." }, // STAND-IN
-    ],
-    rooms: [
-      {
-        name: "Farm cottage [PLACEHOLDER]", count: "[Number] cottages", image: ACC("ArushaCoffeeLodge---Plantation-Room.jpg"), // STAND-IN
-        description: "[PLACEHOLDER] A cottage among the gardens, with a sitting area and a fireplace for the cool evenings.",
-        features: ["[PLACEHOLDER] Fireplace", "[PLACEHOLDER] Veranda over the gardens", "[PLACEHOLDER] Bathroom with a bath and shower"],
-      },
-      {
-        name: "Family cottage [PLACEHOLDER]", count: "[Number] cottages", image: ACC("ArushaCoffeeLodge---Plantation-Suite-Interior.jpg"), // STAND-IN
-        description: "[PLACEHOLDER] More room for families travelling together, close to the main house.",
-        features: ["[PLACEHOLDER] Two bedrooms", "[PLACEHOLDER] Fireplace", "[PLACEHOLDER] Private veranda"],
-      },
-    ],
-    day: [
-      { time: "Dawn", title: "Coffee, then the crater", line: "An early start for the drive up to the crater rim.", image: GIBBS },
-      { time: "Morning", title: "Down to the crater floor", line: "A day trip into the Ngorongoro Crater, with a picnic lunch.", image: ACC("Ngorongoro-1001.jpg") },
-      { time: "Afternoon", title: "On the farm", line: "[PLACEHOLDER] A coffee tour, a forest walk or the spa.", image: ACC("Legendary-Lodge-Arusha-Sunrise.jpg") }, // STAND-IN
-      { time: "Sunset", title: "In the garden", line: "The lawns catch the last of the light.", image: ACC("egendary-arusha-lodge.jpg") }, // STAND-IN
-      { time: "Evening", title: "Dinner from the farm", line: "Food from the farm, then a quiet night.", image: ACC("merera.jpg") }, // STAND-IN
-    ],
+    // gallery, rooms, day, goodToKnow.children/wifi/accessibility and ourTip: ask the lodge, then add them (see the type above)
     location: {
       text: "Near Karatu in the green highlands, on the edge of the forest that leads up to the Ngorongoro Crater rim: a calm base between Tarangire, the crater and the Serengeti.",
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Gibb%27s+Farm+Karatu+Tanzania",
-      distances: [
-        { place: "Ngorongoro Crater rim", time: "[PLACEHOLDER]" },
-        { place: "Lake Manyara", time: "[PLACEHOLDER]" },
-        { place: "Tarangire", time: "[PLACEHOLDER]" },
-        { place: "Serengeti (Naabi Hill gate)", time: "[PLACEHOLDER]" },
-        { place: "Arusha", time: "[PLACEHOLDER]" },
-      ],
+      distances: [],
     },
     goodToKnow: {
-      children: "[PLACEHOLDER] The lodge’s children’s policy.",
-      meals: "Farm-to-table, with vegetables from the lodge’s own organic farm. [PLACEHOLDER] Board basis.",
-      wifi: "[PLACEHOLDER] Wi-Fi and charging in the rooms.",
+      meals: "Farm-to-table, with vegetables from the lodge’s own organic farm.",
       climate: "Cooler than the parks below, especially at night. Bring a warm layer.",
-      accessibility: "[PLACEHOLDER] Step-free rooms and paths.",
-      nights: "Two [TO CHECK]: a full day in the crater and a slower day on the farm.",
     },
-    ourTip: "[PLACEHOLDER] One honest recommendation from the Safara team.",
   },
 
   // Lodges with more real photos: shown in a row under the about section, and in the lightbox.

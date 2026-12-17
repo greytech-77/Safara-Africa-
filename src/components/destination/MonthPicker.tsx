@@ -47,9 +47,9 @@ export default function MonthPicker({ months }: { months: MonthGuide[] }) {
           <Image src={m.image} alt={m.imageAlt} fill sizes="(min-width:768px) 45vw, 100vw" className="object-cover" />
         </div>
         <div aria-live="polite">
-          <p className="text-[13px] uppercase tracking-[0.14em] text-[#E4D3B4]">{m.month} · {m.season}</p>
+          <p className="text-[13px] uppercase tracking-[0.14em] text-[#FDFCFA]">{m.month} · {m.season}</p>
           <p className="mt-3 font-serif text-[32px] leading-[1.15] text-linen md:text-[38px]">{m.where}</p>
-          <p className="mt-4 max-w-[480px] text-[17px] font-light leading-[1.8] text-linen/90">{m.text}</p>
+          <p className="mt-4 max-w-[480px] text-[17px] leading-[1.8] text-linen/90">{m.text}</p>
         </div>
       </div>
     </div>

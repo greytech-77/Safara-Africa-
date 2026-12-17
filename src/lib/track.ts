@@ -1,4 +1,4 @@
-// Analytics events. No analytics is installed yet, so this pushes to window.dataLayer (Google Tag Manager)
+// Analytics events. Plausible loads when NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set (app/layout.tsx). This also pushes to window.dataLayer (Google Tag Manager)
 // and calls gtag/plausible if either is present; otherwise it does nothing.
 type Params = Record<string, string | number | undefined>;
 

@@ -45,14 +45,14 @@ export default function RegionTabs({ regions }: { regions: RegionPanel[] }) {
         <div>
           <p className="text-[13px] uppercase tracking-[0.14em] text-gold-dark">{r.label}</p>
           <h3 className="mt-3 font-serif text-[32px] font-medium leading-[1.1] text-ink md:text-[40px]">{r.title}</h3>
-          <p className="mt-4 text-[17px] font-light leading-[1.8] text-body">{r.text}</p>
+          <p className="mt-4 text-[17px] leading-[1.8] text-body">{r.text}</p>
           {r.places.length > 0 && (
             <>
               <p className="mt-8 text-[13px] uppercase tracking-[0.14em] text-stone">Places in this region</p>
               <ul className="mt-4 flex flex-wrap gap-2.5">
                 {r.places.map((p) => (
                   <li key={p.slug}>
-                    <Link href={`/destinations/${p.slug}`} className="inline-flex min-h-[40px] items-center rounded-[40px] border border-line-strong px-4 text-[15px] text-ink transition-colors hover:border-ink">{p.name}</Link>
+                    <Link href={`/destinations/${p.slug}`} className="inline-flex min-h-[40px] items-center rounded-[2px] border border-line-strong px-4 text-[15px] text-ink transition-colors hover:border-ink">{p.name}</Link>
                   </li>
                 ))}
               </ul>

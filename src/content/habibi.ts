@@ -36,7 +36,6 @@ export type HabibiPackage = {
 };
 
 export type HabibiGuide = { nameEn: string; nameAr: string; photo: string; dialect: T; years: number; parks: T; videoUrl?: string; captionsEn?: string; captionsAr?: string };
-export type HabibiHoliday = { key: string; year: number; name: T; when: T; title: T; text: T; tip: T; image: string; imageAlt: T };
 export type HabibiFlight = { from: T; to: T; airline: T; duration?: T };
 
 // ─── PRICES AND CURRENCIES ──────────────────────────────────────────────────────────────────────────────────
@@ -66,7 +65,7 @@ export function formatPrice(usd: number, currency: Currency, locale: Locale) {
 
 export const packageUsd = (p: HabibiPackage) => (p.basedOnTourSlug ? getTour(p.basedOnTourSlug)?.price : undefined) ?? p.usdFrom;
 
-// "11 days" / «11 يومًا» (Arabic number agreement: 3–10 → أيام, 11+ → يومًا)
+// "11 days" / «11 يومًا» (Arabic number agreement: 3-10 → أيام, 11+ → يومًا)
 export function daysLabel(days: number | undefined, locale: Locale) {
   if (!days) return locale === "ar" ? "المدة مرنة" : "Flexible length";
   if (locale === "en") return `${days} ${days === 1 ? "day" : "days"}`;
@@ -88,13 +87,9 @@ export const HABIBI = {
     },
   },
   hero: {
-    image: img("1580145575237-75fec2a0320b", 2400), // [PLACEHOLDER] a Gulf family on a private game drive, elephants close by, golden light
-    alt: { en: "Private safari vehicles among the herds on the Serengeti plains", ar: "سيارات سفاري خاصة بين القطعان في سهول سيرينغيتي" },
+    image: img("cheetah-portrait", 2400), // background widened on the left, so the title sits beside the face
+    alt: { en: "A cheetah looking out over green plains", ar: "فهد ينظر إلى السهول الخضراء" },
     tagline: { en: "Your Tanzania safari, in your language and your way", ar: "سفاري تنزانيا بلغتك، على طريقتك" },
-    text: {
-      en: "Private safaris for families and couples from the Gulf and the Arab world: guided in Arabic, with halal meals and days planned around the prayers.",
-      ar: "رحلات سفاري خاصة للعائلات والأزواج من الخليج والعالم العربي: بإرشاد باللغة العربية، مع وجبات حلال وأيام مرتّبة حول أوقات الصلاة.",
-    },
     plan: { en: "Plan with our Arabic team", ar: "خطّطوا مع فريقنا العربي" },
     whatsapp: { en: "WhatsApp in Arabic", ar: "واتساب بالعربية" },
     trust: [
@@ -119,17 +114,11 @@ export const HABIBI = {
     video: { en: "Watch a greeting in Arabic", ar: "شاهدوا تحية بالعربية" },
     close: { en: "Close video", ar: "إغلاق الفيديو" },
   },
-  faith: {
-    title: { en: "Planned around", ar: "مخطّطة حول" },
-    italic: { en: "your faith and your family", ar: "إيمانكم وعائلتكم" },
-    items: [
-      { title: { en: "Halal meals", ar: "وجبات حلال" }, text: { en: "We suggest lodges whose kitchens confirm halal meals in writing, and we brief each kitchen on your family before you arrive.", ar: "نقترح نُزُلًا تؤكّد مطابخها الوجبات الحلال كتابيًا، ونُبلغ كل مطبخ بتفاصيل عائلتكم قبل وصولكم." } },
-      { title: { en: "Prayer, on time", ar: "الصلاة في وقتها" }, text: { en: "Your guide plans each day around the five prayers and stops in a quiet, safe place. Prayer mats and water for wudu travel in the vehicle.", ar: "يرتّب مرشدكم كل يوم حول الصلوات الخمس ويتوقف في مكان هادئ وآمن. سجادات الصلاة وماء الوضوء معكم في السيارة." } },
-      { title: { en: "Privacy", ar: "الخصوصية" }, text: { en: "Your own vehicle and guide, and where possible villas and tents set apart from other guests.", ar: "سيارتكم ومرشدكم الخاصّان، وحيثما أمكن فلل وخيام بعيدة عن بقية النزلاء." } },
-      { title: { en: "Alcohol-free stays", ar: "إقامة خالية من الكحول" }, text: { en: "On request we ask lodges to empty the minibar and serve no alcohol at your table.", ar: "عند الطلب نطلب من النُّزُل إفراغ الثلاجة الصغيرة وعدم تقديم الكحول على مائدتكم." } },
-      { title: { en: "For every generation", ar: "لكل الأجيال" }, text: { en: "Shorter drives, rest in the heat of the day and rooms close together, for grandparents and young children alike.", ar: "جولات أقصر، وراحة في وقت الظهيرة، وغرف متقاربة، للأجداد والأطفال على حدّ سواء." } },
-      { title: { en: "Ramadan and Eid", ar: "رمضان والعيد" }, text: { en: "Game drives timed around suhoor and iftar, and a special family dinner for Eid.", ar: "جولات السفاري مرتّبة حول السحور والإفطار، وعشاء عائلي خاص في العيد." } },
-    ],
+  // Introduction under the hero, same design as the travel style pages
+  intro: {
+    script: { en: "Travel as you are", ar: "سافروا على طريقتكم" },
+    line: { en: "A private safari in your language, with halal meals and days planned around the prayers.", ar: "سفاري خاصة بلغتكم، مع وجبات حلال وأيام مرتّبة حول أوقات الصلاة." },
+    text: { en: "Your own vehicle and Arabic-speaking guide, privacy for your family, and alcohol-free stays on request. Tell us who is coming and when.", ar: "سيارة خاصة ومرشد يتحدث العربية، وخصوصية لعائلتكم، وإقامة خالية من الكحول عند الطلب. أخبرونا من سيسافر ومتى." },
   },
   prayers: {
     label: { en: "A day on safari", ar: "يوم في السفاري" },
@@ -158,18 +147,11 @@ export const HABIBI = {
       ar: "تشترك السعودية وقطر والكويت والبحرين في التوقيت نفسه مع تنزانيا، والإمارات وعُمان تسبقانها بساعة واحدة فقط: لا إرهاق من فرق التوقيت، حتى لأصغر المسافرين.",
     },
     visa: {
-      en: "[PLACEHOLDER] Visa rules for each nationality, to be confirmed. Most visitors apply online for the Tanzania e-visa before travelling.",
-      ar: "[PLACEHOLDER] شروط التأشيرة لكل جنسية، يُرجى تأكيدها. يتقدّم معظم الزوار بطلب التأشيرة الإلكترونية لتنزانيا قبل السفر.",
+      en: "Most visitors apply online for the Tanzania e-visa before travelling. Rules depend on your nationality, so please check yours before you book.",
+      ar: "يتقدّم معظم الزوار بطلب التأشيرة الإلكترونية لتنزانيا قبل السفر.",
     },
     routesLabel: { en: "Flights we know well", ar: "رحلات نعرفها جيدًا" },
     note: { en: "Routes and times change: always check with the airline.", ar: "المسارات والأوقات قابلة للتغيير: تحقّقوا دائمًا مع شركة الطيران." },
-  },
-  calendar: {
-    title: { en: "When to come,", ar: "متى تأتون،" },
-    italic: { en: "by your calendar", ar: "حسب تقويمكم" },
-    label: { en: "Holidays", ar: "العطلات" },
-    tip: { en: "Our tip", ar: "نصيحتنا" },
-    moon: { en: "Eid dates depend on the moon sighting.", ar: "تعتمد مواعيد العيد على رؤية الهلال." },
   },
   packages: {
     labelAr: "باقات حبيبي",
@@ -220,10 +202,11 @@ export const HABIBI = {
     items: [
       { q: { en: "Is the food really halal?", ar: "هل الطعام حلال فعلًا؟" }, a: { en: "We only suggest lodges that confirm halal meals in writing, and we brief each kitchen before you arrive. If a camp cannot confirm, we tell you and suggest another.", ar: "لا نقترح إلا النُّزُل التي تؤكّد الوجبات الحلال كتابيًا، ونُبلغ كل مطبخ قبل وصولكم. وإن لم يستطع مخيّم التأكيد، نُخبركم ونقترح بديلًا." } },
       { q: { en: "How do we pray during game drives?", ar: "كيف نصلّي أثناء جولات السفاري؟" }, a: { en: "Your guide knows each day’s prayer times and stops in a quiet, safe place. Prayer mats and water for wudu are in the vehicle, and we show you the qibla.", ar: "يعرف مرشدكم أوقات الصلاة لكل يوم ويتوقف في مكان هادئ وآمن. سجادات الصلاة وماء الوضوء في السيارة، ونرشدكم إلى اتجاه القبلة." } },
-      { q: { en: "Can women in our family have privacy?", ar: "هل تتوفّر الخصوصية للنساء في عائلتنا؟" }, a: { en: "Yes. Your vehicle, guide and plan are private, and we choose villas and tents set apart where we can. [PLACEHOLDER] Female guide option, only if it can really be offered.", ar: "نعم. سيارتكم ومرشدكم وبرنامجكم خاصة بكم، ونختار فللًا وخيامًا منعزلة حيثما أمكن. [PLACEHOLDER] خيار المرشدة، فقط إن كان متاحًا فعلًا." } },
+      { q: { en: "Can women in our family have privacy?", ar: "هل تتوفّر الخصوصية للنساء في عائلتنا؟" }, a: { en: "Yes. Your vehicle, guide and plan are private, and we choose villas and tents set apart where we can.", ar: "نعم. سيارتكم ومرشدكم وبرنامجكم خاصة بكم، ونختار فللًا وخيامًا منعزلة حيثما أمكن." } },
       { q: { en: "Is it suitable for children and grandparents?", ar: "هل الرحلة مناسبة للأطفال والأجداد؟" }, a: { en: "Yes. We keep drives shorter, plan rest in the heat of the day and choose lodges with rooms close together.", ar: "نعم. نجعل الجولات أقصر، ونخطّط للراحة في وقت الظهيرة، ونختار نُزُلًا بغرف متقاربة." } },
       { q: { en: "Can we travel during Ramadan?", ar: "هل يمكننا السفر في رمضان؟" }, a: { en: "Yes. We time the drives around suhoor and iftar and ask the lodges for early and late meals. In 2027 Ramadan is expected to begin around 8 February, depending on the moon sighting.", ar: "نعم. نرتّب الجولات حول السحور والإفطار ونطلب من النُّزُل وجبات مبكرة ومتأخرة. يُتوقّع أن يبدأ رمضان 2027 في حوالي 8 فبراير، حسب رؤية الهلال." } },
-      { q: { en: "How do we pay?", ar: "كيف ندفع؟" }, a: { en: "[PLACEHOLDER] Payment methods and deposit terms, to be confirmed by the Safara team.", ar: "[PLACEHOLDER] طرق الدفع وشروط العربون، يُرجى تأكيدها من فريق سفارا." } },
+      // TODO: add back with the real payment methods and deposit terms
+      // { q: { en: "How do we pay?", ar: "كيف ندفع؟" }, a: { en: "[PLACEHOLDER] Payment methods and deposit terms, to be confirmed by the Safara team.", ar: "[PLACEHOLDER] طرق الدفع وشروط العربون، يُرجى تأكيدها من فريق سفارا." } },
     ],
   },
   closing: {
@@ -231,7 +214,6 @@ export const HABIBI = {
     title: { en: "Plan your safari in Arabic, with people who understand", ar: "خطّطوا لرحلتكم بالعربية، مع فريق يفهمكم" },
     line: { en: "We reply within one working day, in your time zone.", ar: "نردّ خلال يوم عمل واحد، وفي توقيتكم." },
     plan: { en: "Plan your journey", ar: "خطّطوا رحلتكم" },
-    trust: { en: "[TALA licence no.] · TATO member · Secure payment", ar: "[رقم ترخيص TALA] · عضو في TATO · دفع آمن" },
     image: img("1707410436272-1bcc71ecafb3", 2000),
     imageAlt: { en: "Hot-air balloons over a river at sunrise", ar: "مناطيد فوق نهر عند الشروق" },
   },
@@ -242,67 +224,20 @@ export const HABIBI = {
   },
 };
 
-// ─── GUIDES (real, confirmed guides only; the section is hidden while this is empty) ────────────────────────
-// e.g. { nameEn: "…", nameAr: "…", photo: "/images/team/….jpg", dialect: { en: "Gulf Arabic", ar: "خليجية" }, years: 12,
-//        parks: { en: "Serengeti, Ngorongoro", ar: "سيرينغيتي، نغورونغورو" }, videoUrl: "/videos/….mp4",
-//        captionsEn: "/videos/….en.vtt", captionsAr: "/videos/….ar.vtt" }
-export const guides: HabibiGuide[] = [];
+// ─── GUIDES: the same people as on /team. See `habibi` in src/content/team.ts ────────────────────────
 
 // ─── FLIGHTS (confirm every route and time with the airlines before publishing) ──────────────────────────────
 export const flights: HabibiFlight[] = [
   { from: { en: "Doha", ar: "الدوحة" }, to: { en: "Zanzibar", ar: "زنجبار" }, airline: { en: "Qatar Airways, nonstop", ar: "الخطوط الجوية القطرية، مباشرة" }, duration: { en: "about 6 hours", ar: "حوالي 6 ساعات" } },
-  { from: { en: "Doha", ar: "الدوحة" }, to: { en: "Kilimanjaro", ar: "كليمنجارو" }, airline: { en: "Qatar Airways", ar: "الخطوط الجوية القطرية" }, duration: { en: "[PLACEHOLDER] time", ar: "[PLACEHOLDER] المدة" } },
-  { from: { en: "Dubai", ar: "دبي" }, to: { en: "Zanzibar, Kilimanjaro", ar: "زنجبار، كليمنجارو" }, airline: { en: "flydubai", ar: "فلاي دبي" }, duration: { en: "[PLACEHOLDER] time", ar: "[PLACEHOLDER] المدة" } },
-  { from: { en: "Muscat", ar: "مسقط" }, to: { en: "Zanzibar", ar: "زنجبار" }, airline: { en: "Oman Air", ar: "الطيران العُماني" }, duration: { en: "[PLACEHOLDER] time", ar: "[PLACEHOLDER] المدة" } },
+  { from: { en: "Doha", ar: "الدوحة" }, to: { en: "Kilimanjaro", ar: "كليمنجارو" }, airline: { en: "Qatar Airways", ar: "الخطوط الجوية القطرية" } },
+  { from: { en: "Dubai", ar: "دبي" }, to: { en: "Zanzibar, Kilimanjaro", ar: "زنجبار، كليمنجارو" }, airline: { en: "flydubai", ar: "فلاي دبي" } },
+  { from: { en: "Muscat", ar: "مسقط" }, to: { en: "Zanzibar", ar: "زنجبار" }, airline: { en: "Oman Air", ar: "الطيران العُماني" } },
   { from: { en: "Riyadh, Jeddah, Kuwait", ar: "الرياض، جدة، الكويت" }, to: { en: "Zanzibar, Kilimanjaro", ar: "زنجبار، كليمنجارو" }, airline: { en: "One connection via Doha or Dubai", ar: "توقّف واحد عبر الدوحة أو دبي" } },
 ];
 
-// ─── HOLIDAYS (update the Eid entries every year; Eid dates depend on the moon sighting) ─────────────────────
-export const holidays: HabibiHoliday[] = [
-  {
-    key: "summer", year: 2027,
-    name: { en: "Summer holidays", ar: "العطلة الصيفية" },
-    when: { en: "July – August", ar: "يوليو – أغسطس" },
-    title: { en: "The Great Migration river crossings", ar: "عبور قطعان الهجرة الكبرى للأنهار" },
-    text: { en: "The herds reach the northern Serengeti and cross the Mara River: the most dramatic sight of the year, in the dry season.", ar: "تصل القطعان إلى شمال سيرينغيتي وتعبر نهر مارا: أكثر المشاهد إثارة في العام، في موسم الجفاف." },
-    tip: { en: "Book 6 to 12 months ahead: the best camps fill first.", ar: "احجزوا قبل 6 إلى 12 شهرًا: أفضل المخيّمات تمتلئ أولًا." },
-    image: img("1564101160531-4838e8a5f4e7", 1200),
-    imageAlt: { en: "Wildebeest crossing a river during the Great Migration", ar: "حيوانات النو تعبر النهر خلال الهجرة الكبرى" },
-  },
-  {
-    key: "winter", year: 2027,
-    name: { en: "Winter break", ar: "عطلة الشتاء" },
-    when: { en: "December – January", ar: "ديسمبر – يناير" },
-    title: { en: "Green plains and the first calves", ar: "سهول خضراء وأولى المواليد" },
-    text: { en: "The short rains turn the plains green and the herds gather in the south. A good time to add Zanzibar.", ar: "تكسو الأمطار القصيرة السهول بالخضرة وتتجمّع القطعان في الجنوب. وقت مناسب لإضافة زنجبار." },
-    tip: { en: "Pair the safari with a few days on Zanzibar, when the sea is calm.", ar: "اجمعوا السفاري مع بضعة أيام في زنجبار، حين يكون البحر هادئًا." },
-    image: img("1664793484534-497c51a08efb", 1200),
-    imageAlt: { en: "Zebras on green plains in the wet season", ar: "حمير وحشية في السهول الخضراء في موسم الأمطار" },
-  },
-  {
-    key: "eid-al-fitr", year: 2027,
-    name: { en: "Eid al-Fitr 2027", ar: "عيد الفطر 2027" },
-    when: { en: "Around 9 – 10 March", ar: "حوالي 9 – 10 مارس" },
-    title: { en: "Calving season", ar: "موسم الولادة" },
-    text: { en: "Thousands of wildebeest calves are born on the southern plains, and the big cats are never far away. Ramadan is expected to begin around 8 February 2027.", ar: "تولد آلاف صغار النو في السهول الجنوبية، والقطط الكبيرة دائمًا على مقربة. يُتوقّع أن يبدأ رمضان في حوالي 8 فبراير 2027." },
-    tip: { en: "Celebrate Eid with a private family dinner under the stars.", ar: "احتفلوا بالعيد بعشاء عائلي خاص تحت النجوم." },
-    image: img("1518459384564-ecfd8e80721f", 1200),
-    imageAlt: { en: "Wildebeest grazing on open golden plains", ar: "حيوانات النو ترعى في السهول الذهبية المفتوحة" },
-  },
-  {
-    key: "eid-al-adha", year: 2027,
-    name: { en: "Eid al-Adha 2027", ar: "عيد الأضحى 2027" },
-    when: { en: "Around 16 – 17 May", ar: "حوالي 16 – 17 مايو" },
-    title: { en: "The green season", ar: "الموسم الأخضر" },
-    text: { en: "The long rains: lush landscapes and fewer visitors, but some camps close for the season.", ar: "موسم الأمطار الطويلة: طبيعة خضراء وزوّار أقل، لكن بعض المخيّمات تُغلق خلال هذا الموسم." },
-    tip: { en: "Choose a shorter safari with Zanzibar, or a fly-in trip.", ar: "اختاروا سفاري أقصر مع زنجبار، أو رحلة بالطيران الداخلي." },
-    image: img("1575999502951-4ab25b5ca889", 1200),
-    imageAlt: { en: "Turquoise water and a white-sand beach on Zanzibar", ar: "مياه فيروزية وشاطئ رملي أبيض في زنجبار" },
-  },
-];
 
 // ─── PACKAGES ───────────────────────────────────────────────────────────────────────────────────────────────
-// Day plans follow the source tour itineraries; lines marked "[confirm against the itinerary]" still need checking.
+// Day plans follow the source tour itineraries. Still to check with the team: Serengeti day 1, the honeymoon plan, Tarangire days 2-3 and the Zanzibar stay length.
 const stdIncluded: TList = {
   en: ["Private vehicle and Arabic-speaking guide", "Lodges and halal meals as listed", "Park, conservation and crater fees", "Drinking water in the vehicle", "Airport transfers"],
   ar: ["سيارة خاصة ومرشد يتحدث العربية", "الإقامة والوجبات الحلال كما هو مذكور", "رسوم المحميات والحفاظ على البيئة والفوهة", "مياه الشرب في السيارة", "التنقّل من المطار وإليه"],
@@ -320,10 +255,10 @@ export const packages: HabibiPackage[] = [
       { when: { en: "Day 1", ar: "اليوم 1" }, title: { en: "Arrive in Arusha", ar: "الوصول إلى أروشا" }, note: { en: "Met at Kilimanjaro Airport; a quiet evening at the hotel.", ar: "استقبال في مطار كليمنجارو؛ أمسية هادئة في الفندق." } },
       { when: { en: "Day 2", ar: "اليوم 2" }, title: { en: "Tarangire", ar: "تارانغيري" }, note: { en: "Elephants along the river; Dhuhr and a halal lunch at the lodge.", ar: "الفيلة على ضفاف النهر؛ صلاة الظهر وغداء حلال في النُّزُل." } },
       { when: { en: "Day 3", ar: "اليوم 3" }, title: { en: "Ngorongoro highlands", ar: "مرتفعات نغورونغورو" }, note: { en: "Cool green hills and a farmhouse lodge near Karatu.", ar: "تلال خضراء معتدلة ونُزُل ريفي قرب كاراتو." } },
-      { when: { en: "Days 4 – 6", ar: "الأيام 4 – 6" }, title: { en: "Central Serengeti", ar: "وسط سيرينغيتي" }, note: { en: "Game drives timed around the prayers, with rest in the heat of the day.", ar: "جولات سفاري مرتّبة حول أوقات الصلاة، مع راحة وقت الظهيرة." } },
+      { when: { en: "Days 4 - 6", ar: "الأيام 4 - 6" }, title: { en: "Central Serengeti", ar: "وسط سيرينغيتي" }, note: { en: "Game drives timed around the prayers, with rest in the heat of the day.", ar: "جولات سفاري مرتّبة حول أوقات الصلاة، مع راحة وقت الظهيرة." } },
       { when: { en: "Day 7", ar: "اليوم 7" }, title: { en: "Ngorongoro rim", ar: "حافة نغورونغورو" }, note: { en: "A lodge on the crater rim, with views at Maghrib.", ar: "نُزُل على حافة الفوهة، بإطلالة وقت المغرب." } },
       { when: { en: "Day 8", ar: "اليوم 8" }, title: { en: "Ngorongoro Crater, then Zanzibar", ar: "فوهة نغورونغورو ثم زنجبار" }, note: { en: "A morning in the crater, then a short flight to the coast.", ar: "صباح في الفوهة، ثم رحلة طيران قصيرة إلى الساحل." } },
-      { when: { en: "Days 9 – 10", ar: "الأيام 9 – 10" }, title: { en: "Zanzibar", ar: "زنجبار" }, note: { en: "Beach days as a family; halal food across the island.", ar: "أيام عائلية على الشاطئ؛ طعام حلال في كل أنحاء الجزيرة." } },
+      { when: { en: "Days 9 - 10", ar: "الأيام 9 - 10" }, title: { en: "Zanzibar", ar: "زنجبار" }, note: { en: "Beach days as a family; halal food across the island.", ar: "أيام عائلية على الشاطئ؛ طعام حلال في كل أنحاء الجزيرة." } },
       { when: { en: "Day 11", ar: "اليوم 11" }, title: { en: "Fly home", ar: "العودة" }, note: { en: "Transfer to Zanzibar airport.", ar: "التوصيل إلى مطار زنجبار." } },
     ],
     faith: { en: "Family rooms or connecting tents, halal meals confirmed at every stop, and shorter drives for the youngest and the oldest.", ar: "غرف عائلية أو خيام متّصلة، ووجبات حلال مؤكّدة في كل محطة، وجولات أقصر للصغار والكبار." },
@@ -338,7 +273,7 @@ export const packages: HabibiPackage[] = [
     title: { en: "Serengeti & Ngorongoro", ar: "سيرينغيتي ونغورونغورو" },
     route: { en: "Arusha → Central Serengeti → Ngorongoro Crater → Arusha", ar: "أروشا ← وسط سيرينغيتي ← فوهة نغورونغورو ← أروشا" },
     plan: [
-      { when: { en: "Day 1", ar: "اليوم 1" }, title: { en: "Arusha to the Serengeti", ar: "من أروشا إلى سيرينغيتي" }, note: { en: "[confirm against the itinerary] Into the Serengeti, with stops for Dhuhr and lunch on the way.", ar: "[يُرجى التأكيد مع البرنامج] الانطلاق إلى سيرينغيتي، مع توقّف لصلاة الظهر والغداء في الطريق." } },
+      { when: { en: "Day 1", ar: "اليوم 1" }, title: { en: "Arusha to the Serengeti", ar: "من أروشا إلى سيرينغيتي" }, note: { en: "Into the Serengeti, with stops for Dhuhr and lunch on the way.", ar: "الانطلاق إلى سيرينغيتي، مع توقّف لصلاة الظهر والغداء في الطريق." } },
       { when: { en: "Day 2", ar: "اليوم 2" }, title: { en: "Central Serengeti", ar: "وسط سيرينغيتي" }, note: { en: "A full day on the plains, planned around the prayers.", ar: "يوم كامل في السهول، مرتّب حول أوقات الصلاة." } },
       { when: { en: "Day 3", ar: "اليوم 3" }, title: { en: "To the Ngorongoro rim", ar: "إلى حافة نغورونغورو" }, note: { en: "A morning drive, then up to the crater rim for the night.", ar: "جولة صباحية، ثم الصعود إلى حافة الفوهة للمبيت." } },
       { when: { en: "Day 4", ar: "اليوم 4" }, title: { en: "Ngorongoro Crater, back to Arusha", ar: "فوهة نغورونغورو والعودة إلى أروشا" }, note: { en: "Down into the crater at first light, then back for your flight.", ar: "النزول إلى الفوهة مع أول ضوء، ثم العودة للحاق برحلتكم." } },
@@ -355,7 +290,7 @@ export const packages: HabibiPackage[] = [
     title: { en: "Safari & Private Villa", ar: "سفاري وفيلا خاصة" },
     route: { en: "Serengeti → Zanzibar", ar: "سيرينغيتي ← زنجبار" },
     plan: [
-      { when: { en: "First days", ar: "الأيام الأولى" }, title: { en: "A private camp in the Serengeti", ar: "مخيّم خاص في سيرينغيتي" }, note: { en: "[PLACEHOLDER] Honeymoon itinerary to be confirmed. Game drives for two and a dinner under the stars.", ar: "[PLACEHOLDER] برنامج شهر العسل، يُرجى تأكيده. جولات سفاري لشخصين وعشاء تحت النجوم." } },
+      { when: { en: "First days", ar: "الأيام الأولى" }, title: { en: "A private camp in the Serengeti", ar: "مخيّم خاص في سيرينغيتي" }, note: { en: "Game drives for two and a dinner under the stars.", ar: "جولات سفاري لشخصين وعشاء تحت النجوم." } },
       { when: { en: "Then", ar: "ثم" }, title: { en: "Fly to Zanzibar", ar: "الطيران إلى زنجبار" }, note: { en: "A short flight from the plains to the coast.", ar: "رحلة طيران قصيرة من السهول إلى الساحل." } },
       { when: { en: "Last days", ar: "الأيام الأخيرة" }, title: { en: "Your own villa by the sea", ar: "فيلتكم الخاصة على البحر" }, note: { en: "A private pool, halal meals served at the villa, and complete privacy.", ar: "مسبح خاص، ووجبات حلال تُقدَّم في الفيلا، وخصوصية تامة." } },
     ],
@@ -368,17 +303,17 @@ export const packages: HabibiPackage[] = [
   },
   {
     id: "luxury", order: 4, basedOnTourSlug: "tanzania-luxury", days: 10,
-    image: img("1779218449605-792bf0bef5e0", 400),
-    imageAlt: { en: "A luxury safari lodge", ar: "نُزُل سفاري فاخر" },
+    image: img("lioness-green-plains", 400),
+    imageAlt: { en: "A lioness standing on green plains", ar: "لبؤة تقف في السهول الخضراء" },
     tag: { en: "Luxury", ar: "فاخرة" },
     title: { en: "Tanzania Luxury Safari", ar: "سفاري تنزانيا الفاخرة" },
     route: { en: "Arusha → Tarangire → Ngorongoro → Central Serengeti", ar: "أروشا ← تارانغيري ← نغورونغورو ← وسط سيرينغيتي" },
     plan: [
       { when: { en: "Day 1", ar: "اليوم 1" }, title: { en: "Arrive in Arusha", ar: "الوصول إلى أروشا" }, note: { en: "VIP welcome at the airport and a night in Arusha.", ar: "استقبال كبار الشخصيات في المطار وليلة في أروشا." } },
-      { when: { en: "Days 2 – 3", ar: "اليومان 2 – 3" }, title: { en: "Tarangire", ar: "تارانغيري" }, note: { en: "[confirm against the itinerary] Elephant herds and baobabs, with halal meals at the lodge.", ar: "[يُرجى التأكيد مع البرنامج] قطعان الفيلة وأشجار الباوباب، مع وجبات حلال في النُّزُل." } },
+      { when: { en: "Days 2 - 3", ar: "اليومان 2 - 3" }, title: { en: "Tarangire", ar: "تارانغيري" }, note: { en: "Elephant herds and baobabs, with halal meals at the lodge.", ar: "قطعان الفيلة وأشجار الباوباب، مع وجبات حلال في النُّزُل." } },
       { when: { en: "Day 4", ar: "اليوم 4" }, title: { en: "Ngorongoro highlands", ar: "مرتفعات نغورونغورو" }, note: { en: "A farm lodge in the green hills.", ar: "نُزُل ريفي بين التلال الخضراء." } },
       { when: { en: "Day 5", ar: "اليوم 5" }, title: { en: "Ngorongoro Crater", ar: "فوهة نغورونغورو" }, note: { en: "A full day in the crater, Dhuhr by the crater lake.", ar: "يوم كامل في الفوهة، وصلاة الظهر بجانب بحيرتها." } },
-      { when: { en: "Days 6 – 9", ar: "الأيام 6 – 9" }, title: { en: "Central Serengeti", ar: "وسط سيرينغيتي" }, note: { en: "Private drives and a balloon flight at sunrise, after Fajr.", ar: "جولات خاصة ورحلة منطاد عند الشروق، بعد صلاة الفجر." } },
+      { when: { en: "Days 6 - 9", ar: "الأيام 6 - 9" }, title: { en: "Central Serengeti", ar: "وسط سيرينغيتي" }, note: { en: "Private drives and a balloon flight at sunrise, after Fajr.", ar: "جولات خاصة ورحلة منطاد عند الشروق، بعد صلاة الفجر." } },
       { when: { en: "Day 10", ar: "اليوم 10" }, title: { en: "Fly to Arusha", ar: "الطيران إلى أروشا" }, note: { en: "A light-aircraft flight back for your journey home.", ar: "رحلة بطائرة صغيرة للعودة واللحاق برحلتكم." } },
     ],
     faith: { en: "The finest lodges, asked in writing for halal meals and alcohol-free service at your table.", ar: "أرقى النُّزُل، مع طلب كتابي لتوفير الوجبات الحلال وخدمة خالية من الكحول على مائدتكم." },
@@ -419,8 +354,8 @@ export const packages: HabibiPackage[] = [
     title: { en: "Zanzibar Halal Beach Stay", ar: "إقامة حلال على شواطئ زنجبار" },
     route: { en: "Stone Town → East coast", ar: "ستون تاون ← الساحل الشرقي" },
     plan: [
-      { when: { en: "Days 1 – 2", ar: "اليومان 1 – 2" }, title: { en: "Stone Town", ar: "ستون تاون" }, note: { en: "The old town, its mosques and a spice farm.", ar: "المدينة القديمة ومساجدها ومزرعة توابل." } },
-      { when: { en: "Days 3 – 5", ar: "الأيام 3 – 5" }, title: { en: "The east coast", ar: "الساحل الشرقي" }, note: { en: "[confirm against the itinerary: stay length] Beach days with halal meals at the hotel.", ar: "[يُرجى التأكيد مع البرنامج: مدة الإقامة] أيام على الشاطئ مع وجبات حلال في الفندق." } },
+      { when: { en: "Days 1 - 2", ar: "اليومان 1 - 2" }, title: { en: "Stone Town", ar: "ستون تاون" }, note: { en: "The old town, its mosques and a spice farm.", ar: "المدينة القديمة ومساجدها ومزرعة توابل." } },
+      { when: { en: "Days 3 - 5", ar: "الأيام 3 - 5" }, title: { en: "The east coast", ar: "الساحل الشرقي" }, note: { en: "Beach days with halal meals at the hotel.", ar: "أيام على الشاطئ مع وجبات حلال في الفندق." } },
       { when: { en: "Day 6", ar: "اليوم 6" }, title: { en: "Fly home", ar: "العودة" }, note: { en: "Transfer to Zanzibar airport.", ar: "التوصيل إلى مطار زنجبار." } },
     ],
     faith: { en: "The call to prayer over Stone Town, halal food across the island and a quiet beach hotel or villa.", ar: "الأذان فوق ستون تاون، وطعام حلال في كل أنحاء الجزيرة، وفندق شاطئي هادئ أو فيلا." },

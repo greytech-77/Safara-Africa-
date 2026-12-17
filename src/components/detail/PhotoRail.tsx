@@ -34,7 +34,7 @@ export default function PhotoRail({ items, label }: { items: RailItem[]; label: 
       <ul ref={track} className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto">
         {items.map((it) => (
           <li key={it.title} className="w-[78%] shrink-0 snap-start sm:w-[calc((100%-2rem)/2.4)] lg:w-[calc((100%-3rem)/3.4)]">
-            <Link href={it.href} className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-sand">
+            <Link href={it.href} className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-tint">
               <Image src={it.image} alt={it.title} fill quality={85} sizes="(min-width:1024px) 56vw, (min-width:640px) 80vw, 150vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.06]" />
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent" />
               <span className="absolute inset-x-0 bottom-0 p-6 text-white">

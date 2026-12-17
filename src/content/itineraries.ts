@@ -62,10 +62,10 @@ const destImage = (place: string) => {
   return d ? { src: img(d.image, 1600), alt: d.name } : undefined;
 };
 const lodgeFor = (name?: string) => (name ? lodges.find((l) => l.name.toLowerCase() === name.toLowerCase()) : undefined);
-export const stayFor = (name: string, place: string): Stay => {
+export const stayFor = (name: string): Stay => {
   const l = lodgeFor(name);
-  if (l) return { name: l.name, image: lodgeImg(l.image, 900), url: `/lodges/${l.slug}` };
-  return { name, image: destImage(place)?.src ?? img("1779218449605-792bf0bef5e0", 900) };
+  if (l) return { name: l.name, image: l.imageAlt ? undefined : lodgeImg(l.image, 900), url: `/lodges/${l.slug}` };
+  return { name };
 };
 
 // Accommodation options for a place at a level. Real places only, never placeholders:
@@ -87,36 +87,29 @@ function listedStays(tier: Tier, place: string): Stay[] {
   const entries = raw ? (Array.isArray(raw) ? raw : [raw]) : [];
   return entries.flatMap((e): Stay[] => {
     const l = e.lodge ? lodges.find((x) => x.slug === e.lodge) : undefined;
-    if (l) return [{ name: l.name, image: lodgeImg(l.image, 900), url: `/lodges/${l.slug}` }];
-    if (e.name) return [{ name: e.name, image: e.image ?? destImage(place)?.src ?? img("1779218449605-792bf0bef5e0", 900), url: e.url }];
+    if (l) return [{ name: l.name, image: l.imageAlt ? undefined : lodgeImg(l.image, 900), url: `/lodges/${l.slug}` }];
+    if (e.name) return [{ name: e.name, image: e.image, url: e.url }];
     return [];
   });
 }
-// up to two real options (fewer when only one is known)
+// Up to two real options; fewer (or none) when that is all we know. A day without one says "chosen with you".
 export function realOptions(tier: Tier, place: string, own?: Stay): Stay[] {
   const out: Stay[] = [];
   const add = (x?: Stay) => { if (x && out.length < 2 && !out.some((y) => y.name === x.name)) out.push(x); };
   listedStays(tier, place).forEach(add);
   add(own);
-  if (areaOf(place) >= 0) (POOL.get(`${areaOf(place)}|${tier}`) ?? []).forEach((x) => add(stayFor(x.name, x.place)));
-  // nothing known at this level yet: borrow a real camp from the other level in the same area (owner will replace)
-  if (!out.length && areaOf(place) >= 0) {
-    const otherTier: Tier = tier === "luxury" ? "midrange" : "luxury";
-    [...listedStays(otherTier, place), ...(POOL.get(`${areaOf(place)}|${otherTier}`) ?? []).map((x) => stayFor(x.name, x.place))].forEach(add);
-  }
-  // always two cards: repeat the first when only one is known (temporary, until the owner's lists arrive)
-  if (out.length === 1) out.push(out[0]);
+  if (areaOf(place) >= 0) (POOL.get(`${areaOf(place)}|${tier}`) ?? []).forEach((x) => add(stayFor(x.name)));
   return out;
 }
 
 // ---------- adapter: existing tours -> Itinerary ----------
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-// "Jun–Oct, Dec–Feb" -> [6,7,8,9,10,12,1,2]
+// "Jun-Oct, Dec-Feb" -> [6,7,8,9,10,12,1,2]
 export function parseSeason(s?: string | null): number[] {
   if (!s) return [];
   const out = new Set<number>();
   for (const part of s.split(",")) {
-    const [a, b] = part.trim().split(/[–-]/).map((x) => MONTHS.indexOf(x.trim().slice(0, 3)) + 1);
+    const [a, b] = part.trim().split(/[--]/).map((x) => MONTHS.indexOf(x.trim().slice(0, 3)) + 1);
     if (!a) continue;
     if (!b) { out.add(a); continue; }
     for (let m = a; ; m = (m % 12) + 1) { out.add(m); if (m === b) break; }
@@ -124,16 +117,22 @@ export function parseSeason(s?: string | null): number[] {
   return [...out];
 }
 const longMonths = (s?: string | null) =>
-  s ? s.replace(/Jan/g, "January").replace(/Feb/g, "February").replace(/Mar(?!ch)/g, "March").replace(/Apr/g, "April").replace(/Jun/g, "June").replace(/Jul/g, "July").replace(/Aug/g, "August").replace(/Sep/g, "September").replace(/Oct/g, "October").replace(/Nov/g, "November").replace(/Dec/g, "December").replace(/–/g, " – ") : "Year-round";
+  s ? s.replace(/Jan/g, "January").replace(/Feb/g, "February").replace(/Mar(?!ch)/g, "March").replace(/Apr/g, "April").replace(/Jun/g, "June").replace(/Jul/g, "July").replace(/Aug/g, "August").replace(/Sep/g, "September").replace(/Oct/g, "October").replace(/Nov/g, "November").replace(/Dec/g, "December").replace(/-/g, " - ") : "Year-round";
 
 const CATEGORY: Record<string, Category> = { Safari: "Safari", "Safari & beach": "Safari & Beach", Trek: "Trekking", Beach: "Beach", "Day trip": "Day trip" };
 const tierOf = (style: string): Tier => (/luxury/i.test(style) ? "luxury" : "midrange");
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const INSURANCE = "Mandatory inbound travel insurance (Tanzania government policy)";
+
+// Themes two trips can share, from their names: gorilla trips go with gorilla trips, Zanzibar with Zanzibar.
+const THEMES = [/gorilla/, /migration/, /zanzibar/, /fly-in/, /luxury/, /kilimanjaro/];
+const sharedThemes = (a: Tour, b: Tour) => THEMES.filter((re) => re.test(a.slug) && re.test(b.slug)).length;
 
 function fromTour(t: Tour): Itinerary {
   const tier = tierOf(t.style);
   const other: Tier = tier === "luxury" ? "midrange" : "luxury";
+  // camps on a mountain or at a trailhead have no luxury version
+  // and a luxury trip has no mid-range version: the other trips are that
+  const oneLevel = t.type === "Trek" || tier === "luxury";
   const category: Category = t.type === "Trek" && /kilimanjaro/i.test(t.slug) ? "Kilimanjaro" : CATEGORY[t.type] ?? "Safari";
   const placeOfStay = (name?: string) => t.stays.find((s) => s.name === name)?.place;
 
@@ -148,7 +147,7 @@ function fromTour(t: Tour): Itinerary {
   const images = [
     { src: img(t.image, 1800), alt: t.title },
     ...t.route.map(destImage).filter((x): x is { src: string; alt: string } => !!x),
-    ...t.stays.map((s) => lodgeFor(s.name)).filter((l) => !!l).map((l) => ({ src: lodgeImg(l!.image, 1400), alt: l!.name })),
+    ...t.stays.map((s) => lodgeFor(s.name)).filter((l) => !!l).map((l) => ({ src: lodgeImg(l!.image, 1400), alt: l!.imageAlt ?? l!.name })),
   ].filter((x, i, a) => a.findIndex((y) => y.src === x.src) === i);
 
   const isTz = t.country === "Tanzania";
@@ -166,7 +165,7 @@ function fromTour(t: Tour): Itinerary {
     departures: "Private · daily departures",
     heroImages: images,
     overview: t.summary,
-    highlights: t.highlights.map((h, i) => ({ title: h, text: t.why[i] ?? "" })),
+    highlights: t.highlights.map((h) => ({ title: h, text: "" })), // `why` is a separate list, not a text per highlight
     route,
     dayPlan: t.itinerary.map((d) => {
       const place = placeOfStay(d.stay) ?? d.title.split("→").pop()!.trim();
@@ -177,31 +176,39 @@ function fromTour(t: Tour): Itinerary {
         meals: [],
         transfer: d.meta,
         text: [d.lead, d.body].filter(Boolean).join(" "),
+        lead: d.lead ?? undefined,
+        tip: d.tip ?? undefined,
+        extra: d.addon ?? undefined,
         bullets: d.activities,
         stays: d.stay
-          ? { [tier]: realOptions(tier, place, stayFor(d.stay, place)), [other]: realOptions(other, place) }
+          ? // on a trek each night is at a fixed camp on the route, so there is no second option
+            { [tier]: t.type === "Trek" ? [stayFor(d.stay)] : realOptions(tier, place, stayFor(d.stay)), ...(oneLevel ? {} : { [other]: realOptions(other, place) }) }
           : {},
       };
     }),
     // the tour's own level has its real price; the other level is priced on request
-    rates: ([{ season: "2026/27", tier, perPerson: { 2: t.price } }, { season: "2026/27", tier: other, perPerson: {} }] as Itinerary["rates"]).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier)),
+    rates: ([{ season: "2026/27", tier, perPerson: t.price > 0 ? { 2: t.price } : {} }, ...(oneLevel ? [] : [{ season: "2026/27", tier: other, perPerson: {} }])] as Itinerary["rates"]).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier)),
     included: t.includes,
     excluded: isTz && !t.excludes.some((x) => /inbound/i.test(x)) ? [...t.excludes, INSURANCE] : t.excludes,
     faqs: [
-      { q: "Is this itinerary private?", a: "Yes. You have your own vehicle and guide, and we can change any day, camp or the order of the stops to suit you." },
+      { q: "Is this itinerary private?", a: t.includes.some((x) => /shared game drives/i.test(x)) ? "Your trip runs on your own dates. Game drives are shared with other guests at each camp; ask us for a private vehicle if you prefer one." : "Yes. You have your own vehicle and guide, and we can change any day, camp or the order of the stops to suit you." },
       { q: "When is the best time for this trip?", a: t.bestTime ?? `The best months are ${longMonths(t.season)}. Ask us about other dates.` },
-      { q: "What is included in the price?", a: t.incSummary ? cap(t.incSummary) + "." : "See the included and not included lists on this page." },
       ...(isTz ? [{ q: "Do I need travel insurance?", a: "Since 1 October 2026 every foreign visitor to mainland Tanzania must buy the government's inbound travel insurance policy. We also recommend full travel insurance of your own." }] : []),
       { q: "Can you cater for dietary needs?", a: "Yes. Tell us when you enquire and we will let every lodge and camp know in advance." },
     ],
-    relatedSlugs: tours.filter((x) => x.slug !== t.slug && (x.type === t.type || x.country === t.country)).slice(0, 3).map((x) => x.slug),
+    // the closest trips: same kind of trip and theme first, then the same country, then the nearest length
+    relatedSlugs: tours
+      .filter((x) => x.slug !== t.slug)
+      .map((x) => ({ slug: x.slug, score: (x.type === t.type ? 4 : 0) + (x.country === t.country ? 2 : 0) + 3 * sharedThemes(x, t) - Math.abs(x.days - t.days) / 4 }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+      .map((x) => x.slug),
   };
 }
 
 // The three brief itineraries: Mid-range and Luxury only, with real accommodation matched by each day's location.
 const withRealStays = (it: Itinerary): Itinerary => ({
   ...it,
-  rates: it.rates.filter((r) => r.tier !== "exclusive"),
   dayPlan: it.dayPlan.map((d) => ({
     ...d,
     stays: Object.keys(d.stays).length
@@ -214,10 +221,12 @@ export const itineraries: Itinerary[] = [...newItineraries.map(withRealStays), .
 export const getItinerary = (slug: string) => itineraries.find((i) => i.slug === slug);
 
 // Card data for /tours and "Similar journeys".
-export type ItineraryCard = { slug: string; title: string; days: number; category: Category; country: string; image: string; from: number | null; months: number[]; route: string[]; style: string };
+export type ItineraryCard = { slug: string; title: string; days: number; category: Category; country: string; image: string; from: number | null; months: number[]; route: string[]; style: string; flyIn?: boolean };
 export const toItineraryCard = (it: Itinerary): ItineraryCard => ({
   slug: it.slug, title: it.titleAccent ? `${it.title} ${it.titleAccent}` : it.title, days: it.days, category: it.category, country: it.country,
   image: it.heroImages[0]?.src ?? "", from: fromPrice(it), months: it.months, route: it.route.map((r) => r.place),
   // the tour's own style label (Private luxury, Luxury, Mid-range, Affordable); new itineraries show their levels
   style: tours.find((t) => t.slug === it.slug)?.style ?? tiersOf(it).map((t) => TIER_LABEL[t]).join(" · "),
+  // trips that link the parks by light aircraft (they were on the old fly-in safaris page) carry a "Fly-in option" tag
+  flyIn: !!tours.find((t) => t.slug === it.slug)?.tags.includes("Fly-in Safari"),
 });

@@ -1,15 +1,16 @@
 import Image from "next/image";
 import { img } from "@/content/site";
 
-export default function PageHero({ image, eyebrow, title, intro, tall = false }: { image: string; eyebrow?: string; title: React.ReactNode; intro?: string; tall?: boolean }) {
+// center: text in the middle of the photo (both ways), with an even dark overlay.
+export default function PageHero({ image, eyebrow, title, intro, tall = false, script = false, center = false }: { image: string; eyebrow?: string; title: React.ReactNode; intro?: string; tall?: boolean; script?: boolean; center?: boolean }) {
   return (
-    <section className={`relative flex items-end overflow-hidden ${tall ? "min-h-[88vh]" : "min-h-[62vh]"}`}>
+    <section className={`relative flex overflow-hidden ${center ? "items-center justify-center text-center" : "items-end"} ${tall ? "hero-h" : "min-h-[clamp(260px,42svh,380px)]"}`}>
       <Image src={image.startsWith("/") || image.startsWith("http") ? image : img(image)} alt="" fill priority quality={85} sizes="100vw" className="object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/25" />
-      <div className="container-x relative pb-16 pt-40 text-white lg:pb-20">
-        {eyebrow && <p className="eyebrow mb-4 !text-white/85">{eyebrow}</p>}
-        <h1 className="h-display max-w-4xl text-5xl sm:text-6xl lg:text-7xl">{title}</h1>
-        {intro && <p className="mt-6 max-w-2xl text-lg leading-8 text-white/85">{intro}</p>}
+      <div className={`absolute inset-0 ${center ? "bg-black/50" : "bg-gradient-to-t from-black/75 via-black/35 to-black/35"}`} />
+      <div className={`container-x relative text-white ${center ? "py-12" : "pb-10 pt-12 lg:pb-12"}`}>
+        {eyebrow && <p className="eyebrow mb-4 !text-white">{eyebrow}</p>}
+        <h1 className={`${script ? "hero-script [text-shadow:0_1px_3px_rgba(0,0,0,0.5),0_2px_22px_rgba(0,0,0,0.55)]" : "hero-title"} max-w-4xl ${center ? "mx-auto" : ""}`}>{title}</h1>
+        {intro && <p className={`mt-4 max-w-2xl text-lg leading-8 text-white ${center ? "mx-auto" : ""}`}>{intro}</p>}
       </div>
     </section>
   );

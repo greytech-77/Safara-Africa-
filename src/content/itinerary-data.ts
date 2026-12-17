@@ -1,5 +1,5 @@
-// The three fully-specified itineraries from the brief. Prices, camp names and reviews are placeholders:
-// fill in perPerson rates (key = group size), real camp names/photos and real reviews before publishing.
+// Three fully written itineraries. Where guests sleep comes from accommodation-levels.ts (matched by each day's `location`).
+// They show "Price on request" until perPerson rates (key = group size) are filled in below.
 import type { Itinerary } from "./itineraries";
 import { img } from "./site";
 
@@ -13,16 +13,11 @@ const P = {
   nSerengeti: { lat: -1.57, lng: 34.88 },
   zanzibar: { lat: -6.16, lng: 39.2 },
 };
-// camp placeholders: same name for every tier until real camps are chosen
-const camp = (label: string, image: string) => ({
-  midrange: [{ name: `[MID-RANGE ${label}, OPTION 1]`, image }, { name: `[MID-RANGE ${label}, OPTION 2]`, image }],
-  luxury: [{ name: `[LUXURY ${label}, OPTION 1]`, image }, { name: `[LUXURY ${label}, OPTION 2]`, image }],
-  exclusive: [{ name: `[EXCLUSIVE ${label}, OPTION 1]`, image }, { name: `[EXCLUSIVE ${label}, OPTION 2]`, image }],
-});
+// "has a night here": the real camps for the place are added in itineraries.ts
+const camp = () => ({ midrange: [], luxury: [] });
 const NO_RATES: Itinerary["rates"] = [
   { season: "2027", tier: "midrange", perPerson: {} },
   { season: "2027", tier: "luxury", perPerson: {} },
-  { season: "2027", tier: "exclusive", perPerson: {} },
 ];
 const INSURANCE = "Mandatory inbound travel insurance (Tanzania government policy)";
 const INSURANCE_FAQ = { q: "Do I need travel insurance?", a: "Since 1 October 2026 every foreign visitor to mainland Tanzania must buy the government's inbound travel insurance policy. We also recommend full trip insurance of your own." };
@@ -31,14 +26,14 @@ export const newItineraries: Itinerary[] = [
   {
     slug: "great-migration-and-zanzibar-12-days",
     title: "12-Day Great Migration & Zanzibar",
-    titleAccent: "— river crossings to white sand",
+    titleAccent: "- river crossings to white sand",
     seoTitle: "12-Day Great Migration & Zanzibar Safari | Safara Africa",
     metaDescription: "A private 12-day safari: Tarangire, three nights by the Mara River for the crossings, the Ngorongoro Crater, then four days on Zanzibar.",
     category: "Safari & Beach",
     country: "Tanzania",
     days: 12,
     nights: 11,
-    bestMonths: "July – October",
+    bestMonths: "July - October",
     months: [7, 8, 9, 10],
     departures: "Private · daily departures",
     heroImages: [
@@ -60,22 +55,22 @@ export const newItineraries: Itinerary[] = [
     route: [
       { place: "Arusha", nights: 1, transfer: "Arrive JRO", ...P.arusha },
       { place: "Tarangire", nights: 1, transfer: "Drive 2.5 h", ...P.tarangire },
-      { place: "N. Serengeti", nights: 3, transfer: "Fly 2 h", flight: true, ...P.nSerengeti },
-      { place: "C. Serengeti", nights: 1, transfer: "Drive", ...P.cSerengeti },
+      { place: "Northern Serengeti", nights: 3, transfer: "Fly 2 h", flight: true, ...P.nSerengeti },
+      { place: "Central Serengeti", nights: 1, transfer: "Drive", ...P.cSerengeti },
       { place: "Ngorongoro", nights: 1, transfer: "Drive 4 h", ...P.ngorongoro },
       { place: "Zanzibar", nights: 4, transfer: "Fly 1.5 h", flight: true, ...P.zanzibar },
     ],
     dayPlan: [
-      { label: "Day 1", title: "Arrive in Arusha", location: "Arusha", meals: ["D"], transfer: "Airport transfer · 1 h", text: "Met at Kilimanjaro airport by your guide and driven to a garden lodge outside Arusha to rest. Your guide talks you through the days ahead before dinner.", stays: camp("LODGE, ARUSHA", u("1779218449605-792bf0bef5e0", 900)) },
-      { label: "Day 2", title: "Tarangire: elephants and baobabs", location: "Tarangire National Park", meals: ["B", "L", "D"], transfer: "Drive · 2.5 h", text: "A full day among the baobabs, with the biggest elephant herds in the north and a picnic lunch by the river.", stays: camp("CAMP, TARANGIRE", u("1728238054897-05023133fe90", 900)) },
-      { label: "Day 3", title: "Fly to the northern Serengeti", location: "Kogatende, Mara River", meals: ["B", "L", "D"], transfer: "Bush flight · 2 h", text: "A light aircraft over the plains to Kogatende. An afternoon drive along the river, where the herds gather before crossing.", stays: camp("CAMP, NORTHERN SERENGETI", u("1580145575237-75fec2a0320b", 900)) },
-      { label: "Days 4–5", title: "River crossings", location: "Northern Serengeti", meals: ["B", "L", "D"], transfer: "Full-day drives", text: "Two full days following the herds along the Mara River, waiting with your guide for a crossing. Crossings cannot be timed or guaranteed; time and patience give you the best chance.", bullets: ["Picnic lunches at the river", "Early starts for the best light"], stays: camp("CAMP, NORTHERN SERENGETI", u("1564101160531-4838e8a5f4e7", 900)) },
-      { label: "Day 6", title: "Through the central Serengeti", location: "Central Serengeti", meals: ["B", "L", "D"], transfer: "Drive with game viewing", text: "A long game drive south through the heart of the Serengeti, known for big cats on the open plains and the kopjes.", stays: camp("CAMP, CENTRAL SERENGETI", u("1787250230779-562abca4ddf5", 900)) },
-      { label: "Day 7", title: "Ngorongoro Crater", location: "Ngorongoro, Karatu", meals: ["B", "L", "D"], transfer: "Drive · 4 h", text: "Descend about 600 m into the crater for black rhino, lion and flamingo, then a lodge in the green highlands.", stays: camp("LODGE, NGORONGORO", u("1507088164404-020d1e905959", 900)) },
-      { label: "Days 8–12", title: "Zanzibar", location: "Stone Town & east coast", meals: ["B", "D"], transfer: "Flight · 1.5 h", text: "Fly to the island: a Stone Town walking tour, a sandbank and Prison Island, then slow beach days before your flight home on day 12.", stays: camp("BEACH HOTEL, ZANZIBAR", u("1575999502951-4ab25b5ca889", 900)) },
+      { label: "Day 1", title: "Arrive in Arusha", location: "Arusha", meals: ["D"], transfer: "Airport transfer · 1 h", text: "Met at Kilimanjaro airport by your guide and driven to a garden lodge outside Arusha to rest. Your guide talks you through the days ahead before dinner.", stays: camp() },
+      { label: "Day 2", title: "Tarangire: elephants and baobabs", location: "Tarangire National Park", meals: ["B", "L", "D"], transfer: "Drive · 2.5 h", text: "A full day among the baobabs, with the biggest elephant herds in the north and a picnic lunch by the river.", stays: camp() },
+      { label: "Day 3", title: "Fly to the northern Serengeti", location: "Kogatende, Mara River", meals: ["B", "L", "D"], transfer: "Bush flight · 2 h", text: "A light aircraft over the plains to Kogatende. An afternoon drive along the river, where the herds gather before crossing.", stays: camp() },
+      { label: "Days 4-5", title: "River crossings", location: "Northern Serengeti", meals: ["B", "L", "D"], transfer: "Full-day drives", text: "Two full days following the herds along the Mara River, waiting with your guide for a crossing. Crossings cannot be timed or guaranteed; time and patience give you the best chance.", bullets: ["Picnic lunches at the river", "Early starts for the best light"], stays: camp() },
+      { label: "Day 6", title: "Through the central Serengeti", location: "Central Serengeti", meals: ["B", "L", "D"], transfer: "Drive with game viewing", text: "A long game drive south through the heart of the Serengeti, known for big cats on the open plains and the kopjes.", stays: camp() },
+      { label: "Day 7", title: "Ngorongoro Crater", location: "Ngorongoro, Karatu", meals: ["B", "L", "D"], transfer: "Drive · 4 h", text: "Descend about 600 m into the crater for black rhino, lion and flamingo, then a lodge in the green highlands.", stays: camp() },
+      { label: "Days 8-12", title: "Zanzibar", location: "Stone Town & east coast", meals: ["B", "D"], transfer: "Flight · 1.5 h", text: "Fly to the island: a Stone Town walking tour, a sandbank and Prison Island, then slow beach days before your flight home on day 12.", stays: camp() },
     ],
     rates: NO_RATES,
-    included: ["Private 4x4 and English-speaking guide", "All accommodation as listed", "Meals as shown each day", "All park, crater and concession fees", "Bush flight and flight to Zanzibar", "[CONFIRM] Flying Doctors evacuation cover"],
+    included: ["Private 4x4 and English-speaking guide", "All accommodation as listed", "Meals as shown each day", "All park, crater and concession fees", "Bush flight and flight to Zanzibar"],
     excluded: ["International flights", "Tanzania visa", INSURANCE, "Tips for guides and camp staff", "Drinks, laundry and personal spending"],
     faqs: [
       { q: "Is this itinerary private?", a: "Yes. You have your own vehicle and guide, and we can change any day, camp or the order of parks." },
@@ -87,7 +82,6 @@ export const newItineraries: Itinerary[] = [
     ],
     relatedSlugs: ["migration-safari-8-days", "honeymoon-bush-and-beach-10-days", "great-migration-river-crossings-9-days"],
     journalSlugs: ["great-migration-month-by-month", "safari-and-zanzibar", "how-many-days-serengeti-safari"],
-    placeholderPrices: true,
   },
   {
     slug: "migration-safari-8-days",
@@ -126,11 +120,11 @@ export const newItineraries: Itinerary[] = [
       { place: "Arusha", nights: 0, transfer: "Drive · depart", ...P.arusha },
     ],
     dayPlan: [
-      { label: "Day 1", title: "Arrive in Arusha", location: "Arusha", meals: ["D"], transfer: "Airport transfer · 1 h", text: "Your guide meets you at Kilimanjaro airport and drives you to a lodge near Arusha, with a briefing on the days ahead.", stays: camp("LODGE, ARUSHA", u("1779218449605-792bf0bef5e0", 900)) },
-      { label: "Day 2", title: "Tarangire National Park", location: "Tarangire", meals: ["B", "L", "D"], transfer: "Drive · 2.5 h", text: "A full day in Tarangire, known for its elephant herds, baobab trees and the river that draws wildlife in the dry season.", stays: camp("CAMP, TARANGIRE", u("1728238054897-05023133fe90", 900)) },
-      { label: "Day 3", title: "Into the Ngorongoro highlands", location: "Karatu", meals: ["B", "L", "D"], transfer: "Drive · 2 h", text: "A slower morning, then up the Rift Valley escarpment to the green highlands around Karatu, with time for a farm or village walk.", stays: camp("LODGE, KARATU", u("1507088164404-020d1e905959", 900)) },
-      { label: "Days 4–6", title: "Serengeti: following the herds", location: "Serengeti (camp moves with the season)", meals: ["B", "L", "D"], transfer: "Drive (full day) then game drives", text: "Three nights in a camp chosen for where the herds are that month: the southern plains around Ndutu from about January to March, the central and western Serengeti from about April to June, and the north from about July to October.", bullets: ["Full days of game drives", "Camp location depends on your travel month"], stays: camp("CAMP, SERENGETI", u("1580145575237-75fec2a0320b", 900)) },
-      { label: "Day 7", title: "Ngorongoro Crater", location: "Ngorongoro Crater rim", meals: ["B", "L", "D"], transfer: "Drive", text: "An early descent to the crater floor for a morning among rhino, lion, buffalo and flamingo, then a night on or near the crater rim.", stays: camp("LODGE, NGORONGORO", u("1507088164404-020d1e905959", 900)) },
+      { label: "Day 1", title: "Arrive in Arusha", location: "Arusha", meals: ["D"], transfer: "Airport transfer · 1 h", text: "Your guide meets you at Kilimanjaro airport and drives you to a lodge near Arusha, with a briefing on the days ahead.", stays: camp() },
+      { label: "Day 2", title: "Tarangire National Park", location: "Tarangire", meals: ["B", "L", "D"], transfer: "Drive · 2.5 h", text: "A full day in Tarangire, known for its elephant herds, baobab trees and the river that draws wildlife in the dry season.", stays: camp() },
+      { label: "Day 3", title: "Into the Ngorongoro highlands", location: "Karatu", meals: ["B", "L", "D"], transfer: "Drive · 2 h", text: "A slower morning, then up the Rift Valley escarpment to the green highlands around Karatu, with time for a farm or village walk.", stays: camp() },
+      { label: "Days 4-6", title: "Serengeti: following the herds", location: "Serengeti (area depends on your month)", meals: ["B", "L", "D"], transfer: "Drive (full day) then game drives", text: "Three nights in a camp chosen for where the herds are that month: the southern plains around Ndutu from about January to March, the central and western Serengeti from about April to June, and the north from about July to October.", bullets: ["Full days of game drives", "Camp location depends on your travel month"], stays: camp() },
+      { label: "Day 7", title: "Ngorongoro Crater", location: "Ngorongoro Crater rim", meals: ["B", "L", "D"], transfer: "Drive", text: "An early descent to the crater floor for a morning among rhino, lion, buffalo and flamingo, then a night on or near the crater rim.", stays: camp() },
       { label: "Day 8", title: "Back to Arusha", location: "Arusha", meals: ["B", "L"], transfer: "Drive · about 3 h", text: "Drive back to Arusha for lunch, then a transfer to Kilimanjaro airport, or continue to Zanzibar.", stays: {} },
     ],
     rates: NO_RATES,
@@ -145,7 +139,6 @@ export const newItineraries: Itinerary[] = [
     ],
     relatedSlugs: ["great-migration-and-zanzibar-12-days", "great-migration-calving-8-days", "great-migration-central-serengeti-8-days"],
     journalSlugs: ["great-migration-month-by-month", "ndutu-calving-season", "best-time-to-visit-tanzania"],
-    placeholderPrices: true,
   },
   {
     slug: "honeymoon-bush-and-beach-10-days",
@@ -157,7 +150,7 @@ export const newItineraries: Itinerary[] = [
     country: "Tanzania",
     days: 10,
     nights: 9,
-    bestMonths: "June – October, late December – February",
+    bestMonths: "June - October, late December - February",
     months: [6, 7, 8, 9, 10, 12, 1, 2],
     departures: "Private · daily departures",
     heroImages: [
@@ -168,9 +161,9 @@ export const newItineraries: Itinerary[] = [
       { src: u("1676157396377-e886378a295b"), alt: "A street in Stone Town" },
       { src: u("1575999502951-4ab25b5ca889"), alt: "A Zanzibar beach" },
     ],
-    overview: "Two trips in one: a private safari through Tarangire, the Serengeti and the Ngorongoro Crater, then four slow days on Zanzibar. Small camps with a view, a private guide, and time to do nothing at all on the beach.",
+    overview: "Two trips in one: a private safari through Tarangire, the Serengeti and the Ngorongoro Crater, then four slow days on Zanzibar. Places to stay with a view, a private guide, and time to do nothing at all on the beach.",
     highlights: [
-      { title: "Serengeti", text: "3 nights in a small tented camp" },
+      { title: "Serengeti", text: "3 nights among the wildlife" },
       { title: "Ngorongoro Crater", text: "A morning on the crater floor" },
       { title: "Zanzibar", text: "Stone Town and four nights by the ocean" },
       { title: "Made for two", text: "Private dinners and a sunset dhow, on request" },
@@ -183,11 +176,11 @@ export const newItineraries: Itinerary[] = [
       { place: "Zanzibar", nights: 4, transfer: "Fly 1.5 h", flight: true, ...P.zanzibar },
     ],
     dayPlan: [
-      { label: "Day 1", title: "Arrive in Arusha", location: "Arusha", meals: ["D"], transfer: "Airport transfer · 1 h", text: "Met at Kilimanjaro airport and driven to a garden lodge to rest after the long flight.", stays: camp("LODGE, ARUSHA", u("1779218449605-792bf0bef5e0", 900)) },
-      { label: "Day 2", title: "Tarangire", location: "Tarangire National Park", meals: ["B", "L", "D"], transfer: "Drive · 2.5 h", text: "Elephants and baobabs on your first full day of safari, with a sundowner overlooking the river.", stays: camp("CAMP, TARANGIRE", u("1728238054897-05023133fe90", 900)) },
-      { label: "Days 3–5", title: "Serengeti", location: "Serengeti", meals: ["B", "L", "D"], transfer: "Drive (full day) then game drives", text: "Three nights in a small tented camp in the Serengeti. Long game drives, quiet afternoons at camp, and an optional sunrise balloon flight.", bullets: ["Optional hot-air balloon safari", "Private bush dinner on request"], stays: camp("CAMP, SERENGETI", u("1787250230779-562abca4ddf5", 900)) },
-      { label: "Day 6", title: "Ngorongoro Crater, then fly to Zanzibar", location: "Ngorongoro → Zanzibar", meals: ["B", "L", "D"], transfer: "Drive, then flight · 1.5 h", text: "A morning on the crater floor, then a flight to Zanzibar and a transfer to your beach hotel.", stays: camp("BEACH HOTEL, ZANZIBAR", u("1575999502951-4ab25b5ca889", 900)) },
-      { label: "Days 7–10", title: "Zanzibar", location: "Stone Town & the coast", meals: ["B", "D"], transfer: "Beach days", text: "Slow days by the ocean, a half day in Stone Town and a sunset dhow cruise, before your flight home on day 10.", stays: camp("BEACH HOTEL, ZANZIBAR", "/images/journal/zanzibar-honeymoon-safari-and-beach.jpg") },
+      { label: "Day 1", title: "Arrive in Arusha", location: "Arusha", meals: ["D"], transfer: "Airport transfer · 1 h", text: "Met at Kilimanjaro airport and driven to a garden lodge to rest after the long flight.", stays: camp() },
+      { label: "Day 2", title: "Tarangire", location: "Tarangire National Park", meals: ["B", "L", "D"], transfer: "Drive · 2.5 h", text: "Elephants and baobabs on your first full day of safari, with a sundowner overlooking the river.", stays: camp() },
+      { label: "Days 3-5", title: "Serengeti", location: "Serengeti", meals: ["B", "L", "D"], transfer: "Drive (full day) then game drives", text: "Three nights in the Serengeti. Long game drives, quiet afternoons, and an optional sunrise balloon flight.", bullets: ["Optional hot-air balloon safari", "Private bush dinner on request"], stays: camp() },
+      { label: "Day 6", title: "Ngorongoro Crater, then fly to Zanzibar", location: "Zanzibar", meals: ["B", "L", "D"], transfer: "Drive, then flight · 1.5 h", text: "A morning on the crater floor, then a flight to Zanzibar and a transfer to your beach hotel.", stays: camp() },
+      { label: "Days 7-10", title: "Zanzibar", location: "Stone Town & the coast", meals: ["B", "D"], transfer: "Beach days", text: "Slow days by the ocean, a half day in Stone Town and a sunset dhow cruise, before your flight home on day 10.", stays: camp() },
     ],
     rates: NO_RATES,
     included: ["Private 4x4 safari vehicle and English-speaking guide", "All accommodation as listed", "Meals as shown each day", "All park, conservation and crater fees", "Flight to Zanzibar and transfers", "A sunset dhow cruise on Zanzibar"],
@@ -201,6 +194,5 @@ export const newItineraries: Itinerary[] = [
     ],
     relatedSlugs: ["great-migration-and-zanzibar-12-days", "safari-and-zanzibar-11-days", "tanzania-fly-in"],
     journalSlugs: ["zanzibar-honeymoon-safari-and-beach", "safari-and-zanzibar", "tanzania-safari-cost"],
-    placeholderPrices: true,
   },
 ];

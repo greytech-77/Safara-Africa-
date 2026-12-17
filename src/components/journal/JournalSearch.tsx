@@ -20,7 +20,7 @@ export default function JournalSearch({ popular }: { popular: { label: string; q
       onSubmit={(e) => { e.preventDefault(); go(q); }}
       className="flex min-w-[280px] flex-[0_1_440px] flex-col gap-3"
     >
-      <label htmlFor="journal-q" className="text-[12px] tracking-[0.14em] text-[#c3cad4]">WHAT DO YOU WANT TO KNOW?</label>
+      <label htmlFor="journal-q" className="text-[13px] tracking-[0.14em] text-[#c3cad4]">WHAT DO YOU WANT TO KNOW?</label>
       <div className="flex bg-white">
         <input
           id="journal-q"
@@ -35,11 +35,11 @@ export default function JournalSearch({ popular }: { popular: { label: string; q
           placeholder="e.g. how much does a safari cost?"
           className="min-h-[52px] min-w-0 flex-1 border-0 px-4 text-[14px] text-ink outline-none placeholder:text-[#6b665e]"
         />
-        <button type="submit" aria-label="Search the journal" className="grid w-14 place-items-center bg-[#FAF7F2] text-ink transition-colors hover:bg-[#F1EADF]">
+        <button type="submit" aria-label="Search the journal" className="grid w-14 place-items-center bg-[#FDFCFA] text-ink transition-colors hover:bg-tint">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         </button>
       </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#c3cad4]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#c3cad4]">
         Popular:
         {popular.map((p) => (
           <button key={p.label} type="button" onClick={() => go(p.query)} className="min-h-[32px] border-b border-[#c99a5b] text-[#e8ebef] transition-colors hover:text-white">

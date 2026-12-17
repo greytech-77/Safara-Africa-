@@ -38,6 +38,8 @@ export default function InteractiveShowcase({
   autoplay,
   autoplayLabel = "slideshow",
   autoplayClassName = "",
+  smooth = false,
+  pauseButton = true,
 }: {
   label: string;
   items: ShowcaseItem[];
@@ -55,6 +57,8 @@ export default function InteractiveShowcase({
   autoplay?: number;
   autoplayLabel?: string;
   autoplayClassName?: string;
+  smooth?: boolean; // slower 700ms crossfade with a slight upward drift
+  pauseButton?: boolean; // false hides the pause/play button (autoplay still waits on hover and focus)
 }) {
   const [sel, setSel] = useState(initial);
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
@@ -127,7 +131,7 @@ export default function InteractiveShowcase({
           key={it.id}
           aria-hidden={i !== sel}
           inert={i !== sel}
-          className={`[grid-area:1/1] transition-opacity duration-[250ms] ease-out motion-reduce:transition-none ${i === sel ? "opacity-100" : "pointer-events-none opacity-0"}`}
+          className={`[grid-area:1/1] motion-reduce:transition-none ${smooth ? "transition-[opacity,transform] duration-700 ease-in-out motion-reduce:transform-none" : "transition-opacity duration-[250ms] ease-out"} ${i === sel ? "opacity-100" : `pointer-events-none opacity-0 ${smooth ? "translate-y-3" : ""}`}`}
         >
           {it[key]}
         </div>
@@ -149,7 +153,7 @@ export default function InteractiveShowcase({
 
   const top = (header || controls) && <div className="mb-8 flex flex-wrap items-end justify-between gap-6 lg:mb-10">{header}{controls}</div>;
 
-  const toggle = autoplay && !reduced && n > 1 && (
+  const toggle = autoplay && pauseButton && !reduced && n > 1 && (
     <button type="button" onClick={() => setPaused((x) => !x)} aria-label={`${paused ? "Play" : "Pause"} ${autoplayLabel}`} className={autoplayClassName}>
       {paused ? <Play aria-hidden size={15} strokeWidth={1.8} /> : <Pause aria-hidden size={15} strokeWidth={1.8} />}
       <span>{paused ? "Play" : "Pause"}</span>

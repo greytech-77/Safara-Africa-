@@ -29,9 +29,11 @@ export default function SectionNav({ label, links }: { label: string; links: Sec
 
     // past the end of the last linked section (its bottom has gone above the menu)?
     const last = links.length ? document.getElementById(links[links.length - 1].id) : null;
+    const start = links.length ? document.getElementById(links[0].id) : null;
     let frame = 0;
     const check = () => {
       frame = 0;
+      if (start && start.getBoundingClientRect().top > innerHeight * 0.45) setActive(undefined); // still above the first section
       if (last) setDone(last.getBoundingClientRect().bottom < 170);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(check); };

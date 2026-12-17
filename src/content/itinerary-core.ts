@@ -6,7 +6,7 @@ export const TIER_NOTE: Record<Tier, string> = { midrange: "Comfort lodges", lux
 
 export type Category = "Safari" | "Safari & Beach" | "Kilimanjaro" | "Trekking" | "Zanzibar" | "Beach" | "Honeymoon" | "Family" | "Day trip";
 export type Meal = "B" | "L" | "D";
-export type Stay = { name: string; image: string; url?: string };
+export type Stay = { name: string; image?: string; url?: string }; // image: only a photo of the place to stay itself
 
 export type Itinerary = {
   slug: string;
@@ -18,24 +18,27 @@ export type Itinerary = {
   country: string;
   days: number;
   nights: number;
-  bestMonths: string; // e.g. "July – October"
-  months: number[]; // 1–12, for the month filter
+  bestMonths: string; // e.g. "July - October"
+  months: number[]; // 1-12, for the month filter
   departures: string;
   heroImages: { src: string; alt: string }[];
   overview: string;
   highlights: { title: string; text: string }[];
   route: { place: string; nights: number; transfer: string; lat?: number; lng?: number; flight?: boolean }[];
   dayPlan: {
-    label: string; // "Day 1" or "Days 4–5"
+    label: string; // "Day 1" or "Days 4-5"
     title: string;
     location: string;
     meals: Meal[];
     transfer?: string;
-    text: string;
+    text: string; // the whole story of the day, lead sentence included
+    lead?: string; // its first sentence, shown larger
+    tip?: string;
+    extra?: string; // an optional activity you can add
     bullets?: string[];
     stays: Partial<Record<Tier, Stay[]>>; // up to two options per level
   }[];
-  rates: { season: string; tier: Tier; perPerson: Record<number, number> }[]; // key = group size; empty = [PRICE]
+  rates: { season: string; tier: Tier; perPerson: Record<number, number> }[]; // key = group size; empty = "Price on request"
   greenSeason?: Partial<Record<Tier, number>>;
   childFactor?: number; // child price = adult price × factor; absent = "on request"
   included: string[];
@@ -44,19 +47,14 @@ export type Itinerary = {
   reviews?: { name: string; country: string; month: string; rating: number; text: string; source: string }[];
   relatedSlugs: string[];
   journalSlugs?: string[];
-  // true for the three fully-specified brief itineraries (they show [PRICE] placeholders)
-  placeholderPrices?: boolean;
 };
 
 // ---------- price logic ----------
 export const GROUP_SIZES = [1, 2, 4, 6];
 
-// Price per person for a group size: exact rate, else the nearest lower group size; null if none.
+// Price per person for a group size. Only an exact rate counts: a 2-guest price is never shown to a group of 1 or 6.
 export function priceFor(it: Itinerary, tier: Tier, group: number): number | null {
-  const r = it.rates.find((x) => x.tier === tier);
-  if (!r) return null;
-  const sizes = Object.keys(r.perPerson).map(Number).filter((n) => n <= group).sort((a, b) => b - a);
-  return sizes.length ? r.perPerson[sizes[0]] : null;
+  return it.rates.find((x) => x.tier === tier)?.perPerson[group] ?? null;
 }
 // Headline "From": the lowest 2-guest price across tiers (never another group size).
 export function fromPrice(it: Itinerary): number | null {
@@ -65,4 +63,6 @@ export function fromPrice(it: Itinerary): number | null {
 }
 export const tiersOf = (it: Itinerary): Tier[] =>
   TIERS.filter((t) => it.rates.some((r) => r.tier === t) || it.dayPlan.some((d) => d.stays[t]?.length));
+// Group sizes that have at least one real rate (the price table only shows these columns)
+export const pricedSizes = (it: Itinerary) => GROUP_SIZES.filter((g) => it.rates.some((r) => typeof r.perPerson[g] === "number"));
 export const usd = (n: number) => "$" + n.toLocaleString("en-US");

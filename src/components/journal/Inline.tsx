@@ -13,9 +13,9 @@ export function Inline({ text }: { text: string }) {
         if (link) {
           const [, label, href] = link;
           return href.startsWith("/") ? (
-            <Link key={i} href={href} className="text-[#8A6532] underline decoration-[#8A6532]/40 underline-offset-4 hover:text-[#5e431f]">{label}</Link>
+            <Link key={i} href={href} className="text-gold-dark underline decoration-[#8A6532]/40 underline-offset-4 hover:text-[#5e431f]">{label}</Link>
           ) : (
-            <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="text-[#8A6532] underline underline-offset-4 hover:text-[#5e431f]">{label}</a>
+            <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="text-gold-dark underline underline-offset-4 hover:text-[#5e431f]">{label}</a>
           );
         }
         return <Fragment key={i}>{p}</Fragment>;

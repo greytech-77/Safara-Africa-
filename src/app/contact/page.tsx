@@ -7,9 +7,10 @@ import { getLodge } from "@/content/lodges";
 import { STYLE_PREFILL, type StyleSlug } from "@/content/style-pages";
 
 export const metadata: Metadata = {
-  title: { absolute: "Plan your journey – Safara Africa" },
+  title: { absolute: "Plan your journey - Safara Africa" },
+  alternates: { canonical: "/contact" },
   description:
-    "Tell us your dates and what you would love to see. A consultant in Arusha replies within one working day with ideas and a free, no-obligation quote for your private safari.",
+    "Tell us your dates and what you would love to see. A safari consultant replies within one working day with ideas and a free, no-obligation quote for your private safari.",
 };
 
 // ?trip=<tour-slug> or ?destination=<slug> pre-selects the Destination field (and passes the journey title along).
@@ -17,10 +18,10 @@ function prefill(tripSlug?: string, destSlug?: string): { destination: string; t
   const it = tripSlug ? getItinerary(tripSlug) : undefined;
   if (it) {
     const trip = it.titleAccent ? `${it.title} ${it.titleAccent}` : it.title;
+    if (["Kenya", "Uganda", "Rwanda"].includes(it.country)) return { destination: it.country, trip };
     if (it.category === "Kilimanjaro" || it.category === "Trekking") return { destination: "Kilimanjaro climb", trip };
     if (it.category === "Safari & Beach") return { destination: "Safari & Zanzibar", trip };
     if (it.category === "Zanzibar" || it.category === "Beach") return { destination: "Zanzibar only", trip };
-    if (["Kenya", "Uganda", "Rwanda"].includes(it.country)) return { destination: it.country, trip };
     return { destination: "Tanzania safari", trip };
   }
   const d = destSlug ? getDestination(destSlug) : undefined;
@@ -49,17 +50,16 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   return (
     <>
       {/* space under the fixed (white) header */}
-      <div aria-hidden className="h-[101px] bg-white" />
 
       {/* entrance: left column slides in from the left, the form from the right (.slide-from-* in globals.css) */}
       <div className="grid overflow-x-clip lg:grid-cols-[2fr_3fr]">
-        {/* LEFT: the leap */}
-        <section aria-labelledby="leap-title" className="bg-cream">
+        {/* LEFT: the leap (below the form on phones, so the first field is on the first screen) */}
+        <section aria-labelledby="leap-title" className="order-2 border-t border-line bg-linen lg:border-r lg:border-t-0 lg:order-none">
           {/* stays in view beside the form on desktop */}
           <div className="slide-from-left flex flex-col items-center justify-center px-6 py-12 text-center sm:px-10 lg:sticky lg:top-[101px] lg:min-h-[calc(100vh-101px)] lg:py-10">
-            <p className="text-[12px] font-semibold tracking-[3px] text-[#8A6532]">PLAN YOUR JOURNEY</p>
+            <p className="text-[13px] font-semibold tracking-[0.12em] text-gold-dark">PLAN YOUR JOURNEY</p>
             <h2 id="leap-title" className="mt-4 font-serif text-[44px] font-medium leading-[1.05] text-ink md:text-[54px]">
-              Take the <span className="hand text-[#8A6532]">leap</span>
+              Take the <span className="hand text-gold-dark">leap</span>
             </h2>
             <p className="mt-4 max-w-[420px] font-serif text-[21px] leading-[1.4] text-[#4A4F57] md:text-[23px]">
               Africa moves to an older rhythm. Tell us when you&rsquo;d like to hear it.
@@ -67,8 +67,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <div className="mt-6 w-full max-w-[260px] sm:max-w-[320px] lg:w-[min(440px,46vh)] lg:max-w-none">
               <LeapingWildebeest />
             </div>
-            <ul aria-label="Why plan with us" className="mt-6 flex flex-col items-center gap-1 text-[11px] font-semibold leading-[1.9] tracking-[2px] text-[#6B665E]">
-              {["LOCAL EXPERTS IN ARUSHA", "TRULY TAILOR-MADE", "REPLY WITHIN 1 WORKING DAY"].map((t) => (
+            <ul aria-label="Why plan with us" className="mt-6 flex flex-col items-center gap-1 text-[13px] font-medium leading-[1.9] tracking-[0.12em] text-[#6B665E]">
+              {["LOCAL SAFARI EXPERTS", "TRULY TAILOR-MADE", "REPLY WITHIN 1 WORKING DAY"].map((t) => (
                 <li key={t} className="whitespace-nowrap">{t}</li>
               ))}
             </ul>
@@ -76,17 +76,16 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         </section>
 
         {/* RIGHT: the form */}
-        <section aria-labelledby="enquiry-title" className="bg-white px-5 py-12 sm:px-10 lg:py-20">
+        <section aria-labelledby="enquiry-title" className="bg-linen px-5 py-8 sm:px-10 lg:py-[64px]">
           <div className="slide-from-right mx-auto max-w-[640px]">
-            <p className="text-[12px] font-semibold tracking-[3px] text-[#8A6532]">ENQUIRY FORM</p>
-            <h1 id="enquiry-title" className="mt-3 font-serif text-[42px] font-medium leading-[1.05] text-ink md:text-[56px]">
+            <h1 id="enquiry-title" className="font-serif text-[42px] font-medium leading-[1.05] text-ink md:text-[56px]">
               Let&rsquo;s start planning
             </h1>
-            <p className="mt-5 text-[16px] leading-[1.75] text-[#4A4F57]">
-              Tell us your dates and what you would love to see. A consultant in Arusha will reply within one working day with ideas and a free,
+            <p className="mt-3 text-[16px] lg:mt-5 leading-[1.75] text-[#4A4F57]">
+              Tell us your dates and what you would love to see. A safari consultant will reply within one working day with ideas and a free,
               no-obligation quote.
             </p>
-            <div className="mt-10">
+            <div className="mt-8 lg:mt-10">
               <EnquiryForm defaultDestination={destination} trip={trip} defaultStyle={style} />
             </div>
           </div>

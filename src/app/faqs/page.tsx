@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import TripsBand from "@/components/TripsBand";
+import { popularTrips } from "@/content/trip-cards";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import { faqs } from "@/content/faqs";
 
-export const metadata: Metadata = { title: "Questions", description: "Answers to common questions about planning a safari, travelling in Tanzania and climbing Kilimanjaro." };
+export const metadata: Metadata = { title: "Questions", alternates: { canonical: "/faqs" }, description: "Answers to common questions about planning a safari, travelling in Tanzania and climbing Kilimanjaro." };
 
 // each question has an anchor (e.g. /faqs#are-your-safaris-suitable-for-children), used by the homepage cards
 const anchor = (q: string) => q.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -12,7 +14,7 @@ export default function FaqsPage() {
   return (
     <>
       <PageHero image="1631646109248-a7264aae1790" eyebrow="Good to know" title={<>Your <em className="not-italic">questions</em></>} />
-      <section className="py-20 lg:py-28">
+      <section className="py-[48px] lg:py-[64px]">
         <div className="container-x max-w-4xl space-y-16">
           {faqs.map((g) => (
             <div key={g.group}>
@@ -31,7 +33,9 @@ export default function FaqsPage() {
           ))}
         </div>
       </section>
-      <CtaBand title="Still have a question?" text="Ask our team in Arusha. We usually reply within one working day." />
+      <TripsBand cards={popularTrips(8)} />
+
+      <CtaBand title="Still have a question?" text="Ask our team. We usually reply within one working day." />
     </>
   );
 }

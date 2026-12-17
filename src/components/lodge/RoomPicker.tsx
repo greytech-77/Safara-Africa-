@@ -24,14 +24,14 @@ export default function RoomPicker({ rooms }: { rooms: Room[] }) {
   };
 
   const panel = (
-    <div className={`grid gap-8 rounded-[4px] bg-linen p-6 md:p-10 ${n === 1 ? "md:grid-cols-2 md:items-center" : "md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-16"}`} aria-live="polite">
+    <div className={`grid gap-8 rounded-[2px] bg-linen p-6 md:p-10 ${n === 1 ? "md:grid-cols-2 md:items-center" : "md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-16"}`} aria-live="polite">
       {n === 1 && (
-        <div className="relative h-[260px] overflow-hidden rounded-[4px] md:h-[360px]"><Image src={r.image} alt={r.name} fill sizes="(min-width:768px) 45vw, 100vw" className="object-cover" /></div>
+        <div className="relative h-[260px] overflow-hidden rounded-[2px] md:h-[360px]"><Image src={r.image} alt={r.name} fill sizes="(min-width:768px) 45vw, 100vw" className="object-cover" /></div>
       )}
       <div>
         <h3 className="font-serif text-[32px] font-medium leading-tight text-ink">{r.name}</h3>
         {r.count && <p className="mt-1 text-[14px] uppercase tracking-[0.14em] text-gold-dark">{r.count}</p>}
-        <p className="mt-4 text-[17px] font-light leading-[1.8] text-body">{r.description}</p>
+        <p className="mt-4 text-[17px] leading-[1.8] text-body">{r.description}</p>
       </div>
       {r.features.length > 0 && (
         <div className={n === 1 ? "md:col-span-2" : ""}>
@@ -57,7 +57,7 @@ export default function RoomPicker({ rooms }: { rooms: Room[] }) {
             aria-pressed={i === sel}
             tabIndex={i === sel ? 0 : -1}
             onClick={() => setSel(i)}
-            className="group relative h-[300px] overflow-hidden rounded-[4px] text-left text-white outline-offset-4 aria-pressed:outline aria-pressed:outline-[3px] aria-pressed:outline-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold"
+            className="group relative h-[300px] overflow-hidden rounded-[2px] text-left text-white outline-offset-4 aria-pressed:outline aria-pressed:outline-[3px] aria-pressed:outline-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-gold"
           >
             <Image src={x.image} alt="" fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
             <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.65),rgba(0,0,0,0)_60%)]" />

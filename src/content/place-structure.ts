@@ -1,7 +1,7 @@
 // Gives every place page the Serengeti structure (photo highlights and a 12-month guide), built from the
 // existing content in places.json. Hand-written extras in destination-extras.ts always win.
 //
-// TO CHECK before publishing: the month texts below are general wording built from each place's dry/green
+// Review when you can: the month texts below are general wording built from each place's dry/green
 // seasons, beach ratings or "Best months". Many photos are stand-ins (see IMAGES-NEEDED.md).
 import { img } from "./site";
 import type { Highlight, MonthGuide } from "./destination-extras";
@@ -27,7 +27,7 @@ const FLAMINGOS = U("1710136678658-a12caee832a7", "Flamingos wading in a lake");
 const FOREST_ROAD = U("1489640818597-89b1edc97db5", "A road through thick green rainforest");
 const FOREST_TREKKERS = U("1653645800971-b46f2322da3c", "Walkers on a trail in the rainforest");
 const LAKE_HILLS = U("1697947864867-3e1ec7c4f9f1", "A calm lake between green hills");
-const LAKE_DUSK = U("1494500764479-0c8f2919a3d8", "A lone tree standing in still water at dusk");
+const LAKE_DUSK = U("1710136678658-a12caee832a7", "Flamingos feeding in a lake below green hills");
 const TERRACES = U("1551357141-f73a8402ceb3", "Terraced hills above a lake");
 const GREEN_HILLS = U("1777310569880-e20082e2c8ea", "Green hills and a wide valley");
 const HIGH_VIEW = U("1567082998395-94ec44aa5568", "A view over hills and plains from high ground");

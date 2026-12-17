@@ -1,28 +1,29 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+
+const DEMONYM: Record<string, string> = { Tanzania: "Tanzanian", Kenya: "Kenyan", Uganda: "Ugandan", Rwanda: "Rwandan" };
 
 export type FinderLodge = { slug: string; name: string; area: string; country: string; image: string; thumb: string; line: string; featured?: boolean };
 
-const ALL = "all";
-const SHOW = 8;
-
-// Country tabs (kept in the URL as ?country=) switching a feature lodge and a list of the others.
-export default function LodgeFinder({ lodges, countries, initial = ALL }: { lodges: FinderLodge[]; countries: string[]; initial?: string }) {
-  const tabs = [ALL, ...countries.map((c) => c.toLowerCase())];
-  const [sel, setSel] = useState(tabs.includes(initial) ? initial : ALL);
-  const [expanded, setExpanded] = useState(false);
+// Country tabs (kept in the URL as ?country=). The list of lodges sits on the left; the photo on the
+// right follows whichever lodge is hovered or focused.
+export default function LodgeFinder({ lodges, countries, initial }: { lodges: FinderLodge[]; countries: string[]; initial?: string }) {
+  const tabs = countries.map((c) => c.toLowerCase());
+  const [sel, setSel] = useState(initial && tabs.includes(initial) ? initial : tabs[0]);
+  const [active, setActive] = useState<string | null>(null);
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
+  const [idx, setIdx] = useState(0);
+  const touchX = useRef<number | null>(null);
 
-  const name = (t: string) => (t === ALL ? "All" : countries.find((c) => c.toLowerCase() === t) ?? t);
+  const name = (t: string) => countries.find((c) => c.toLowerCase() === t) ?? t;
   const choose = (t: string, focus = false) => {
     setSel(t);
-    setExpanded(false);
+    setActive(null);
+    setIdx(0);
     const url = new URL(window.location.href);
-    if (t === ALL) url.searchParams.delete("country");
-    else url.searchParams.set("country", t);
+    url.searchParams.set("country", t);
     window.history.replaceState(null, "", url);
     if (focus) btns.current[tabs.indexOf(t)]?.focus();
   };
@@ -37,23 +38,28 @@ export default function LodgeFinder({ lodges, countries, initial = ALL }: { lodg
     choose(tabs[k], true);
   };
 
-  const list = sel === ALL ? lodges : lodges.filter((l) => l.country.toLowerCase() === sel);
-  const feature = list.find((l) => l.featured) ?? list[0];
-  const rest = list.filter((l) => l !== feature);
-  const shown = sel === ALL && !expanded ? rest.slice(0, SHOW) : rest;
-  const count = `${list.length} ${list.length === 1 ? "place" : "places"} ${sel === ALL ? "across East Africa" : `in ${name(sel)}`}`;
+  const list = lodges.filter((l) => l.country.toLowerCase() === sel);
+  const feature = list.find((l) => l.slug === active) ?? list.find((l) => l.featured) ?? list[0];
+
+  // Mobile slideshow: restarts at the first place when the country changes; the 4s timer resets on every change.
+  const slide = list[idx] ?? list[0];
+  const go = (step: number) => setIdx((i) => (i + step + list.length) % list.length);
+  useEffect(() => {
+    if (list.length < 2) return;
+    const t = setTimeout(() => setIdx((i) => (i + 1) % list.length), 4000);
+    return () => clearTimeout(t);
+  }, [idx, sel, list.length]);
 
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h2 id="find-title" className="font-serif text-[clamp(40px,4.2vw,58px)] font-medium leading-[1.05] text-ink">
           <span className="block">Find</span>
-          <span className="script-line block">your place</span>
+          <span className="block font-normal italic">your place</span>
         </h2>
-        <p className="text-[16px] text-stone" aria-live="polite">{count}</p>
       </div>
 
-      <div role="group" aria-label="Country" onKeyDown={onKey} className="no-scrollbar -mx-[6vw] mt-8 flex gap-8 overflow-x-auto border-b border-line px-[6vw] sm:mx-0 sm:px-0">
+      {tabs.length > 1 && <div role="group" aria-label="Country" onKeyDown={onKey} className="no-scrollbar -mx-[6vw] mt-8 flex gap-8 overflow-x-auto border-b border-line px-[6vw] sm:mx-0 sm:px-0">
         {tabs.map((t, i) => (
           <button
             key={t}
@@ -67,48 +73,104 @@ export default function LodgeFinder({ lodges, countries, initial = ALL }: { lodg
             {name(t)}
           </button>
         ))}
-      </div>
+      </div>}
+
+      {/* Mobile: slideshow with the description on the photo, arrows, and auto-advance every 4s */}
+      {slide && (
+        <div className="mt-8 lg:hidden">
+          <div
+            className="relative h-[440px] overflow-hidden rounded-[2px] bg-ink"
+            onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+            onTouchEnd={(e) => {
+              if (touchX.current === null) return;
+              const dx = e.changedTouches[0].clientX - touchX.current;
+              touchX.current = null;
+              if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+            }}
+          >
+            {list.map((l, i) => (
+              <Image
+                key={l.slug}
+                src={l.image}
+                alt=""
+                fill
+                sizes="100vw"
+                className={`object-cover transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${i === idx ? "opacity-100" : "opacity-0"}`}
+              />
+            ))}
+            <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+            <Link href={`/lodges/${slide.slug}`} className="absolute inset-0 z-10 flex flex-col justify-end p-6 pb-7 text-white" aria-live="polite">
+              <span key={slide.slug} className="animate-[leap-in_.6s_ease-out] motion-reduce:animate-none">
+                <span className="block text-[12px] uppercase tracking-[0.16em] text-white/80">{slide.area}</span>
+                <span className="mt-1 block font-serif text-[30px] leading-tight">{slide.name}</span>
+                <span className="mt-2 line-clamp-3 block text-[15px] leading-[1.6] text-white/90">{slide.line}</span>
+              </span>
+            </Link>
+            {list.length > 1 && (
+              <>
+                <button type="button" onClick={() => go(-1)} aria-label="Previous place" className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow transition-colors hover:bg-white">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                </button>
+                <button type="button" onClick={() => go(1)} aria-label="Next place" className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow transition-colors hover:bg-white">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                </button>
+              </>
+            )}
+          </div>
+          <Link href={`/lodges/country/${sel}`} className="mt-6 inline-flex min-h-[48px] items-center rounded-[2px] border border-line-strong px-5 text-[15px] text-ink transition-colors hover:border-ink">
+            See all {DEMONYM[name(sel)] ?? name(sel)} accommodation
+          </Link>
+        </div>
+      )}
 
       {feature && (
-        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14">
-          <Link href={`/lodges/${feature.slug}`} className="group block">
-            <span className="relative block h-[320px] overflow-hidden rounded-[4px] md:h-[460px]">
-              <Image src={feature.image} alt="" fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
-            </span>
-            <span className="mt-5 block text-[13px] uppercase tracking-[0.14em] text-gold-dark">{feature.area} · {feature.country}</span>
-            <span className="mt-1 block font-serif text-[38px] leading-tight text-ink">{feature.name}</span>
-            <span className="mt-2 block max-w-[560px] text-[16px] font-light leading-[1.7] text-body">{feature.line}</span>
-            <span className="mt-4 inline-flex items-center gap-2 text-[15px] text-ink underline decoration-gold-light decoration-1 underline-offset-[6px] group-hover:decoration-ink">
-              Discover the lodge <ArrowRight aria-hidden size={16} strokeWidth={1.5} className="transition-transform group-hover:translate-x-1" />
+        <div className="mt-10 hidden gap-14 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          {/* Links: left on desktop */}
+          <div className="order-2 self-start lg:order-1">
+          <ul className="divide-y divide-line border-y border-line">
+            {list.map((l) => {
+              const on = l.slug === feature.slug;
+              return (
+                <li key={l.slug}>
+                  <Link
+                    href={`/lodges/${l.slug}`}
+                    onMouseEnter={() => setActive(l.slug)}
+                    onFocus={() => setActive(l.slug)}
+                    aria-current={on ? "true" : undefined}
+                    className="group flex items-center gap-5 py-4"
+                  >
+                    <span className="relative h-[76px] w-[96px] shrink-0 overflow-hidden rounded-[2px]">
+                      <Image src={l.thumb} alt="" fill sizes="96px" className="object-cover" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[13px] uppercase tracking-[0.14em] text-gold-dark">{l.area}</span>
+                      <span className={`block font-serif text-[24px] leading-tight text-ink ${on ? "underline decoration-1 underline-offset-4" : "group-hover:underline group-hover:underline-offset-4"}`}>{l.name}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <Link href={`/lodges/country/${sel}`} className="mt-6 inline-flex min-h-[48px] items-center rounded-[2px] border border-line-strong px-5 text-[15px] text-ink transition-colors hover:border-ink">
+            See all {DEMONYM[name(sel)] ?? name(sel)} accommodation
+          </Link>
+          </div>
+
+          {/* Photo: right on desktop, follows the hovered lodge */}
+          <Link href={`/lodges/${feature.slug}`} aria-label={`${feature.name}, ${feature.area}`} className="group order-1 block self-start lg:sticky lg:top-24 lg:order-2">
+            <span className="relative block h-[320px] overflow-hidden rounded-[2px] md:h-[460px]">
+              {list.map((l) => (
+                <Image
+                  key={l.slug}
+                  src={l.image}
+                  alt=""
+                  fill
+                  sizes="(min-width:1024px) 55vw, 100vw"
+                  className={`object-cover transition-[opacity,transform] duration-500 group-hover:scale-[1.03] motion-reduce:transition-none ${l.slug === feature.slug ? "opacity-100" : "opacity-0"}`}
+                />
+              ))}
             </span>
           </Link>
-
-          {rest.length > 0 && (
-            <div>
-              <ul className="divide-y divide-line border-y border-line">
-                {shown.map((l) => (
-                  <li key={l.slug}>
-                    <Link href={`/lodges/${l.slug}`} className="group flex items-center gap-5 py-4">
-                      <span className="relative h-[76px] w-[96px] shrink-0 overflow-hidden rounded-[3px]">
-                        <Image src={l.thumb} alt="" fill sizes="96px" className="object-cover" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[12px] uppercase tracking-[0.14em] text-gold-dark">{l.area}{sel === ALL ? ` · ${l.country}` : ""}</span>
-                        <span className="block font-serif text-[24px] leading-tight text-ink group-hover:underline group-hover:underline-offset-4">{l.name}</span>
-                        <span className="block truncate text-[14px] font-light text-stone">{l.line}</span>
-                      </span>
-                      <ArrowRight aria-hidden size={18} strokeWidth={1.5} className="shrink-0 text-ink transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {shown.length < rest.length && (
-                <button type="button" onClick={() => setExpanded(true)} className="mt-6 inline-flex min-h-[48px] items-center rounded-[4px] border border-line-strong px-5 text-[15px] text-ink transition-colors hover:border-ink">
-                  Show all {list.length}
-                </button>
-              )}
-            </div>
-          )}
         </div>
       )}
     </div>

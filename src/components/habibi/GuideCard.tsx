@@ -29,7 +29,7 @@ export default function GuideCard({ guide, locale }: { guide: HabibiGuide; local
   };
 
   return (
-    <li className="rounded-[4px] bg-sand p-6 text-center">
+    <li className="border border-line bg-white p-6 text-center">
       <div className="relative mx-auto h-[260px] w-[200px] overflow-hidden rounded-[2px]">
         <Image src={guide.photo} alt={locale === "ar" ? guide.nameAr : guide.nameEn} fill sizes="200px" className="object-cover" />
       </div>

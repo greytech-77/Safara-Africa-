@@ -3,8 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Document, Page, Text, View, Image, StyleSheet, Font, renderToBuffer } from "@react-pdf/renderer";
-import { getItinerary, tiersOf, TIER_LABEL, TIER_NOTE, GROUP_SIZES, usd, type Tier } from "@/content/itineraries";
-import { site } from "@/content/site";
+import { getItinerary, tiersOf, TIER_LABEL, TIER_NOTE, pricedSizes, usd, type Tier } from "@/content/itineraries";
+import { REPLY, site } from "@/content/site";
 import { SITE_URL } from "@/lib/seo";
 import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
@@ -13,18 +13,19 @@ export const runtime = "nodejs";
 // never break words across lines (e.g. "Zanz-ibar")
 Font.registerHyphenationCallback((word) => [word]);
 
-const C = { ink: "#2B2620", dark: "#5C3F26", gold: "#8A6532", goldText: "#8A6532", grey: "#4a4f57", muted: "#6b665e", cream: "#F1EADF", line: "#e6dfd3" };
+const C = { ink: "#2B2620", dark: "#5C3F26", gold: "#8A6532", goldText: "#8A6532", grey: "#4a4f57", muted: "#6b665e", tint: "#F3F2F0", line: "#E7E4DF" };
 const s = StyleSheet.create({
   page: { paddingTop: 48, paddingBottom: 56, paddingHorizontal: 48, fontFamily: "Helvetica", fontSize: 10, color: C.ink, lineHeight: 1.5 },
   cover: { padding: 0, backgroundColor: C.dark, color: "#ffffff" },
   coverInner: { padding: 56, flexGrow: 1, justifyContent: "space-between" },
   eyebrow: { fontSize: 8, letterSpacing: 2, color: C.gold, marginBottom: 10 },
+  coverEyebrow: { fontSize: 8, letterSpacing: 2, color: "#FDFCFA", marginBottom: 10 },
   h1: { fontFamily: "Times-Roman", fontSize: 34, lineHeight: 1.1 },
-  accent: { fontFamily: "Times-Italic", color: "#c99a5b" },
+  accent: { fontFamily: "Times-Italic", color: "#FDFCFA" },
   h2: { fontFamily: "Times-Roman", fontSize: 20, marginBottom: 10, marginTop: 18 },
   small: { fontSize: 8.5, color: C.muted },
   row: { flexDirection: "row" },
-  chip: { backgroundColor: C.cream, paddingVertical: 2, paddingHorizontal: 6, marginRight: 6, fontSize: 8.5 },
+  chip: { backgroundColor: C.tint, paddingVertical: 2, paddingHorizontal: 6, marginRight: 6, fontSize: 8.5 },
   day: { borderTopWidth: 1, borderTopColor: C.line, paddingVertical: 10 },
   dayLabel: { width: 62, fontSize: 8, color: C.goldText, letterSpacing: 1, fontFamily: "Helvetica-Bold" },
   dayTitle: { fontFamily: "Times-Roman", fontSize: 14 },
@@ -33,7 +34,7 @@ const s = StyleSheet.create({
 });
 
 // the built-in PDF fonts have no arrow glyph
-const t = (x: string) => x.replace(/s*→s*/g, " – ");
+const t = (x: string) => x.replace(/\s*→\s*/g, " - ");
 
 const localImage = (src?: string) => {
   if (!src || !src.startsWith("/")) return undefined;
@@ -46,16 +47,17 @@ export async function GET(req: Request) {
   const it = getItinerary(q.get("slug") ?? "");
   if (!it) return new Response("Itinerary not found", { status: 404 });
   const tiers = tiersOf(it);
-  const tier = (tiers.includes(q.get("tier") as Tier) ? q.get("tier") : tiers.includes("luxury") && tiers.length > 1 ? "luxury" : tiers[0]) as Tier;
+  const tier = (tiers.includes(q.get("tier") as Tier) ? q.get("tier") : tiers.find((x) => it.rates.some((r) => r.tier === x && Object.keys(r.perPerson).length)) ?? tiers[0]) as Tier;
   const cover = localImage(it.heroImages.find((h) => localImage(h.src))?.src);
   const price = (t: Tier, g: number) => {
-    if (it.placeholderPrices) return "[PRICE]";
     const v = it.rates.find((r) => r.tier === t)?.perPerson[g];
     return typeof v === "number" ? usd(v) : "On request";
   };
+  const sizes = pricedSizes(it);
+  const from = it.rates.find((r) => r.tier === tier)?.perPerson[2];
   const footer = (
     <>
-      <Text fixed style={{ position: "absolute", bottom: 24, left: 48, fontSize: 7.5, color: C.muted }}>{site.name} · {site.phone} · {site.email}</Text>
+      <Text fixed style={{ position: "absolute", bottom: 24, left: 48, fontSize: 7.5, color: C.muted }}>{[site.name, site.phone, site.email].filter(Boolean).join(" · ")}</Text>
     </>
   );
 
@@ -67,16 +69,16 @@ export async function GET(req: Request) {
         {cover && <Image src={cover} style={{ height: 300, objectFit: "cover" }} />}
         <View style={s.coverInner}>
           <View>
-            <Text style={s.eyebrow}>PRIVATE TAILOR-MADE ITINERARY · {TIER_LABEL[tier].toUpperCase()}</Text>
+            <Text style={s.coverEyebrow}>PRIVATE TAILOR-MADE ITINERARY · {TIER_LABEL[tier].toUpperCase()}</Text>
             <Text style={s.h1}>{it.title}{it.titleAccent ? " " : ""}<Text style={s.accent}>{it.titleAccent ?? ""}</Text></Text>
             <Text style={{ marginTop: 16, fontSize: 10.5, color: "#c3cad4", lineHeight: 1.6 }}>{it.overview}</Text>
           </View>
           <View style={[s.row, { flexWrap: "wrap", marginTop: 24 }]}>
-            {[[`${it.days} days · ${it.nights} nights`], [`Best: ${it.bestMonths}`], ["Private · daily departures"], [`From ${it.placeholderPrices ? "[PRICE]" : price(tier, 2)} pp`]].map(([t]) => (
+            {[[`${it.days} days · ${it.nights} nights`], [`Best: ${it.bestMonths}`], ["Private · daily departures"], [from ? `From ${usd(from)} per person` : "Price on request"]].map(([t]) => (
               <Text key={t} style={{ marginRight: 18, marginBottom: 6, fontSize: 9, color: "#e8ebef" }}>{t}</Text>
             ))}
           </View>
-          <Text style={{ fontSize: 9, color: "#c3cad4" }}>{site.name} · Arusha, Tanzania · {SITE_URL.replace(/^https?:\/\//, "")}</Text>
+          <Text style={{ fontSize: 9, color: "#c3cad4" }}>{site.name} · Tanzania · {SITE_URL.replace(/^https?:\/\//, "")}</Text>
         </View>
       </Page>
 
@@ -120,18 +122,27 @@ export async function GET(req: Request) {
       {/* prices + inclusions + contact */}
       <Page size="A4" style={s.page}>
         {footer}
+        {sizes.length > 0 ? (
+          <>
         <Text style={[s.h2, { marginTop: 0 }]}>Prices per person (USD)</Text>
-        <Text style={[s.small, { marginBottom: 8 }]}>Per person sharing, private vehicle, park fees included. Prices drop as your group grows.</Text>
+        <Text style={[s.small, { marginBottom: 8 }]}>Per person sharing, private vehicle, park fees included. A guide price; your written quote confirms it.</Text>
         <View style={s.row}>
           <Text style={[s.th, { width: "28%" }]}>Level</Text>
-          {GROUP_SIZES.map((g) => <Text key={g} style={[s.th, { width: `${72 / GROUP_SIZES.length}%` }]}>{g} {g === 1 ? "guest" : "guests"}</Text>)}
+          {sizes.map((g) => <Text key={g} style={[s.th, { width: `${72 / sizes.length}%` }]}>{g} {g === 1 ? "guest" : "guests"}</Text>)}
         </View>
         {it.rates.map((r) => (
-          <View key={r.tier} style={[s.row, r.tier === tier ? { backgroundColor: "#F1EADF" } : {}]}>
+          <View key={r.tier} style={[s.row, r.tier === tier ? { backgroundColor: "#F3F2F0" } : {}]}>
             <Text style={[s.td, { width: "28%", fontFamily: "Helvetica-Bold" }]}>{TIER_LABEL[r.tier]} <Text style={{ fontFamily: "Helvetica", color: C.muted }}>· {TIER_NOTE[r.tier]}</Text></Text>
-            {GROUP_SIZES.map((g) => <Text key={g} style={[s.td, { width: `${72 / GROUP_SIZES.length}%` }]}>{price(r.tier, g)}</Text>)}
+            {sizes.map((g) => <Text key={g} style={[s.td, { width: `${72 / sizes.length}%` }]}>{price(r.tier, g)}</Text>)}
           </View>
         ))}
+          </>
+        ) : (
+          <>
+            <Text style={[s.h2, { marginTop: 0 }]}>Price</Text>
+            <Text>The price depends on your dates, your group and the camps you choose. Send us your dates and we will write back {REPLY} with a price per person, park fees included.</Text>
+          </>
+        )}
 
         <View style={[s.row, { marginTop: 18 }]}>
           <View style={{ flex: 1, paddingRight: 12 }}>
@@ -140,16 +151,16 @@ export async function GET(req: Request) {
           </View>
           <View style={{ flex: 1, paddingLeft: 12 }}>
             <Text style={s.h2}>Not included</Text>
-            {it.excluded.map((x) => <Text key={x} style={{ marginBottom: 4 }}>–  {x}</Text>)}
+            {it.excluded.map((x) => <Text key={x} style={{ marginBottom: 4 }}>-  {x}</Text>)}
           </View>
         </View>
 
         <View style={{ marginTop: 28, backgroundColor: C.dark, color: "#ffffff", padding: 20 }}>
           <Text style={{ fontFamily: "Times-Roman", fontSize: 18 }}>Ready to plan this trip?</Text>
-          <Text style={{ marginTop: 6, color: "#c3cad4" }}>Tell us your dates and we reply within 24 hours with a tailor-made proposal. No payment now; free changes to dates and camps.</Text>
-          <Text style={{ marginTop: 10, color: "#e8ebef" }}>{site.phone} · WhatsApp wa.me/{WHATSAPP_NUMBER} · {site.email}</Text>
+          <Text style={{ marginTop: 6, color: "#c3cad4" }}>Tell us your dates and we reply {REPLY} with a tailor-made proposal. There is nothing to pay now.</Text>
+          <Text style={{ marginTop: 10, color: "#e8ebef" }}>{[site.phone, WHATSAPP_NUMBER && `WhatsApp wa.me/${WHATSAPP_NUMBER}`, site.email].filter(Boolean).join(" · ")}</Text>
           <Text style={{ marginTop: 2, color: "#e8ebef" }}>{SITE_URL}/tours/{it.slug}</Text>
-          <Text style={{ marginTop: 10, fontSize: 8, color: "#c3cad4" }}>Licensed operator [LICENCE NO.] · TATO member</Text>
+          {site.licenceNumber ? <Text style={{ marginTop: 10, fontSize: 8, color: "#c3cad4" }}>TALA licence {site.licenceNumber}</Text> : null}
         </View>
       </Page>
     </Document>

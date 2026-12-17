@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { Route } from "@/components/Arrow";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link2, Minus, Plus } from "lucide-react";
 import type { Locale } from "@/i18n/config";
@@ -106,7 +107,7 @@ export default function HabibiPackages({ items, locale, heading }: { items: Pack
           const btnId = `pkg-btn-${p.id}`;
           const panelId = `pkg-panel-${p.id}`;
           return (
-            <li key={p.id} id={p.id} ref={(el) => { rows.current[p.id] = el; }} className="scroll-mt-[120px] rounded-[4px] bg-linen">
+            <li key={p.id} id={p.id} ref={(el) => { rows.current[p.id] = el; }} className="scroll-mt-[20px] border border-line bg-white">
               <h3>
                 <button
                   id={btnId}
@@ -155,22 +156,22 @@ export default function HabibiPackages({ items, locale, heading }: { items: Pack
                   <div className="mx-4 grid gap-8 border-t border-line py-6 sm:mx-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
                     <div>
                       <p className="text-[13px] text-gold-dark">{t.route[locale]}</p>
-                      <p className="mt-1 text-[16px] text-ink">{p.route[locale]}</p>
+                      <p className="mt-1 text-[16px] text-ink"><Route text={p.route[locale]} /></p>
                       <p className="mt-6 text-[13px] text-gold-dark">{t.plan[locale]}</p>
                       <ol className="mt-2 divide-y divide-line">
                         {p.plan.map((d, i) => (
                           <li key={i} className="grid gap-1 py-3 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-4">
                             <span className="text-[14px] text-stone">{d.when[locale]}</span>
                             <span>
-                              <span className="block font-serif text-[20px] font-medium leading-snug text-ink">{d.title[locale]}</span>
-                              <span className="mt-0.5 block text-[15px] font-light leading-[1.7] text-body">{d.note[locale]}</span>
+                              <span className="block font-serif text-[20px] font-medium leading-snug text-ink"><Route text={d.title[locale]} /></span>
+                              <span className="mt-0.5 block text-[15px] leading-[1.7] text-body">{d.note[locale]}</span>
                             </span>
                           </li>
                         ))}
                       </ol>
                     </div>
 
-                    <div className="h-fit rounded-[4px] bg-[#F6F0E6] p-6">
+                    <div className="h-fit bg-tint p-6">
                       <p className="text-[13px] text-gold-dark">{t.faith[locale]}</p>
                       <p className="mt-1 text-[15px] leading-[1.7] text-ink">{p.faith[locale]}</p>
                       <p className="mt-5 text-[13px] text-gold-dark">{t.included[locale]}</p>
@@ -183,15 +184,15 @@ export default function HabibiPackages({ items, locale, heading }: { items: Pack
                         <a href="#enquire" onClick={() => book(p)} className="inline-flex min-h-[48px] items-center justify-center rounded-[2px] bg-espresso px-6 text-[15px] text-linen transition-colors hover:bg-espresso-dark">
                           {t.book[locale]}
                         </a>
-                        <a
-                          href={waLink(t.waHello + p.title.ar)}
+                        {waLink(t.waHello + p.title.ar) && <a
+                          href={waLink(t.waHello + p.title.ar)!}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => track("whatsapp_click", { package: p.id, language: locale, placement: "habibi-package" })}
                           className="inline-flex min-h-[48px] items-center justify-center rounded-[2px] border border-line-strong px-6 text-[15px] text-ink transition-colors hover:border-ink"
                         >
                           {t.ask[locale]}
-                        </a>
+                        </a>}
                         <button type="button" onClick={() => share(p.id)} className="mt-1 inline-flex min-h-[44px] items-center justify-center gap-2 text-[14px] text-ink underline decoration-gold-light underline-offset-4 hover:decoration-ink">
                           <Link2 aria-hidden size={16} strokeWidth={1.5} />
                           {t.share[locale]}
