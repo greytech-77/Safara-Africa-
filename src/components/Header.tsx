@@ -25,6 +25,7 @@ export default function Header({ nav }: { nav: NavData }) {
   const pathname = usePathname();
   const [fixed, setFixed] = useState(false);
   const [open, setOpen] = useState<Key | null>(null);
+  const [swap, setSwap] = useState(false); // moved straight from one open menu to the other: swap the panels at once, no curtain
   const [seen, setSeen] = useState<Set<Key>>(new Set()); // panels mount on first open, so their images load lazily
   const [drawer, setDrawer] = useState(false);
   const [search, setSearch] = useState(false);
@@ -33,23 +34,38 @@ export default function Header({ nav }: { nav: NavData }) {
   const headerRef = useRef<HTMLElement>(null);
   const intent = useRef<ReturnType<typeof setTimeout> | null>(null);
   const openedAt = useRef(0);
+  const current = useRef<Key | null>(null);
   const triggers = useRef<Partial<Record<Key, HTMLButtonElement | null>>>({});
   const searchBtn = useRef<HTMLButtonElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
 
+  const mounted = useRef<Set<Key>>(new Set());
+  const mount = useCallback((k: Key) => {
+    if (mounted.current.has(k)) return false;
+    mounted.current.add(k);
+    setSeen(new Set(mounted.current));
+    return true;
+  }, []);
+
   const show = useCallback((k: Key | null) => {
     if (intent.current) clearTimeout(intent.current);
-    setOpen((cur) => {
+    const reveal = () => {
+      const cur = current.current;
       if (k && k !== cur) openedAt.current = Date.now();
-      return k;
-    });
-    if (k) setSeen((s) => (s.has(k) ? s : new Set(s).add(k)));
-  }, []);
+      if (k !== cur) setSwap(Boolean(k && cur));
+      current.current = k;
+      setOpen(k);
+    };
+    // a panel mounting for the first time is painted closed for a frame, so its curtain still plays
+    if (k && mount(k)) requestAnimationFrame(() => requestAnimationFrame(reveal));
+    else reveal();
+  }, [mount]);
 
   // hover intent: wait 150ms before opening; swap instantly once a panel is already open
   const hover = (k: Key | null) => {
     if (intent.current) clearTimeout(intent.current);
     if (k && open) return show(k);
+    if (k) mount(k); // mount during the hover delay so the panel is ready when it opens
     intent.current = setTimeout(() => show(k), 150);
   };
 
@@ -117,25 +133,42 @@ export default function Header({ nav }: { nav: NavData }) {
   // only after scrolling (short pages show the footer straight away), never with a menu open; keyboard focus brings it back
   const hidden = atFooter && fixed && !drawer && open === null && !search;
 
-  const item = (k: Key, label: string, panel: ReactNode) => (
-    <li className="relative flex h-full items-center" onMouseEnter={() => hover(k)}>
-      <button
-        ref={(el) => { triggers.current[k] = el; }}
-        aria-expanded={open === k}
-        aria-controls={`menu-${k}`}
-        onFocus={() => show(k)}
-        onClick={() => (open === k && Date.now() - openedAt.current > 400 ? show(null) : show(k))}
-        className={`flex items-center gap-1 whitespace-nowrap px-2 xl:max-[1440px]:px-3 min-[1440px]:px-[18px] transition-colors duration-[250ms] ease-in-out hover:text-gold ${open === k ? "text-gold" : ""}`}
-      >
-        {label}
-        <ChevronDown size={15} aria-hidden className={`transition-transform duration-[250ms] ${open === k ? "rotate-180" : ""}`} />
-      </button>
+  // The label is a link to the section’s index page; the chevron beside it is the button that opens the panel
+  // (hover opens it too). Touch screens: tap the word to go, tap the chevron for the menu.
+  const item = (k: Key, label: string, href: string, panel: ReactNode) => (
+    <li
+      className="relative flex h-full items-center"
+      onMouseEnter={() => hover(k)}
+      onBlur={(e) => { if (open === k && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) show(null); }}
+    >
+      <span className={`flex items-center whitespace-nowrap pl-2 pr-1 xl:max-[1440px]:pl-3 min-[1440px]:pl-[18px] min-[1440px]:pr-[14px] transition-colors duration-[250ms] ease-in-out ${open === k ? "text-gold" : ""}`}>
+        <Link
+          href={href}
+          aria-current={p === href || p.startsWith(href + "/") ? "page" : undefined}
+          className="no-underline transition-colors duration-[250ms] ease-in-out hover:text-gold aria-[current=page]:underline aria-[current=page]:decoration-gold aria-[current=page]:decoration-[1.5px] aria-[current=page]:underline-offset-[10px]"
+        >
+          {label}
+        </Link>
+        <button
+          ref={(el) => { triggers.current[k] = el; }}
+          type="button"
+          aria-expanded={open === k}
+          aria-controls={`menu-${k}`}
+          aria-label={`${label} menu`}
+          onClick={() => (open === k && Date.now() - openedAt.current > 400 ? show(null) : show(k))}
+          onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) show(k); }}
+          className="-my-2 p-1.5 transition-colors duration-[250ms] ease-in-out hover:text-gold"
+        >
+          <ChevronDown size={15} aria-hidden className={`transition-transform duration-[250ms] ${open === k ? "rotate-180" : ""}`} />
+        </button>
+      </span>
       {/* centred under the trigger; pt bridges the gap below the header so the pointer can cross it */}
       <div className="pointer-events-none absolute inset-x-0 top-full flex justify-center">
         <div
           id={`menu-${k}`}
           onKeyDown={panelKeys}
           data-open={open === k}
+          data-instant={swap ? "true" : undefined}
           className={`group/panel pt-[12px] transition-[opacity,visibility] duration-300 ease-out ${open === k ? "pointer-events-auto visible opacity-100" : "invisible opacity-0"}`}
         >
           {seen.has(k) && panel}
@@ -165,8 +198,8 @@ export default function Header({ nav }: { nav: NavData }) {
           {/* primary nav */}
           <nav aria-label="Primary" className="hidden h-full flex-1 justify-center lg:flex">
             <ul className={`flex h-full items-center text-[14px] font-medium normal-case leading-[26px] tracking-normal xl:max-[1536px]:text-[16px] min-[1536px]:text-[18px]`}>
-              {item("styles", "Safaris", <MenuDropdown items={nav.styles} />)}
-              {item("dest", "Destinations", <MenuDropdown items={nav.places} />)}
+              {item("styles", "Safaris", "/tours", <MenuDropdown items={nav.styles} />)}
+              {item("dest", "Destinations", "/destinations", <MenuDropdown items={nav.places} />)}
               {MENU_LINKS.filter((l) => l.desktop !== false).map((l) => (
                 <li key={l.href} className="flex h-full items-center" onMouseEnter={() => hover(null)}>
                   <Link href={l.href} aria-current={p === l.href || p.startsWith(l.href + "/") ? "page" : undefined} className={`whitespace-nowrap px-2 xl:max-[1440px]:px-3 min-[1440px]:px-[18px] no-underline transition-colors duration-[250ms] ease-in-out hover:text-gold aria-[current=page]:underline aria-[current=page]:decoration-gold aria-[current=page]:decoration-[1.5px] aria-[current=page]:underline-offset-[10px]`}>{l.label}</Link>

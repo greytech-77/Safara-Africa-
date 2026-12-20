@@ -35,7 +35,7 @@ export const site = {
   payments: [] as string[],
   // Real review score, copied from the live profile, with its link
   rating: null as { platform: string; score: string; count: number; url: string } | null,
-  // One real guest review for the homepage, with the guest's permission
+  // One real guest review for the homepage, with the guest’s permission
   review: null as { quote: string; name: string; country: string } | null,
 
   // ---------- 3. The founder (homepage and About page) ----------

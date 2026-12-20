@@ -65,7 +65,7 @@ export default function LodgeStrip({
         {link && <Link href={link.href} className="link-underline text-ink">{link.label}</Link>}
       </div>
 
-      {/* full-bleed track; the first card lines up with the container's left edge */}
+      {/* full-bleed track; the first card lines up with the container’s left edge */}
       <ul
         ref={track}
         className="no-scrollbar flex snap-x snap-proximity items-center gap-6 overflow-x-auto scroll-smooth py-4 lodge-strip lg:gap-10"

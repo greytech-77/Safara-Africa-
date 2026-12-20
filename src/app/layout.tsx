@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Motion from "@/components/Motion";
 import Script from "next/script";
 import { img, site } from "@/content/site";
 import { SITE_URL } from "@/lib/seo";
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">Skip to content</a>
         <Header nav={navData} />
         {/* 101px = the fixed header: every page starts under it, so no photo or title is hidden */}
-        <main id="main" tabIndex={-1} className="pt-[101px] outline-none">{children}</main>
+        <main id="main" tabIndex={-1} className="pt-[101px] outline-none"><Motion>{children}</Motion></main>
         <Footer />
         {/* Cookie-free visitor counts. Off until NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set. */}
         {plausible && <Script src="https://plausible.io/js/script.js" data-domain={plausible} strategy="afterInteractive" />}

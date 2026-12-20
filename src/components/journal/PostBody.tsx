@@ -1,31 +1,17 @@
-import Image from "next/image";
-import { Arrow } from "@/components/Arrow";
-import Link from "next/link";
 import type { Block } from "@/content/journal";
 import { slugify } from "@/content/journal";
-import { getItinerary, fromPrice, usd } from "@/content/itineraries";
+import { getItinerary, toItineraryCard } from "@/content/itineraries";
+import ItineraryCardView from "@/components/itinerary/ItineraryCardView";
 import { Inline } from "./Inline";
 
-// Tour card shown inside an article: photo left, details and price right.
+// The trip card shown inside an article: the site's one trip card, under a small label.
 export function InlineTourCard({ slug }: { slug: string }) {
   const t = getItinerary(slug);
   if (!t) return null;
-  const from = fromPrice(t);
-  const title = t.titleAccent ? `${t.title} ${t.titleAccent}` : t.title;
   return (
-    <div className="my-8 flex flex-wrap border border-[#E7E4DF]">
-      <div className="relative min-h-[180px] flex-[1_1_200px] bg-tint">
-        <Image src={t.heroImages[0]?.src ?? ""} alt={title} fill sizes="(min-width:768px) 260px, 100vw" quality={80} className="object-cover" />
-      </div>
-      <div className="flex flex-[2_1_280px] flex-col gap-2 p-6">
-        <span className="text-[13px] tracking-[0.12em] text-gold-dark">ITINERARY FOR THIS GUIDE</span>
-        <span className="font-serif text-[28px] font-medium leading-[1.15] text-ink">{title}</span>
-        <span className="text-[13px] text-[#4a4f57]">{t.days} {t.days === 1 ? "day" : "days"} · {t.category} · {t.route.map((r) => r.place).filter((p, i, a) => a.indexOf(p) === i).slice(0, 4).join(" · ")}</span>
-        <span className="mt-1.5 flex flex-wrap items-center gap-4">
-          <span className="text-[14px] text-ink">{from !== null ? <>From <strong className="text-[20px] font-semibold">{usd(from)}</strong> per person</> : "Price on request"}</span>
-          <Link href={`/tours/${t.slug}`} className="inline-flex min-h-[44px] items-center rounded-[2px] bg-[#5C3F26] px-[18px] py-3 text-[13px] text-white transition-colors hover:bg-[#6E4D2F]">View itinerary <Arrow className="ms-2" /></Link>
-        </span>
-      </div>
+    <div className="my-8 max-w-[380px]">
+      <p className="mb-3 text-[13px] tracking-[0.12em] text-gold-dark">ITINERARY FOR THIS GUIDE</p>
+      <ItineraryCardView c={toItineraryCard(t)} sizes="380px" />
     </div>
   );
 }
@@ -44,7 +30,7 @@ export function InlineCta({ title = "Not sure what suits you?", text = "Tell us 
 }
 
 export default function PostBody({ blocks }: { blocks: Block[] }) {
-  // insert a CTA band after the 2nd H2 if the post doesn't place one itself
+  // insert a CTA band after the 2nd H2 if the post doesn’t place one itself
   const list = [...blocks];
   if (!list.some((b) => "cta" in b)) {
     let seen = 0;

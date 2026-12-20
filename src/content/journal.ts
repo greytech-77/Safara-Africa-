@@ -64,7 +64,7 @@ export const categoryFromSlug = (s: string) => CATEGORIES.find((c) => categorySl
 export const CATEGORY_INTROS: Record<Category, string> = {
   "Plan & Prices": "What a Tanzania trip really costs, how long to stay and how to choose who you travel with, explained by the team that plans it.",
   Safari: "Seasons, wildlife and the parks: when to go, what you will see and how to make the most of every game drive.",
-  Kilimanjaro: "Routes, training and what to expect on Africa's highest mountain, explained step by step.",
+  Kilimanjaro: "Routes, training and what to expect on Africa’s highest mountain, explained step by step.",
   Zanzibar: "Ending a safari on the coast: where to stay, how many nights and what to do beyond the beach.",
   "Travel Rules": "Visas, insurance and entry rules for Tanzania, with the date each guide was last checked.",
   Stories: "Notes and stories from the field.",

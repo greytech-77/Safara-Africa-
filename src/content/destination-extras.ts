@@ -10,7 +10,7 @@ export type MonthGuide = { month: string; season: string; where: string; text: s
 export type DestinationExtras = {
   overviewHeading?: string;
   overviewHeadingItalic?: string;
-  nameWithArticle?: string; // "the Serengeti"
+  nameWithArticle?: string; // "Serengeti"
   highlights?: Highlight[];
   monthGuide?: MonthGuide[]; // 12 items
   monthIntro?: string; // line beside the "When to go" heading
@@ -22,14 +22,14 @@ export type DestinationExtras = {
 const CALVING = { image: img("1518459384564-ecfd8e80721f", 1200), imageAlt: "Wildebeest herds grazing on the short-grass plains" };
 const RAINS = { image: img("1664793484534-497c51a08efb", 1200), imageAlt: "Zebras on green plains in the rainy season" };
 const WEST = { image: img("1580145575237-75fec2a0320b", 1200), imageAlt: "Safari vehicles among the wildebeest herds" };
-const MARA = { image: img("1564101160531-4838e8a5f4e7", 1200), imageAlt: "Wildebeest crossing a river in the northern Serengeti" };
+const MARA = { image: img("1564101160531-4838e8a5f4e7", 1200), imageAlt: "Wildebeest crossing a river in northern Serengeti" };
 const RETURN = { image: img("1787250230779-562abca4ddf5", 1200), imageAlt: "A lone acacia on the Serengeti plains" };
 
 export const destinationExtras: Record<string, DestinationExtras> = {
   serengeti: {
     overviewHeading: "Endless plains,",
     overviewHeadingItalic: "and the greatest show on earth",
-    nameWithArticle: "the Serengeti",
+    nameWithArticle: "Serengeti",
     highlights: [
       { title: "The Great Migration", line: "About 1.5 million wildebeest and zebra on a year-round loop.", image: img("1564101160531-4838e8a5f4e7", 1200), imageAlt: "Wildebeest crossing a river during the Great Migration" },
       { title: "A balloon at sunrise", line: "Drift over the plains at first light, then breakfast in the bush.", image: img("1707410436272-1bcc71ecafb3", 1200), imageAlt: "Hot-air balloons over a river at sunrise" },
@@ -56,7 +56,7 @@ export const destinationExtras: Record<string, DestinationExtras> = {
     ctaLine: "Tell us your month and we will place you where the herds are.",
   },
   zanzibar: { nameWithArticle: "Zanzibar" },
-  ngorongoro: { nameWithArticle: "the Ngorongoro Crater" },
+  ngorongoro: { nameWithArticle: "Ngorongoro Crater" },
   kilimanjaro: { nameWithArticle: "Kilimanjaro" },
   bwindi: { nameWithArticle: "Bwindi" },
 };
@@ -64,5 +64,5 @@ export const destinationExtras: Record<string, DestinationExtras> = {
 // Optional lodge details for the "Where to stay" showcase.
 export type LodgeExtras = { type?: string; bestFor?: string; shortDescription?: string };
 export const lodgeExtras: Record<string, LodgeExtras> = {
-  "four-seasons-safari-lodge-serengeti": { type: "Luxury lodge", bestFor: "big cats and year-round game in the central Serengeti" },
+  "four-seasons-safari-lodge-serengeti": { type: "Luxury lodge", bestFor: "big cats and year-round game in central Serengeti" },
 };

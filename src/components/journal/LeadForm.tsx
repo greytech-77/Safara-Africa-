@@ -110,7 +110,7 @@ export function PlannerForm() {
         {MONTHS_PLANNER.map((m) => <option key={m}>{m}</option>)}
       </select>
       <label htmlFor="pl-message" className="sr-only">Your question</label>
-      <textarea id="pl-message" name="message" rows={3} placeholder="Your question, for example: is two weeks enough for the Serengeti and Zanzibar with two children?" className={`${field} flex-[1_1_100%]`} />
+      <textarea id="pl-message" name="message" rows={3} placeholder="Your question, for example: is two weeks enough for Serengeti and Zanzibar with two children?" className={`${field} flex-[1_1_100%]`} />
       <input name="company" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
       {state === "error" && <p role="alert" className="basis-full text-[13px] text-[#f0b8a8]">{error}</p>}
       <button disabled={state === "sending"} className="min-h-[52px] flex-[1_1_100%] bg-[#FDFCFA] px-4 py-4 text-[14px] font-semibold tracking-[0.04em] text-ink transition-colors hover:bg-tint disabled:opacity-60">

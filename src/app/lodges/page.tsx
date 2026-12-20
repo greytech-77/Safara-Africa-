@@ -94,7 +94,7 @@ export default async function LodgesPage({ searchParams }: { searchParams: Promi
         </section>
       )}
 
-      {/* B.6 CAN'T DECIDE? */}
+      {/* B.6 CAN’T DECIDE? */}
       <section aria-labelledby="match-title" className="grid bg-olive text-linen lg:grid-cols-2">
         <div className="relative h-[320px] lg:h-[480px]">
           <Image src={lodgeImg("/images/accomodations/treetops.jpg", 1400)} alt="A campfire and chairs under a tree at dusk" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
@@ -104,7 +104,7 @@ export default async function LodgesPage({ searchParams }: { searchParams: Promi
           <p className="mt-6 max-w-[480px] text-[17px] leading-[1.8] text-linen/90">Tell us when you are travelling, who is coming and what you would love to see. We suggest the camps that fit, and build them into your journey.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/contact" className="btn-light">Ask our team</Link>
-            {waLink() && <a href={waLink("Hello Safara Africa, I'd like help choosing camps and lodges for my safari.")!} target="_blank" rel="noopener noreferrer" className="btn border border-white/80 text-white hover:bg-white hover:text-ink">WhatsApp us</a>}
+            {waLink() && <a href={waLink("Hello Safara Africa, I’d like help choosing camps and lodges for my safari.")!} target="_blank" rel="noopener noreferrer" className="btn border border-white/80 text-white hover:bg-white hover:text-ink">WhatsApp us</a>}
           </div>
         </div>
       </section>

@@ -1,5 +1,5 @@
 "use client";
-// Mobile/tablet (< 1024px): the full-screen menu (opened from the header's hamburger) and the sticky contact bar.
+// Mobile/tablet (< 1024px): the full-screen menu (opened from the header’s hamburger) and the sticky contact bar.
 // Menu animation lives in globals.css ("Mobile menu"): the panel slides down from the top, then the items rise in one by one.
 import Link from "next/link";
 import Image from "next/image";
@@ -21,7 +21,7 @@ const WhatsAppIcon = () => (
 );
 const InstagramIcon = () => <svg {...icon}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" /></svg>;
 
-// The hamburger: three thin lines that turn into an "x" (classes in globals.css). It is also the menu's close button.
+// The hamburger: three thin lines that turn into an "x" (classes in globals.css). It is also the menu’s close button.
 export function MenuToggle({ open, onClick, ref }: { open: boolean; onClick: () => void; ref: RefObject<HTMLButtonElement | null> }) {
   return (
     <button ref={ref} type="button" onClick={onClick} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu"

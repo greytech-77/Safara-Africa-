@@ -18,7 +18,7 @@ export default function SafariAndZanzibarPage() {
       intro={{
         script: "Bush to beach",
         line: "A week in the parks, then the Indian Ocean.",
-        text: "Start with game drives in Tarangire, the Serengeti and the Ngorongoro Crater, then fly to Zanzibar for white sand, Stone Town and slow days by the sea.",
+        text: "Start with game drives in Tarangire, Serengeti and Ngorongoro Crater, then fly to Zanzibar for white sand, Stone Town and slow days by the sea.",
       }}
       trips={{ title: "Safari and beach", italic: "trips" }}
       points={{ title: "How the trip", italic: "fits together" }}

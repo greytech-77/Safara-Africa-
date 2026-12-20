@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { track } from "@/lib/track";
 
-// "On this page": built from the article's H2s, the section on screen gets a gold bar. Share buttons underneath.
+// "On this page": built from the article’s H2s, the section on screen gets a gold bar. Share buttons underneath.
 export default function ArticleToc({ items, title, slug }: { items: { id: string; text: string }[]; title: string; slug: string }) {
   const [active, setActive] = useState(items[0]?.id);
   const [copied, setCopied] = useState(false);

@@ -24,7 +24,7 @@ export function ItineraryHero({ it }: { it: Itinerary }) {
   const photos = it.heroImages.slice(0, 4).map((p) => ({ ...p, caption: p.alt === title ? undefined : p.alt }));
   const facts = [
     { Icon: CalendarDays, label: "Length", value: `${it.days} ${it.days === 1 ? "day" : "days"}${it.nights ? `, ${it.nights} ${it.nights === 1 ? "night" : "nights"}` : ""}` },
-    { Icon: Sun, label: "Best time", value: it.bestMonths.replaceAll(" - ", "\u00a0-\u00a0") },
+    { Icon: Sun, label: "Best time", value: it.bestMonths.replaceAll("–", "\u2060–\u2060") },
     it.nights
       ? { Icon: BedDouble, label: "Comfort", value: tiersOf(it).map((t) => TIER_LABEL[t]).join(" or ") }
       : { Icon: Compass, label: "Trip type", value: it.category },
@@ -254,28 +254,12 @@ export function JournalLinks({ posts }: { posts: Post[] }) {
   );
 }
 
-// How another trip differs from this one, in two short notes: its length, and the places it adds (or leaves out).
-const GATEWAYS = /^(arusha|moshi|karatu|nairobi|kigali|entebbe|dar es salaam)$/i // towns for a night on the way, not places people choose a trip for;
-const areaKey = (p: string) => p.toLowerCase().replace(/^(central|northern|southern|western|eastern) /, "");
-function differences(base: Itinerary, other: Itinerary): string[] {
-  const d = other.days - base.days;
-  const notes = [d === 0 ? "Same length" : `${Math.abs(d)} ${Math.abs(d) === 1 ? "day" : "days"} ${d > 0 ? "longer" : "shorter"}`];
-  const places = (x: Itinerary) => [...new Set(x.route.map((r) => r.place).filter((p) => !GATEWAYS.test(p)))];
-  const has = (x: Itinerary, p: string) => places(x).some((q) => areaKey(q) === areaKey(p));
-  const adds = places(other).filter((p) => !has(base, p));
-  const skips = places(base).filter((p) => !has(other, p));
-  const list = (a: string[]) => (a.length > 2 ? `${a.slice(0, 2).join(", ")} and more` : a.join(" and "));
-  if (adds.length) notes.push(`Adds ${list(adds)}`);
-  else if (skips.length) notes.push(`Without ${list(skips)}`);
-  return notes;
-}
-
-// Other trips to compare, each saying how it differs from this one. Swipe through them on phones.
-export function SimilarItineraries({ base, trips }: { base: Itinerary; trips: Itinerary[] }) {
+// Other trips to compare. Swipe through them on phones; a grid from tablet width up.
+export function SimilarItineraries({ trips }: { base: Itinerary; trips: Itinerary[] }) {
   if (!trips.length) return null;
   return (
     <section aria-labelledby="similar-title" className="border-y border-line bg-linen py-12 md:py-14">
-      <div className="mx-auto w-[90%] max-w-[1280px]">
+      <div className="mx-auto w-[90%] max-w-[1040px]">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
           <div>
             <h2 id="similar-title" className={h2}>Similar journeys</h2>
@@ -284,11 +268,11 @@ export function SimilarItineraries({ base, trips }: { base: Itinerary; trips: It
           <Link href="/tours" className="flex min-h-[44px] items-center gap-1.5 text-[14px] text-gold-dark underline-offset-4 hover:underline">All journeys <Arrow /></Link>
         </div>
       </div>
-      {/* a swipeable strip on phones and tablets, two in a row from laptop width up */}
-      <ul className="no-scrollbar mx-auto flex w-full max-w-[1280px] snap-x snap-mandatory gap-4 overflow-x-auto px-[5%] pb-2 lg:grid lg:w-[90%] lg:grid-cols-2 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0 max-lg:scroll-px-[5%]">
+      {/* a swipeable strip of fixed-width cards on phones; two columns on tablets, three on desktop */}
+      <ul className="no-scrollbar mx-auto flex w-full max-w-[1280px] snap-x snap-mandatory gap-4 overflow-x-auto px-[5%] pb-2 sm:grid sm:w-[90%] sm:max-w-[1040px] sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 max-sm:scroll-px-[5%]">
         {trips.map((t) => (
-          <li key={t.slug} className="w-[min(560px,86%)] shrink-0 snap-start lg:w-auto">
-            <ItineraryCardView c={toItineraryCard(t)} notes={differences(base, t)} homeCountry={base.country} />
+          <li key={t.slug} className="flex w-[min(300px,80vw)] shrink-0 snap-start sm:w-auto">
+            <ItineraryCardView c={toItineraryCard(t)} />
           </li>
         ))}
       </ul>

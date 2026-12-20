@@ -1,4 +1,4 @@
-// Habibi in Serengeti (حبيبي في سيرينغيتي): Safara's safaris for travellers from the Gulf and the Arab world.
+// Habibi in Serengeti (حبيبي في سيرينغيتي): Safara’s safaris for travellers from the Gulf and the Arab world.
 // One page in two languages (/habibi-in-serengeti and /ar/habibi-in-serengeti); every text has an `en` and an `ar`.
 //
 // BEFORE LAUNCH
@@ -141,7 +141,7 @@ export const HABIBI = {
   },
   gulf: {
     title: { en: "From the Gulf", ar: "من الخليج" },
-    italic: { en: "to the Serengeti", ar: "إلى سيرينغيتي" },
+    italic: { en: "to Serengeti", ar: "إلى سيرينغيتي" },
     text: {
       en: "Saudi Arabia, Qatar, Kuwait and Bahrain share Tanzania’s time zone, and the UAE and Oman are only one hour ahead: no jet lag, even for the youngest travellers.",
       ar: "تشترك السعودية وقطر والكويت والبحرين في التوقيت نفسه مع تنزانيا، والإمارات وعُمان تسبقانها بساعة واحدة فقط: لا إرهاق من فرق التوقيت، حتى لأصغر المسافرين.",
@@ -273,7 +273,7 @@ export const packages: HabibiPackage[] = [
     title: { en: "Serengeti & Ngorongoro", ar: "سيرينغيتي ونغورونغورو" },
     route: { en: "Arusha → Central Serengeti → Ngorongoro Crater → Arusha", ar: "أروشا ← وسط سيرينغيتي ← فوهة نغورونغورو ← أروشا" },
     plan: [
-      { when: { en: "Day 1", ar: "اليوم 1" }, title: { en: "Arusha to the Serengeti", ar: "من أروشا إلى سيرينغيتي" }, note: { en: "Into the Serengeti, with stops for Dhuhr and lunch on the way.", ar: "الانطلاق إلى سيرينغيتي، مع توقّف لصلاة الظهر والغداء في الطريق." } },
+      { when: { en: "Day 1", ar: "اليوم 1" }, title: { en: "Arusha to Serengeti", ar: "من أروشا إلى سيرينغيتي" }, note: { en: "Into Serengeti, with stops for Dhuhr and lunch on the way.", ar: "الانطلاق إلى سيرينغيتي، مع توقّف لصلاة الظهر والغداء في الطريق." } },
       { when: { en: "Day 2", ar: "اليوم 2" }, title: { en: "Central Serengeti", ar: "وسط سيرينغيتي" }, note: { en: "A full day on the plains, planned around the prayers.", ar: "يوم كامل في السهول، مرتّب حول أوقات الصلاة." } },
       { when: { en: "Day 3", ar: "اليوم 3" }, title: { en: "To the Ngorongoro rim", ar: "إلى حافة نغورونغورو" }, note: { en: "A morning drive, then up to the crater rim for the night.", ar: "جولة صباحية، ثم الصعود إلى حافة الفوهة للمبيت." } },
       { when: { en: "Day 4", ar: "اليوم 4" }, title: { en: "Ngorongoro Crater, back to Arusha", ar: "فوهة نغورونغورو والعودة إلى أروشا" }, note: { en: "Down into the crater at first light, then back for your flight.", ar: "النزول إلى الفوهة مع أول ضوء، ثم العودة للحاق برحلتكم." } },
@@ -290,7 +290,7 @@ export const packages: HabibiPackage[] = [
     title: { en: "Safari & Private Villa", ar: "سفاري وفيلا خاصة" },
     route: { en: "Serengeti → Zanzibar", ar: "سيرينغيتي ← زنجبار" },
     plan: [
-      { when: { en: "First days", ar: "الأيام الأولى" }, title: { en: "A private camp in the Serengeti", ar: "مخيّم خاص في سيرينغيتي" }, note: { en: "Game drives for two and a dinner under the stars.", ar: "جولات سفاري لشخصين وعشاء تحت النجوم." } },
+      { when: { en: "First days", ar: "الأيام الأولى" }, title: { en: "A private camp in Serengeti", ar: "مخيّم خاص في سيرينغيتي" }, note: { en: "Game drives for two and a dinner under the stars.", ar: "جولات سفاري لشخصين وعشاء تحت النجوم." } },
       { when: { en: "Then", ar: "ثم" }, title: { en: "Fly to Zanzibar", ar: "الطيران إلى زنجبار" }, note: { en: "A short flight from the plains to the coast.", ar: "رحلة طيران قصيرة من السهول إلى الساحل." } },
       { when: { en: "Last days", ar: "الأيام الأخيرة" }, title: { en: "Your own villa by the sea", ar: "فيلتكم الخاصة على البحر" }, note: { en: "A private pool, halal meals served at the villa, and complete privacy.", ar: "مسبح خاص، ووجبات حلال تُقدَّم في الفيلا، وخصوصية تامة." } },
     ],
@@ -318,7 +318,7 @@ export const packages: HabibiPackage[] = [
     ],
     faith: { en: "The finest lodges, asked in writing for halal meals and alcohol-free service at your table.", ar: "أرقى النُّزُل، مع طلب كتابي لتوفير الوجبات الحلال وخدمة خالية من الكحول على مائدتكم." },
     included: {
-      en: ["Private Arabic-speaking guide and vehicle", "Luxury lodges, full board with halal meals", "Hot-air balloon flight over the Serengeti", "Light-aircraft flight from the Serengeti to Arusha", "All park and crater fees", "VIP meet-and-greet and all transfers"],
+      en: ["Private Arabic-speaking guide and vehicle", "Luxury lodges, full board with halal meals", "Hot-air balloon flight over Serengeti", "Light-aircraft flight from Serengeti to Arusha", "All park and crater fees", "VIP meet-and-greet and all transfers"],
       ar: ["مرشد خاص يتحدث العربية وسيارة خاصة", "نُزُل فاخرة بإقامة كاملة ووجبات حلال", "رحلة منطاد فوق سيرينغيتي", "رحلة بطائرة صغيرة من سيرينغيتي إلى أروشا", "جميع رسوم المحميات والفوهة", "استقبال كبار الشخصيات وجميع التنقّلات"],
     },
     bestMonths: { en: "June to October", ar: "من يونيو إلى أكتوبر" },

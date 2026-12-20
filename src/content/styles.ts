@@ -12,16 +12,16 @@ const X = extra as Record<string, { intro: string; points: string[][] }>;
 
 export const travelStyles: TravelStyle[] = [
   { slug: "classic-safari", name: "Classic Wildlife Safari", short: "The Big 5 across Tarangire, Serengeti and Ngorongoro.", image: "1580145575237-75fec2a0320b",
-    body: ["The first safari most people take: elephants in Tarangire, the open plains of the Serengeti and a morning inside the Ngorongoro Crater, with your own guide and vehicle."],
-    points: [["Three parks, one week", "Tarangire, the Serengeti and the Ngorongoro Crater, each very different."], ["The Big 5", "Lion, leopard, elephant, buffalo and, in the crater, black rhino."], ["Your own guide", "A private vehicle, so you stop where you want for as long as you want."]],
+    body: ["The first safari most people take: elephants in Tarangire, the open plains of Serengeti and a morning inside Ngorongoro Crater, with your own guide and vehicle."],
+    points: [["Three parks, one week", "Tarangire, Serengeti and Ngorongoro Crater, each very different."], ["The Big 5", "Lion, leopard, elephant, buffalo and, in the crater, black rhino."], ["Your own guide", "A private vehicle, so you stop where you want for as long as you want."]],
     trips: ["northern-circuit-classic-7-days", "kenya-mara-amboseli"] },
   { slug: "great-migration", name: "Great Migration", short: "Be in the right place for the calving and the river crossings.", image: "1564101160531-4838e8a5f4e7",
-    body: ["The herds move all year. We match your month to the right part of the Serengeti, from the calving plains of Ndutu to the Mara River crossings."], tag: "Great Migration" },
+    body: ["The herds move all year. We match your month to the right part of Serengeti, from the calving plains of Ndutu to the Mara River crossings."], tag: "Great Migration" },
   { slug: "safari-and-zanzibar", name: "Safari & Zanzibar", short: "Game drives, then barefoot days on the beach.", image: "1575999502951-4ab25b5ca889",
     body: ["A week of game drives in the northern parks, then a short flight to Zanzibar for white sand, Stone Town and the Indian Ocean."],
-    points: [["Safari first", "Tarangire, the Serengeti and the Ngorongoro Crater with your own guide."], ["A short flight", "Fly from the Serengeti or Arusha to Zanzibar in about an hour."], ["Time to rest", "Beach days, a spice tour or Stone Town at your own pace."]],
+    points: [["Safari first", "Tarangire, Serengeti and Ngorongoro Crater with your own guide."], ["A short flight", "Fly from Serengeti or Arusha to Zanzibar in about an hour."], ["Time to rest", "Beach days, a spice tour or Stone Town at your own pace."]],
     trips: ["safari-and-zanzibar-11-days"] },
-  { slug: "honeymoons", name: "Honeymoon & Couples", short: "Sundowners in the Serengeti, then barefoot days on Zanzibar.", image: "1621583628955-42fbc37bf424",
+  { slug: "honeymoons", name: "Honeymoon & Couples", short: "Sundowners in Serengeti, then barefoot days on Zanzibar.", image: "1621583628955-42fbc37bf424",
     body: ["Romantic tented camps, private dinners under the stars and a slow finish on the Indian Ocean."], tag: "Honeymoon Safari" },
   { slug: "family-safaris", name: "Family Safari", short: "Private guides and vehicles that move at your family’s pace.", image: "1710077539513-6d0b9cf273e2",
     body: ["Family rooms, flexible game drives, guides who love children and camps with pools for the hot afternoons. Children of all ages are welcome on a private safari."], tag: "Family Safari" },
@@ -41,5 +41,5 @@ for (const s of travelStyles) {
 }
 export const getStyle = (slug: string) => travelStyles.find((s) => s.slug === slug);
 
-// The style's photo as a URL (a stock id, or a path of its own)
+// The style’s photo as a URL (a stock id, or a path of its own)
 export const styleImage = (s: Pick<TravelStyle, "image">) => (s.image.startsWith("/") ? s.image : img(s.image));

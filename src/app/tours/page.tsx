@@ -16,9 +16,9 @@ const cards = itineraries.map(toItineraryCard).sort((a, b) => Number(a.from === 
 export default function ToursPage() {
   return (
     <>
-      <PageHero center script image="/images/hero/impala-pair-grassland.jpg" title="Embark on the best journeys" intro="Every journey can be adjusted or tailor-made around your interests: dates, lodges, length and pace." />
+      <PageHero center script image="/images/hero/rhino-green-grass.jpg" title="Embark on the best journeys" intro="Every journey can be adjusted or tailor-made around your interests: dates, lodges, length and pace." />
       <section className="bg-linen py-12 lg:py-16"><div className="container-x"><TourFilter cards={cards} /></div></section>
-      <CtaBand center image="/images/hero/gazelles-grazing-plains.jpg" />
+      <CtaBand center image={false} single />
     </>
   );
 }

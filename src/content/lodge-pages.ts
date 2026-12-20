@@ -5,9 +5,9 @@ import { tours } from "./tours";
 import { highlightsFor } from "./place-structure";
 import { img } from "./site";
 
-// The six photos of a lodge page's "A glimpse of" grid. For now most lodges have one photo of their own, so the grid is
-// filled with photos of the lodge's park or area (from its destination page), then repeated until there are six.
-// Replace this with the lodge's own photos (allPhotos in lodge-details.ts) as they come in.
+// The six photos of a lodge page’s "A glimpse of" grid. For now most lodges have one photo of their own, so the grid is
+// filled with photos of the lodge’s park or area (from its destination page), then repeated until there are six.
+// Replace this with the lodge’s own photos (allPhotos in lodge-details.ts) as they come in.
 export const GLIMPSE = 6;
 export function glimpsePhotos(l: Lodge) {
   const own = lodgePhotos(l);

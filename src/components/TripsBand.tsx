@@ -21,8 +21,8 @@ export default function TripsBand({ title = "Our trips", italic = "and prices", 
         {grid ? (
           <>
             <div className="mb-8">{heading}</div>
-            <ul className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-              {cards.map((c) => <li key={c.slug}><ItineraryCardView c={c} /></li>)}
+            <ul className="mx-auto grid max-w-[1040px] gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {cards.map((c) => <li key={c.slug} className="flex"><ItineraryCardView c={c} /></li>)}
             </ul>
             <div className="mt-10 flex justify-center">{all}</div>
           </>

@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Car, Footprints, Plane, RotateCcw } from "lucide-react";
+import { Car, Footprints, Plane } from "lucide-react";
 
 export type RouteStop = {
   place: string;
@@ -11,6 +11,7 @@ export type RouteStop = {
 
 const ICON = { road: Car, air: Plane, foot: Footprints };
 const LEG_MS = 1000, PAUSE_MS = 220;
+const REPEAT_MS = 7000; // after the car reaches the last stop, the route stays complete this long, then plays again
 const TOP = 76, DROP = 58; // the trail swings between these heights on wide screens
 const nightsText = (n: number) => `${n} ${n === 1 ? "night" : "nights"}`;
 const BY = { road: "By road", air: "Flight", foot: "On foot, then by road" };
@@ -20,20 +21,32 @@ const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
 // The route as a trail that draws itself when it comes into view, with a car (or plane, on flights) travelling along it.
 // `p` is the progress in stops: 0 = at the first stop, 1.5 = halfway from the second to the third.
 // It starts complete, so the route is all there without JavaScript and for visitors who prefer less motion.
+// Once finished it waits 7 seconds and plays again, on a loop; while it is off screen it waits, and the next
+// round starts when it comes back into view.
 export default function RouteJourney({ stops }: { stops: RouteStop[] }) {
   const last = stops.length - 1;
   const [p, setP] = useState(last);
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const visible = useRef(false);
+  const due = useRef(false); // a round is waiting for the route to come back into view
 
   const play = useCallback(() => {
     cancelAnimationFrame(frame.current);
+    clearTimeout(timer.current);
+    due.current = false;
     let start = 0;
     const tick = (now: number) => {
       start ||= now;
       const t = (now - start) / (LEG_MS + PAUSE_MS);
       const leg = Math.floor(t);
-      if (leg >= last) { setP(last); return; }
+      if (leg >= last) {
+        setP(last);
+        // play again after a pause, but only on screen
+        timer.current = setTimeout(() => (visible.current ? play() : (due.current = true)), REPEAT_MS);
+        return;
+      }
       setP(leg + ease(Math.min(1, ((t - leg) * (LEG_MS + PAUSE_MS)) / LEG_MS)));
       frame.current = requestAnimationFrame(tick);
     };
@@ -45,12 +58,15 @@ export default function RouteJourney({ stops }: { stops: RouteStop[] }) {
     const el = box.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setP(0);
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.45 });
+    due.current = true; // the first round waits for the route to come into view
+    const io = new IntersectionObserver(([e]) => {
+      visible.current = e.isIntersecting;
+      if (e.isIntersecting && due.current) play();
+    }, { threshold: 0.45 });
     io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(frame.current); };
+    return () => { io.disconnect(); cancelAnimationFrame(frame.current); clearTimeout(timer.current); };
   }, [play]);
 
-  const done = p >= last;
   const nights = stops.reduce((n, s) => n + s.nights, 0);
   const leg = (i: number) => Math.min(1, Math.max(0, p - i)); // how much of the leg after stop i is travelled
 
@@ -70,11 +86,8 @@ export default function RouteJourney({ stops }: { stops: RouteStop[] }) {
 
   return (
     <div ref={box} className="mt-6 rounded-[2px] border border-line bg-white p-5 sm:p-6">
-      <div className="flex min-h-[32px] items-center justify-between gap-4">
+      <div className="flex min-h-[32px] items-center">
         <h3 className="text-[16px] font-semibold text-ink">Your route <span className="ml-1.5 font-normal text-stone">{stops.length} stops{nights > 0 && `, ${nightsText(nights)}`}</span></h3>
-        <button type="button" onClick={play} disabled={!done} className="flex min-h-[44px] items-center gap-1.5 text-[14px] text-gold-dark underline-offset-4 transition-opacity duration-300 hover:underline disabled:opacity-0 motion-reduce:hidden">
-          <RotateCcw aria-hidden strokeWidth={1.5} className="size-4" />Play again
-        </button>
       </div>
 
       {/* wide screens: a winding trail, names above the high stops and below the low ones */}

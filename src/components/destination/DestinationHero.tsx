@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-// Destination hero: full-bleed photo under an even dark overlay, the name in the handwriting font (the page's h1)
+// Destination hero: full-bleed photo under an even dark overlay, the name in the handwriting font (the page’s h1)
 // and a short italic description, both centred on the photo (like the country pages). The photo and the section menu under it fit the first screen.
 export default function DestinationHero({
   image,

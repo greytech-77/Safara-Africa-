@@ -12,6 +12,7 @@ import { DayPlan } from "@/components/itinerary/TierAndDays";
 import { BookingSidebar, MobileBookingBar, PdfBand } from "@/components/itinerary/Booking";
 import SectionNav, { type SectionLink } from "@/components/detail/SectionNav";
 import { ItineraryHero, Highlights, PriceAndInclusions, JournalLinks, Reviews, SimilarItineraries } from "@/components/itinerary/Sections";
+import { ratingFor } from "@/content/trip-ratings";
 
 const SECTIONS: SectionLink[] = [
   { id: "overview", label: "Overview" },
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Journal articles to link: the itinerary's own list, else articles that feature this tour or share its theme.
+// Journal articles to link: the itinerary’s own list, else articles that feature this tour or share its theme.
 function guidesFor(it: Itinerary): Post[] {
   if (it.journalSlugs?.length) return it.journalSlugs.map(getPost).filter((p): p is Post => !!p);
   const theme: Record<string, string[]> = {
@@ -63,12 +64,13 @@ export default async function ItineraryPage({ params }: Props) {
   if (!it) notFound();
   const tiers = tiersOf(it);
   const defaultTier = tiers.find((t) => priceFor(it, t, 2) !== null) ?? tiers[0] ?? "midrange";
-  const similar = it.relatedSlugs.map(getItinerary).filter((x): x is Itinerary => !!x).slice(0, 2);
+  const similar = it.relatedSlugs.map(getItinerary).filter((x): x is Itinerary => !!x).slice(0, 3);
   const guides = guidesFor(it);
   const url = `/tours/${it.slug}`;
   const title = fullTitle(it);
 
   const prices = it.rates.flatMap((r) => Object.values(r.perPerson));
+  const rated = ratingFor(it.slug); // real guest reviews only; no markup without them
   const jsonLd = ld(
     {
       "@type": "TouristTrip",
@@ -94,6 +96,7 @@ export default async function ItineraryPage({ params }: Props) {
       ...(prices.length
         ? { offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), availability: "https://schema.org/InStock", url: abs(url) } }
         : {}),
+      ...(rated ? { aggregateRating: { "@type": "AggregateRating", ratingValue: rated.rating, reviewCount: rated.reviewCount, bestRating: 5, worstRating: 1 } } : {}),
       provider: publisher,
     },
     breadcrumbs([{ name: "Home", path: "/" }, { name: "Itineraries", path: "/tours" }, { name: title, path: url }]),

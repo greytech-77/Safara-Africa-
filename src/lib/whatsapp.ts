@@ -11,4 +11,4 @@ export const waLink = (message?: string): string | null =>
   WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ""}` : null;
 
 export const waAboutPage = (pageTitle: string) =>
-  waLink(`Hello Safara Africa, I'm reading "${pageTitle}" on your website and would like help planning a trip.`);
+  waLink(`Hello Safara Africa, I’m reading "${pageTitle}" on your website and would like help planning a trip.`);

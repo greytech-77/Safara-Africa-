@@ -32,12 +32,12 @@ export type LodgeDetails = {
 const ACC = (f: string) => `/images/accomodations/${f}`;
 const LOD = (f: string) => `/images/lodges/${f}`;
 
-// Hero headlines for the lodge pages: [script line, serif line], 2-3 words each, drawn only from the lodge's own description.
+// Hero headlines for the lodge pages: [script line, serif line], 2-3 words each, drawn only from the lodge’s own description.
 export const heroLines: Record<string, [string, string]> = {
   "tarangire-treetops": ["Sleep among", "the baobabs"],
   "four-seasons-safari-lodge-serengeti": ["Raised above", "the waterhole"],
   "andbeyond-ngorongoro-crater-lodge": ["On the rim", "of the crater"],
-  "angama-mara": ["High above", "the Mara"],
+  "angama-mara": ["High above", "Maasai Mara"],
   "tortilis-camp": ["In view of", "Kilimanjaro"],
   "gibbs-farm": ["A working", "coffee farm"],
   "giraffe-manor": ["Breakfast with", "the giraffes"],
@@ -55,7 +55,7 @@ export const heroLines: Record<string, [string, string]> = {
 export const lodgeDetails: Record<string, LodgeDetails> = {
   "gibbs-farm": {
     featured: true,
-    tagline: "A working farm in the highlands, minutes from the Ngorongoro Crater.",
+    tagline: "A working farm in the highlands, minutes from Ngorongoro Crater.",
     style: "Farm lodge, cottages",
     bestFor: "Couples, families, food lovers",
     pairsWith: "Ngorongoro Crater",
@@ -63,7 +63,7 @@ export const lodgeDetails: Record<string, LodgeDetails> = {
     aboutHeadingItalic: "a world of its own",
     // gallery, rooms, day, goodToKnow.children/wifi/accessibility and ourTip: ask the lodge, then add them (see the type above)
     location: {
-      text: "Near Karatu in the green highlands, on the edge of the forest that leads up to the Ngorongoro Crater rim: a calm base between Tarangire, the crater and the Serengeti.",
+      text: "Near Karatu in the green highlands, on the edge of the forest that leads up to the Ngorongoro Crater rim: a calm base between Tarangire, the crater and Serengeti.",
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Gibb%27s+Farm+Karatu+Tanzania",
       distances: [],
     },

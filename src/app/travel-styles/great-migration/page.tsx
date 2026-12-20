@@ -46,7 +46,7 @@ export default function GreatMigrationPage() {
       {/* 1. HERO (shared StyleHero: centred, low, two-line title) */}
       <StyleHero
         image={"/images/hero/serengeti-wildebeest-herd.jpg"}
-        alt="A large wildebeest herd resting and grazing on the green plains of the Serengeti"
+        alt="A large wildebeest herd resting and grazing on the green plains of Serengeti"
         position="object-[30%_center]"
         title="Great Migration"
         italic="safaris"
@@ -58,14 +58,14 @@ export default function GreatMigrationPage() {
       {/* INTRODUCTION (shared StyleIntro) */}
       <StyleIntro
         script="The greatest show on earth"
-        line="The herds move all year. We match your month to the right part of the Serengeti."
+        line="The herds move all year. We match your month to the right part of Serengeti."
         text="January to March is calving on the southern plains. July to October is the time for river crossings in the north. Tell us when you can travel."
       />
 
       {/* TRIPS, straight after the introduction */}
       <TripsBand center title="Migration trips" italic="and prices" cards={tripsForStyle(SLUG)} tone="linen" />
 
-      {/* 3. FOLLOW THE HERDS (dark band, the page's signature) */}
+      {/* 3. FOLLOW THE HERDS (dark band, the page’s signature) */}
       {months.length === 12 && (
         <section aria-labelledby="follow-title" className="bg-[#2B2620] px-[6%] py-[40px] lg:py-[56px]">
           <div className={inner}>
@@ -113,7 +113,7 @@ export default function GreatMigrationPage() {
 
       {/* review: hidden until a real one exists */}
       {review && (
-        <section aria-label="A traveller's review" className={`border-y border-line bg-linen ${pad} text-center`}>
+        <section aria-label="A traveller’s review" className={`border-y border-line bg-linen ${pad} text-center`}>
           <blockquote className="mx-auto max-w-[860px] font-serif text-[34px] font-medium italic leading-[1.3] text-ebony">“{review.quote}”</blockquote>
           <p className={`mt-6 text-[14px] uppercase tracking-[0.14em] ${accent}`}>{review.name} · {review.trip}</p>
         </section>

@@ -1,5 +1,5 @@
 // Delivers every form on the site (contact, trip request, journal, PDF, newsletter). Server only.
-// Two channels, used together when both are set in .env.local or your host's settings:
+// Two channels, used together when both are set in .env.local or your host’s settings:
 //   RESEND_API_KEY       emails the team, and sends the visitor a confirmation
 //   LEADS_WEBHOOK_URL    adds a row to your enquiry sheet (docs/enquiry-sheet.gs) or any CRM webhook
 // A form only says "thank you" when at least one channel accepted the enquiry.

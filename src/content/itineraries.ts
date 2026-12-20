@@ -1,6 +1,8 @@
 // Itinerary pages (/tours/[slug]): typed model, the 3 fully-built itineraries, and an adapter that turns
 // every existing tour (src/content/data/tours.json) into the same model, so all tour pages share one design.
 import { tours, type Tour } from "./tours";
+import { ratingFor } from "./trip-ratings";
+import { TRIP_CARD_IMAGES } from "./trip-card-images";
 import { img } from "./site";
 import { lodges, lodgeImg } from "./lodges";
 import { destinations } from "./destinations";
@@ -70,7 +72,7 @@ export const stayFor = (name: string): Stay => {
 
 // Accommodation options for a place at a level. Real places only, never placeholders:
 //   1. lodges/camps listed for the area in src/content/accommodation-levels.ts (owner-editable)
-//   2. the tour's own camp for that night
+//   2. the tour’s own camp for that night
 //   3. other real camps the tours already use in the same area at the same level
 const areaOf = (place: string) => PLACES.findIndex(([re]) => re.test(place));
 const levelOf = (kind: string): Tier => (/luxury/i.test(kind) ? "luxury" : "midrange");
@@ -117,7 +119,7 @@ export function parseSeason(s?: string | null): number[] {
   return [...out];
 }
 const longMonths = (s?: string | null) =>
-  s ? s.replace(/Jan/g, "January").replace(/Feb/g, "February").replace(/Mar(?!ch)/g, "March").replace(/Apr/g, "April").replace(/Jun/g, "June").replace(/Jul/g, "July").replace(/Aug/g, "August").replace(/Sep/g, "September").replace(/Oct/g, "October").replace(/Nov/g, "November").replace(/Dec/g, "December").replace(/-/g, " - ") : "Year-round";
+  s ? s.replace(/Jan/g, "January").replace(/Feb/g, "February").replace(/Mar(?!ch)/g, "March").replace(/Apr/g, "April").replace(/Jun/g, "June").replace(/Jul/g, "July").replace(/Aug/g, "August").replace(/Sep/g, "September").replace(/Oct/g, "October").replace(/Nov/g, "November").replace(/Dec/g, "December").replace(/-/g, "–") : "Year-round";
 
 const CATEGORY: Record<string, Category> = { Safari: "Safari", "Safari & beach": "Safari & Beach", Trek: "Trekking", Beach: "Beach", "Day trip": "Day trip" };
 const tierOf = (style: string): Tier => (/luxury/i.test(style) ? "luxury" : "midrange");
@@ -186,14 +188,14 @@ function fromTour(t: Tour): Itinerary {
           : {},
       };
     }),
-    // the tour's own level has its real price; the other level is priced on request
+    // the tour’s own level has its real price; the other level is priced on request
     rates: ([{ season: "2026/27", tier, perPerson: t.price > 0 ? { 2: t.price } : {} }, ...(oneLevel ? [] : [{ season: "2026/27", tier: other, perPerson: {} }])] as Itinerary["rates"]).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier)),
     included: t.includes,
     excluded: isTz && !t.excludes.some((x) => /inbound/i.test(x)) ? [...t.excludes, INSURANCE] : t.excludes,
     faqs: [
       { q: "Is this itinerary private?", a: t.includes.some((x) => /shared game drives/i.test(x)) ? "Your trip runs on your own dates. Game drives are shared with other guests at each camp; ask us for a private vehicle if you prefer one." : "Yes. You have your own vehicle and guide, and we can change any day, camp or the order of the stops to suit you." },
       { q: "When is the best time for this trip?", a: t.bestTime ?? `The best months are ${longMonths(t.season)}. Ask us about other dates.` },
-      ...(isTz ? [{ q: "Do I need travel insurance?", a: "Since 1 October 2026 every foreign visitor to mainland Tanzania must buy the government's inbound travel insurance policy. We also recommend full travel insurance of your own." }] : []),
+      ...(isTz ? [{ q: "Do I need travel insurance?", a: "Since 1 October 2026 every foreign visitor to mainland Tanzania must buy the government’s inbound travel insurance policy. We also recommend full travel insurance of your own." }] : []),
       { q: "Can you cater for dietary needs?", a: "Yes. Tell us when you enquire and we will let every lodge and camp know in advance." },
     ],
     // the closest trips: same kind of trip and theme first, then the same country, then the nearest length
@@ -206,7 +208,7 @@ function fromTour(t: Tour): Itinerary {
   };
 }
 
-// The three brief itineraries: Mid-range and Luxury only, with real accommodation matched by each day's location.
+// The three brief itineraries: Mid-range and Luxury only, with real accommodation matched by each day’s location.
 const withRealStays = (it: Itinerary): Itinerary => ({
   ...it,
   dayPlan: it.dayPlan.map((d) => ({
@@ -220,13 +222,42 @@ const withRealStays = (it: Itinerary): Itinerary => ({
 export const itineraries: Itinerary[] = [...newItineraries.map(withRealStays), ...tours.map(fromTour)];
 export const getItinerary = (slug: string) => itineraries.find((i) => i.slug === slug);
 
-// Card data for /tours and "Similar journeys".
-export type ItineraryCard = { slug: string; title: string; days: number; category: Category; country: string; image: string; from: number | null; months: number[]; route: string[]; style: string; flyIn?: boolean };
+// The best season as one short range for the trip card ("Jun – Oct"): the longest run of good months
+// (so "Jun-Oct, Dec-Feb" shows Jun – Oct), "Year-round" when every month is good, "" when unknown.
+const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export function shortSeason(months: number[]): string {
+  const set = new Set(months.filter((m) => m >= 1 && m <= 12));
+  if (!set.size) return "";
+  if (set.size === 12) return "Year-round";
+  const next = (m: number, k = 1) => ((m - 1 + k) % 12) + 1;
+  let start = 0, len = 0;
+  for (const m of set) {
+    if (set.has(next(m, 11))) continue; // the month before is good too, so no run starts here
+    let n = 1;
+    while (set.has(next(m, n))) n++;
+    if (n > len) [start, len] = [m, n];
+  }
+  const a = SHORT_MONTHS[start - 1], b = SHORT_MONTHS[next(start, len - 1) - 1];
+  return len === 1 ? a : `${a} – ${b}`;
+}
+
+// Card data for /tours, the trip carousels and "Similar journeys".
+//   bestMonths  short best-season range for the card footer ("" hides it)
+//   luxury      luxury-only trips: the card shows a quiet "Private luxury" label
+//   rating, reviewCount  from real guest reviews only (trip-ratings.ts); absent = no star row
+export type ItineraryCard = { slug: string; title: string; days: number; category: Category; country: string; image: string; from: number | null; months: number[]; route: string[]; style: string; flyIn?: boolean; bestMonths: string; luxury: boolean; rating?: number; reviewCount?: number; imagePosition?: string };
 export const toItineraryCard = (it: Itinerary): ItineraryCard => ({
   slug: it.slug, title: it.titleAccent ? `${it.title} ${it.titleAccent}` : it.title, days: it.days, category: it.category, country: it.country,
-  image: it.heroImages[0]?.src ?? "", from: fromPrice(it), months: it.months, route: it.route.map((r) => r.place),
-  // the tour's own style label (Private luxury, Luxury, Mid-range, Affordable); new itineraries show their levels
+  image: TRIP_CARD_IMAGES[it.slug]?.src ?? it.heroImages[0]?.src ?? "", imagePosition: TRIP_CARD_IMAGES[it.slug]?.position, from: fromPrice(it), months: it.months, route: it.route.map((r) => r.place),
+  // the tour’s own style label (Private luxury, Luxury, Mid-range, Affordable); new itineraries show their levels
   style: tours.find((t) => t.slug === it.slug)?.style ?? tiersOf(it).map((t) => TIER_LABEL[t]).join(" · "),
   // trips that link the parks by light aircraft (they were on the old fly-in safaris page) carry a "Fly-in option" tag
   flyIn: !!tours.find((t) => t.slug === it.slug)?.tags.includes("Fly-in Safari"),
+  bestMonths: shortSeason(it.months),
+  luxury: isLuxury(it),
+  ...ratingFor(it.slug),
 });
+function isLuxury(it: Itinerary) {
+  const t = tours.find((x) => x.slug === it.slug);
+  return t ? /luxury/i.test(t.style) : tiersOf(it).every((x) => x === "luxury");
+}

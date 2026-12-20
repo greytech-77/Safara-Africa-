@@ -239,7 +239,7 @@ export default function CountryPage({ d }: { d: Place }) {
         <p className="mx-auto mt-5 max-w-[560px] text-[17px] leading-[1.7] text-white/90">{c.ctaLine ?? "Tell us your dates and what you would love to see. We reply within one working day."}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link href={`/contact?destination=${d.slug}`} className="btn-light">Plan your journey</Link>
-          {waLink() && <a href={waLink(`Hello ${site.shortName}, I'd like help planning a trip to ${name}.`)!} target="_blank" rel="noopener noreferrer" className="btn border border-linen text-linen hover:bg-linen hover:text-ink">WhatsApp us</a>}
+          {waLink() && <a href={waLink(`Hello ${site.shortName}, I’d like help planning a trip to ${name}.`)!} target="_blank" rel="noopener noreferrer" className="btn border border-linen text-linen hover:bg-linen hover:text-ink">WhatsApp us</a>}
         </div>
       </section>
     </>

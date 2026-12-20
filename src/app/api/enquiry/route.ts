@@ -30,7 +30,7 @@ export async function POST(req: Request) {
   if (!data.name) errors.name = "Please enter your name.";
   if (!EMAIL.test(data.email)) errors.email = "Please enter a valid email address.";
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 400 });
-  // drop any value that is not one of the form's own choices
+  // drop any value that is not one of the form’s own choices
   for (const [key, rule] of Object.entries(ALLOWED)) {
     if (data[key] && !(Array.isArray(rule) ? rule.includes(data[key]) : rule.test(data[key]))) data[key] = "";
   }

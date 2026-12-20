@@ -4,7 +4,7 @@ import LodgeHero from "@/components/lodge/LodgeHero";
 import SectionTabs, { type SectionTab } from "@/components/lodge/SectionTabs";
 import LodgeIntro from "@/components/lodge/LodgeIntro";
 import LodgeGallery from "@/components/lodge/LodgeGallery";
-import TripCardWide from "@/components/lodge/TripCardWide";
+import ItineraryCardView from "@/components/itinerary/ItineraryCardView";
 import AvailabilityBanner from "@/components/lodge/AvailabilityBanner";
 import { tripsForTours } from "@/content/trip-cards";
 import { lodges, getLodge, isHeldLodge, lodgePhotos } from "@/content/lodges";
@@ -73,8 +73,9 @@ export default async function LodgePage({ params }: { params: Promise<{ slug: st
             <h2 id="trips-title" className="text-center font-serif text-[34px] font-medium leading-[1.15] text-ink md:text-[40px]">
               Trips that <em className="italic text-gold-dark">stay here</em>
             </h2>
-            <ul className="mt-12 space-y-8">
-              {trips.map((c) => <li key={c.slug}><TripCardWide c={c} /></li>)}
+            {/* columns as on /tours; one or two trips sit centred under the heading */}
+            <ul className="mx-auto mt-12 flex max-w-[1040px] flex-wrap justify-center gap-6">
+              {trips.map((c) => <li key={c.slug} className="flex w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)]"><ItineraryCardView c={c} /></li>)}
             </ul>
           </div>
         </section>

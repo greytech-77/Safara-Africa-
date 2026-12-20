@@ -127,7 +127,7 @@ export default function FamilyPage() {
 
       {/* 7. PARENT REVIEW (hidden until a real one exists) */}
       {review && (
-        <section aria-label="A parent's review" className={`border-t border-line ${pad} text-center`}>
+        <section aria-label="A parent’s review" className={`border-t border-line ${pad} text-center`}>
           <blockquote className="mx-auto max-w-[820px] font-serif text-[32px] italic leading-[1.35] text-ink">“{review.quote}”</blockquote>
           <p className="mt-6 text-[14px] uppercase tracking-[0.14em] text-gold-dark">{review.name} · {review.trip}</p>
         </section>

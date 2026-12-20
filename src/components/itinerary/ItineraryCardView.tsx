@@ -1,53 +1,106 @@
+import { useId } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ItineraryCard } from "@/content/itineraries";
 
-// The one itinerary card used everywhere: /tours, the home grid and carousels, destination, country, lodge and
-// travel-style pages, and "Similar journeys" on a trip page. No data imports, so client components can use it.
-// Same look as the lodge-page card (TripCardWide): sand border, photo beside the details, everything centred.
-// It sizes itself by its own width (a container query), not the screen: photo left and details right once the card
-// is at least 30rem wide (two in a row on laptops), photo on top when narrower (phones, tight carousels).
-//   notes        small chips under the route (Similar journeys uses them for "what is different from this trip")
-//   homeCountry  the country left unsaid in the label line; any other country is named
+// The one trip card used everywhere: /tours, the trip carousels and grids (home, destination, country,
+// travel-style and journal pages), the lodge pages, articles and "Similar journeys" on a trip page.
+// No data imports, so client components can use it. Styles live in globals.css (.trip-card).
+// data-motion-skip: the site motion (Motion.tsx) moves a card as one piece, never the parts inside it.
+//   photo   4:3, the number of days on a dark scrim; "Private luxury" top right on luxury-only trips
+//   body    star rating (real reviews only), title (without its "7-Day" prefix) and the stops in order, between small gold dots
+//   footer  a ticket stub: best months on the left, price from on the right
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
+
+// arrival and departure cities, and towns slept in on the way (Karatu for the crater, Moshi for Kilimanjaro):
+// the stops start at the first park
+const GATEWAYS = new Set(["Arusha", "Nairobi", "Kigali", "Entebbe", "Karatu", "Moshi", "Dar es Salaam"]);
+
+// "7-Day Northern Circuit Classic" -> "Northern Circuit Classic"; "Kilimanjaro: Machame Route, 7 Days" -> "Kilimanjaro: Machame Route"
+export const displayTitle = (t: string) => t.replace(/^\d+-Day\s+/i, "").replace(/,\s*\d+\s+Days?$/i, "").trim();
+
+// Star row: five stars (rounded to the nearest half), the score and the number of reviews.
+// Only for trips with real guest reviews (content/trip-ratings.ts); the card shows nothing otherwise.
+const STAR = "M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z";
+function Star({ fill }: { fill: 0 | 0.5 | 1 }) {
+  // 1.6px outline at 15px = 2.56 units in the 24-unit box
+  const outline = <svg viewBox="0 0 24 24" aria-hidden className="trip-card__star"><path d={STAR} fill="none" stroke="currentColor" strokeWidth="2.56" strokeLinejoin="round" /></svg>;
+  const solid = <svg viewBox="0 0 24 24" aria-hidden className="trip-card__star"><path d={STAR} fill="currentColor" stroke="currentColor" strokeWidth="2.56" strokeLinejoin="round" /></svg>;
+  if (fill === 1) return solid;
+  if (fill === 0) return outline;
+  return <span className="trip-card__half">{outline}<span className="trip-card__half-fill">{solid}</span></span>;
+}
+function Rating({ rating, count }: { rating: number; count: number }) {
+  const r = Math.round(rating * 2) / 2;
+  return (
+    <span className="trip-card__rating">
+      <span role="img" aria-label={`Rated ${rating.toFixed(1)} out of 5`} className="trip-card__stars">
+        {[1, 2, 3, 4, 5].map((i) => <Star key={i} fill={r >= i ? 1 : r >= i - 0.5 ? 0.5 : 0} />)}
+      </span>
+      <span className="trip-card__score">{rating.toFixed(1)}</span>
+      <span className="trip-card__count">· {count} {count === 1 ? "review" : "reviews"}</span>
+    </span>
+  );
+}
 
 export default function ItineraryCardView({
   c,
-  notes = [],
-  homeCountry = "Tanzania",
-  sizes = "(min-width:1280px) 310px, (min-width:1024px) 25vw, 92vw",
+  sizes = "(min-width:1024px) 340px, (min-width:640px) 46vw, 90vw",
 }: {
   c: ItineraryCard;
-  notes?: string[];
-  homeCountry?: string;
   sizes?: string;
 }) {
-  const route = c.route.filter((r, i, a) => a.indexOf(r) === i);
-  const label = [c.style || c.category, c.country !== homeCountry ? c.country : ""].filter(Boolean).join(" · ");
+  const id = useId();
+  const title = displayTitle(c.title);
+  const stops = c.route.filter((r, i, a) => a.indexOf(r) === i && !GATEWAYS.has(r));
   return (
-    <Link
-      href={`/tours/${c.slug}`}
-      className="@container block h-full border border-sand bg-white text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-espresso"
-    >
-      <span className="grid h-full @[30rem]:grid-cols-2">
-        <span className="relative block aspect-[3/2] overflow-hidden bg-tint @[30rem]:aspect-auto @[30rem]:min-h-[300px]">
-          <Image src={c.image} alt="" fill sizes={sizes} quality={85} className="object-cover" />
-          {c.flyIn && <span className="absolute left-0 top-0 bg-white/95 px-3.5 py-2 text-[11px] uppercase tracking-[0.16em] text-ink">Fly-in option</span>}
+    <Link href={`/tours/${c.slug}`} aria-labelledby={`${id}-t`} aria-describedby={`${stops.length ? `${id}-s ` : ""}${id}-f`} className="trip-card" data-motion-skip>
+      <span className="trip-card__photo">
+        <Image src={c.image} alt="" fill sizes={sizes} quality={85} className="trip-card__img" style={c.imagePosition ? { objectPosition: c.imagePosition } : undefined} />
+        <span aria-hidden className="trip-card__scrim" />
+        <span className="trip-card__days">
+          <span className="trip-card__num">{c.days}</span>
+          <span className="trip-card__unit">{c.days === 1 ? "Day" : "Days"}</span>
         </span>
-        <span className="flex flex-col items-center justify-center px-6 py-7 text-center @[30rem]:py-8">
-          {label && <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark">{label}</span>}
-          <span className="mt-3 line-clamp-3 font-serif text-[24px] font-medium leading-[1.12] @[36rem]:text-[26px]">{c.title}</span>
-          {route.length > 0 && <span className="mt-3 line-clamp-3 text-[14px] leading-[1.6] text-stone">{route.join(" · ")}</span>}
-          {notes.length > 0 && (
-            <span className="mt-3 flex flex-wrap justify-center gap-1.5">
-              {notes.map((n) => <span key={n} className="rounded-full bg-tint px-2.5 py-1 text-[12px] leading-none text-ink">{n}</span>)}
+        {c.luxury && <span className="trip-card__tag">Private luxury</span>}
+        {/* appears on hover (and keyboard focus); decorative, the link already names the trip */}
+        <span aria-hidden className="trip-card__view">View</span>
+      </span>
+
+      <span className="trip-card__body">
+        {c.rating !== undefined && (c.reviewCount ?? 0) > 0 && <Rating rating={c.rating} count={c.reviewCount!} />}
+        <span id={`${id}-t`} className="trip-card__title">{title}</span>
+        {stops.length > 0 && (
+          <span id={`${id}-s`} className="trip-card__stops">
+            <span className="trip-card__list">
+              {stops.map((s, i) => (
+                <span key={s} className="trip-card__stop">
+                  <span aria-hidden className="trip-card__dot" />
+                  {s}
+                  {i < stops.length - 1 && <span className="sr-only">,</span>}
+                </span>
+              ))}
             </span>
-          )}
-          <span aria-hidden className="mt-5 block h-px w-10 bg-gold-light" />
-          <span className="mt-4 text-[15px]">
-            {c.from !== null ? <>From <strong className="font-semibold">{usd(c.from)}</strong> per person</> : "Price on request"}
           </span>
-          <span className="mt-3 text-[12px] font-semibold uppercase tracking-[0.2em]">View</span>
+        )}
+      </span>
+
+      <span id={`${id}-f`} className="trip-card__foot">
+        {c.bestMonths ? (
+          <span className="trip-card__col">
+            <span className="trip-card__label">Best time</span>
+            <span className="trip-card__months">{c.bestMonths}</span>
+          </span>
+        ) : <span />}
+        <span className="trip-card__col trip-card__col--end">
+          {c.from !== null ? (
+            <>
+              <span className="trip-card__label">From</span>
+              <span className="trip-card__price">{usd(c.from)}<span className="trip-card__pp"> pp</span></span>
+            </>
+          ) : (
+            <span className="trip-card__months">Price on request</span>
+          )}
         </span>
       </span>
     </Link>

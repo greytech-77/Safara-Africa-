@@ -2,7 +2,7 @@ import { HABIBI } from "@/content/habibi";
 
 // The Habibi in Serengeti mark: the Arabic name in Amiri and the English name in Cormorant italic.
 // Used small (homepage banner, menus) and can be reused for social images and the brochure.
-// `light` for use on photos or dark bands. For the page's own <h1>, see HabibiHero.
+// `light` for use on photos or dark bands. For the page’s own <h1>, see HabibiHero.
 export default function HabibiMark({ light = false, className = "" }: { light?: boolean; className?: string }) {
   return (
     <span className={`inline-flex flex-col items-center leading-none ${className}`}>

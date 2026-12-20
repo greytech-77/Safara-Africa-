@@ -77,7 +77,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const hasSpecial = highlights.length > 0;
   const routesAsHighlights = !d.special?.length && !d.experiences?.length && !d.doThings?.length && !!d.options?.length;
 
-  // "When to go": the month picker for every place (hand-written for the Serengeti, built from the seasons elsewhere)
+  // "When to go": the month picker for every place (hand-written for Serengeti, built from the seasons elsewhere)
   const guide = monthGuideFor(d, highlights);
   const ratings = d.months?.length === 12 ? d.months : undefined;
   const hasWhen = !!(guide || d.dry || d.green || d.when?.length || ratings);
@@ -192,7 +192,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             {guide ? (
               <>
                 <MonthPicker months={guide} />
-                {/* the existing "when to go" text, kept under the picker (the Serengeti's month guide already covers it) */}
+                {/* the existing "when to go" text, kept under the picker (Serengeti’s month guide already covers it) */}
                 {!d.monthGuide && !!d.when?.length && (
                   <div className="mt-12 space-y-4 border-t border-linen/30 pt-8">
                     {d.when.map((w) => <p key={w} className="max-w-[820px] text-[17px] leading-[1.8] text-linen/90">{w}</p>)}
@@ -331,7 +331,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         <p className="mx-auto mt-5 max-w-[560px] text-[17px] leading-[1.7] text-white/90">{d.ctaLine ?? "Tell us your dates and we will plan it with you."}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link href={`/contact?destination=${d.slug}`} className="btn-light">Plan your journey</Link>
-          {waLink() && <a href={waLink(`Hello ${site.shortName}, I'd like help planning a trip to ${theName}.`)!} target="_blank" rel="noopener noreferrer" className="btn border border-linen text-linen hover:bg-linen hover:text-ink">WhatsApp us</a>}
+          {waLink() && <a href={waLink(`Hello ${site.shortName}, I’d like help planning a trip to ${theName}.`)!} target="_blank" rel="noopener noreferrer" className="btn border border-linen text-linen hover:bg-linen hover:text-ink">WhatsApp us</a>}
         </div>
       </section>
     </>

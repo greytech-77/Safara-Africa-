@@ -1,11 +1,11 @@
 // WHERE YOU STAY, BY LEVEL
 // The accommodation shown for each day of an itinerary when the visitor picks "Mid-range" or "Luxury".
-// One row per area. The first row whose `area` matches the day's location is used.
+// One row per area. The first row whose `area` matches the day’s location is used.
 //
 // For each level give one option or two (as a list: [option1, option2]). Each option is either:
 //   lodge: "<slug>"   -> a lodge from src/content/data/lodges.json (its name, photo and page are used), or
 //   name: "<text>"    -> a camp without its own page yet (optionally add image: "/images/..." and url: "/lodges/...").
-// Days show up to two real options per level: these first, then the tour's own camp, then other camps the tours use in the area.
+// Days show up to two real options per level: these first, then the tour’s own camp, then other camps the tours use in the area.
 //
 // TODO (owner): fill in your mid-range and luxury lists below.
 

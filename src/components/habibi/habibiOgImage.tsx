@@ -6,7 +6,7 @@ import { HABIBI } from "@/content/habibi";
 
 // Share image (1200×630) for Habibi in Serengeti, per language.
 // The image generator cannot join Arabic letters correctly, so the mark is drawn with the English name and the
-// tagline in the page's language is left out for Arabic. [PLACEHOLDER] Replace with a designed image that shows the
+// tagline in the page’s language is left out for Arabic. [PLACEHOLDER] Replace with a designed image that shows the
 // Arabic mark («حبيبي في سيرينغيتي») for each language (public/images/habibi/og-en.jpg and og-ar.jpg).
 export const ogSize = { width: 1200, height: 630 };
 

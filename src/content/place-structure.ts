@@ -1,7 +1,7 @@
 // Gives every place page the Serengeti structure (photo highlights and a 12-month guide), built from the
 // existing content in places.json. Hand-written extras in destination-extras.ts always win.
 //
-// Review when you can: the month texts below are general wording built from each place's dry/green
+// Review when you can: the month texts below are general wording built from each place’s dry/green
 // seasons, beach ratings or "Best months". Many photos are stand-ins (see IMAGES-NEEDED.md).
 import { img } from "./site";
 import type { Highlight, MonthGuide } from "./destination-extras";
@@ -52,7 +52,7 @@ const ORYX = L("wildlife/beisa-oryx.jpg", "A Beisa oryx in dry bush");
 const CHIMP_WALK = L("wildlife/chimpanzee-walking-kibale.jpg", "A chimpanzee walking in the forest");
 const CHIMP_FIG = L("wildlife/chimpanzee-fig-kibale.jpg", "A chimpanzee eating figs");
 
-// One photo per highlight, in the order of the place's list (special, things to do, or routes).
+// One photo per highlight, in the order of the place’s list (special, things to do, or routes).
 const PHOTOS: Record<string, Photo[]> = {
   ngorongoro: [
     L("accomodations/NGOROZEBRAA.jpg", "Zebra and wildebeest grazing on the crater floor below the crater wall"),
@@ -60,7 +60,7 @@ const PHOTOS: Record<string, Photo[]> = {
     L("accomodations/best-ngorongoro-crater-in-tanzania.jpg", "Travellers at a viewpoint on the crater rim"),
     L("accomodations/Ngorongoro-1001.jpg", "The green crater floor and lake seen from the rim"),
   ],
-  "maasai-mara": [CROSSING, L("wildlife/leopard-maasai-mara.jpg", "A leopard walking through the grass in the Maasai Mara"), BALLOON, VEHICLE_LION],
+  "maasai-mara": [CROSSING, L("wildlife/leopard-maasai-mara.jpg", "A leopard walking through the grass in Maasai Mara"), BALLOON, VEHICLE_LION],
   amboseli: [L("wildlife/elephants-tsavo-running.jpg", "A family of elephants on the move"), L("accomodations/kiliHD.jpeg", "Mount Kilimanjaro above an acacia tree"), VEHICLE_LION, GIRAFFES],
   "nairobi-national-park": [L("wildlife/black-rhino-lake-nakuru.jpg", "A black rhino grazing in green grass"), U("1635595358293-03620e36be48", "Zebras grazing with the Nairobi skyline behind"), L("lodges/giraffe-manor.jpg", "A giraffe looking in through a window at Giraffe Manor"), VEHICLE_LION],
   samburu: [ORYX, L("wildlife/elephant-tsavo-red.jpg", "An elephant dusted with red earth"), L("wildlife/leopard-cub-maasai-mara.jpg", "A young leopard lying in the grass"), U("1702498257321-6b5907efcda5", "A giraffe in golden evening light")],
@@ -168,7 +168,7 @@ export function monthGuideFor(d: Place, photos: Photo[]): MonthGuide[] | undefin
     };
     return d.months.map((r, i) => {
       const [season, where, text, p] = words[r] ?? words.Good;
-      // the best months show the place's own photo (its beach), the others highlight photos
+      // the best months show the place’s own photo (its beach), the others highlight photos
       const photo = p === 0 ? { image: img(d.image, 1200), imageAlt: `${d.name}: ${d.teaser}` } : pic(p);
       return { month: MONTH_NAMES[i], season, where, text, ...photo };
     });

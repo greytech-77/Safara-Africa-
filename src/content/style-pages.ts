@@ -42,7 +42,7 @@ const NAME: Record<StyleSlug, string> = {
 };
 // The contact form reads ?style= and pre-fills the travel style and destination.
 export const contactHref = (slug: StyleSlug) => `/contact?style=${slug}`;
-export const styleWhatsApp = (slug: StyleSlug) => waLink(`Hello Safara Africa, I'd like help planning ${NAME[slug]}.`);
+export const styleWhatsApp = (slug: StyleSlug) => waLink(`Hello Safara Africa, I’d like help planning ${NAME[slug]}.`);
 
 // What ?style= pre-fills on /contact (only values the enquiry API accepts)
 export const STYLE_PREFILL: Record<StyleSlug, { style?: string; destination?: string; trip: string }> = {

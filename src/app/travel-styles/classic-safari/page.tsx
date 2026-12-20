@@ -1,4 +1,4 @@
-// Classic Wildlife Safari: the Big 5 across Tarangire, the Serengeti and the Ngorongoro Crater (shared SimpleStylePage template).
+// Classic Wildlife Safari: the Big 5 across Tarangire, Serengeti and Ngorongoro Crater (shared SimpleStylePage template).
 import SimpleStylePage from "@/components/style/SimpleStylePage";
 import { styleMetadata } from "@/content/style-pages";
 
@@ -18,7 +18,7 @@ export default function ClassicSafariPage() {
       intro={{
         script: "Your first safari",
         line: "Three parks in a week, and the best chance of seeing the Big 5.",
-        text: "Elephants in Tarangire, the open plains of the Serengeti and a morning in the Ngorongoro Crater, with your own guide and vehicle the whole way.",
+        text: "Elephants in Tarangire, the open plains of Serengeti and a morning in Ngorongoro Crater, with your own guide and vehicle the whole way.",
       }}
       trips={{ title: "Classic safaris" }}
       points={{ title: "What makes it", italic: "a classic" }}

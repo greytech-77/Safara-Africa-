@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-// "Our story": a quiet founder's page. Four parts: the story with a signature, one wide photo, mission and vision,
+// "Our story": a quiet founder’s page. Four parts: the story with a signature, one wide photo, mission and vision,
 // and a gentle invitation to write. Text in [BRACKETS] is a placeholder for the owner to fill in.
-// Colours are this page's own (warmer than the rest of the site), kept here so they are easy to find.
+// Colours are this page’s own (warmer than the rest of the site), kept here so they are easy to find.
 export const metadata: Metadata = {
   title: { absolute: "Our Story | Safara Africa Expeditions" },
   description: "How Safara Africa Expeditions began in Arusha, and the mission and vision that guide every journey we plan.",
@@ -59,7 +59,7 @@ export default function AboutPage() {
             {story.map((p) => <p key={p}>{p}</p>)}
           </div>
           <div className="mt-14 flex flex-col items-center text-center">
-            {/* TODO: replace with the founder's photo, e.g. <Image src="/images/team/founder.jpg" alt="[Founder Name]" width={72} height={72} className="rounded-full object-cover" /> */}
+            {/* TODO: replace with the founder’s photo, e.g. <Image src="/images/team/founder.jpg" alt="[Founder Name]" width={72} height={72} className="rounded-full object-cover" /> */}
             <span aria-hidden className="block h-[72px] w-[72px] rounded-full" style={{ backgroundColor: C.placeholder }} />
             <p className="mt-4 font-serif text-[28px] italic leading-tight" style={{ color: C.heading }}>[Founder Name]</p>
             <p className="mt-1 text-[14px]" style={{ color: C.small }}>Founder, Safara Africa Expeditions</p>

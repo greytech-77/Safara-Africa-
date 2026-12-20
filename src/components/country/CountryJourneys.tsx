@@ -12,8 +12,8 @@ export default function CountryJourneys({ heading, journeys, allHref, allLabel }
   return (
     <div>
       <div className="mb-8">{heading}</div>
-      <ul className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-        {journeys.slice(0, SHOW).map((it) => <li key={it.card.slug} className="flex [&>a]:w-full"><ItineraryCardView c={it.card} /></li>)}
+      <ul className="mx-auto grid max-w-[1040px] gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {journeys.slice(0, SHOW).map((it) => <li key={it.card.slug} className="flex"><ItineraryCardView c={it.card} /></li>)}
       </ul>
       <div className="mt-8 flex justify-center lg:mt-10">
         <Link href={allHref} className="btn-secondary">{allLabel}</Link>

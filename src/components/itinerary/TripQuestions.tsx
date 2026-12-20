@@ -39,7 +39,7 @@ function Row({ id, Icon, title, on, toggle, children }: { id: string; Icon: Luci
   );
 }
 
-// A question of the visitor's own, sent to us with the trip it is about.
+// A question of the visitor’s own, sent to us with the trip it is about.
 function AskForm({ title }: { title: string }) {
   const { it, tier } = useItinerary();
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");

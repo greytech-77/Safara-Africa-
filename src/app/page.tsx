@@ -29,12 +29,12 @@ const pad = "px-[6%] py-[48px] lg:py-[64px]";
 const inner = "mx-auto w-full max-w-[1240px]";
 const body = "text-[17px] leading-[1.8] text-body";
 
-// The price in the "Budget" card comes from a real trip, so it can never disagree with that trip's page.
+// The price in the "Budget" card comes from a real trip, so it can never disagree with that trip’s page.
 const guide = getTour("northern-circuit-classic-7-days");
 
 // Find your inspiration: one photo and one line per travel style
 const moods: Mood[] = [
-  { pill: "Honeymoon", cta: "View honeymoon safaris", line: "Sundowners in the Serengeti, then barefoot days on Zanzibar.", image: img("1707410436272-1bcc71ecafb3", 1400), alt: "Hot-air balloons drifting over a river at sunrise", href: "/travel-styles/honeymoons" },
+  { pill: "Honeymoon", cta: "View honeymoon safaris", line: "Sundowners in Serengeti, then barefoot days on Zanzibar.", image: img("1707410436272-1bcc71ecafb3", 1400), alt: "Hot-air balloons drifting over a river at sunrise", href: "/travel-styles/honeymoons" },
   { pill: "Family", cta: "View family safaris", line: "Private guides and vehicles that move at your family’s pace.", image: img("1710077539513-6d0b9cf273e2", 1400), alt: "Open safari vehicle parked among green trees and long grass", href: "/travel-styles/family-safaris" },
   { pill: "Private luxury", cta: "View private luxury", line: "Exclusive camps, your own guide and complete privacy.", image: img("1782070584433-1f75fbe90aca", 1400), alt: "An elephant silhouetted against an orange sunset", href: "/travel-styles/private-luxury" },
   { pill: "Great Migration", cta: "View Great Migration", line: "In the right place for the calving and the river crossings.", image: img("1564101160531-4838e8a5f4e7", 1400), alt: "Wildebeest herds crossing a river", href: "/travel-styles/great-migration" },
@@ -67,7 +67,7 @@ export default function Home() {
       <HomeHero poster={HERO} />
 
       {/* TRIPS: what we sell comes first */}
-      <TripsBand grid title="Most curated" italic="safaris" cards={popularTrips(4)} more="View all safaris" />
+      <TripsBand grid title="Most curated" italic="safaris" cards={popularTrips(6)} more="View all safaris" />
 
       {/* 2. WHO WE ARE, in two sentences */}
       <section id="story" aria-labelledby="story-title" className={`bg-linen ${pad}`}>
@@ -80,7 +80,7 @@ export default function Home() {
           </div>
           <div className="relative pb-[120px] sm:pb-[100px]">
             <div className="relative h-[340px] w-[82%] overflow-hidden sm:h-[440px]">
-              <Image src={img("1787250230779-562abca4ddf5", 1200)} alt="A lone acacia tree on golden savanna" fill sizes="(min-width:1024px) 40vw, 82vw" className="object-cover" />
+              <Image src="/images/wildlife/lioness-in-acacia-tree.jpg" alt="A lioness resting in a lone acacia tree on the savanna" fill sizes="(min-width:1024px) 40vw, 82vw" className="object-cover" />
             </div>
             <div className="absolute bottom-0 right-0 h-[200px] w-[44%] overflow-hidden border-[10px] border-linen sm:h-[240px]">
               <Image src="/images/wildlife/leopard-maasai-mara.jpg" alt="A leopard resting in the grass" fill sizes="(min-width:1024px) 22vw, 44vw" className="object-cover" />
@@ -93,7 +93,8 @@ export default function Home() {
           Phones: the photo shrinks with the screen height and is left out on short phones, so the steps and button stay in view. */}
       <section aria-labelledby="tailor-title" className="grid bg-olive lg:min-h-[min(calc(100svh-101px),680px)] lg:grid-cols-2">
         <div className="relative h-[clamp(120px,calc(100svh-680px),260px)] max-lg:[@media(max-height:760px)]:hidden lg:h-auto">
-          <Image src={img("1710077539513-6d0b9cf273e2", 1600)} alt="Open safari vehicle parked among green trees and long grass" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          {/* the giraffe sits right of centre, under the sun: keep it in the crop at every width */}
+          <Image src="/images/hero/giraffe-sunset-planning.jpg" alt="A giraffe silhouetted against the setting sun above the trees" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[55%_60%]" />
         </div>
         <div className="flex flex-col justify-center px-[6%] py-8 lg:px-[8%] lg:py-[clamp(28px,6vh,64px)]">
           <SectionHeading id="tailor-title" title="How planning" italic="with us works" light />
@@ -126,7 +127,7 @@ export default function Home() {
         <div className={inner}>
           <div className="mb-8 grid gap-6 lg:mb-10 lg:grid-cols-2 lg:items-end">
             <SectionHeading id="dest-title" title="Explore" italic="our destinations" />
-            <p className={`${body} lg:max-w-[480px] lg:justify-self-end`}>From the Serengeti and the Maasai Mara to the gorilla forests and the Indian Ocean: where each place is at its best, and how they fit together in one trip.</p>
+            <p className={`${body} lg:max-w-[480px] lg:justify-self-end`}>From Serengeti and Maasai Mara to the gorilla forests and the Indian Ocean: where each place is at its best, and how they fit together in one trip.</p>
           </div>
           <DestinationTiles places={tiles} />
           <div className="mt-10 flex flex-col items-center gap-8 text-center">

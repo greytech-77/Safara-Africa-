@@ -28,7 +28,7 @@ const mealList = (m: Meal[]) => { const s = m.map((x) => MEAL[x]).join(", "); re
 
 type Day = Itinerary["dayPlan"][number];
 
-// One line under a day's title: what you do, else where you are when the title does not already say so.
+// One line under a day’s title: what you do, else where you are when the title does not already say so.
 function subline(d: Day) {
   if (d.bullets?.length) return d.bullets.join(" · ");
   return d.title.toLowerCase().includes(d.location.toLowerCase()) ? "" : d.location;

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/travel-styles" },
 };
 
-// What each style card shows, worked out from the trips on that style's page:
+// What each style card shows, worked out from the trips on that style’s page:
 //   length  the trip lengths ("7 days", or "8-12 days" when they differ)
 //   from    the lowest price of those trips; null when none has a price ("Price on request")
 function summary(slug: string) {
@@ -32,7 +32,7 @@ function summary(slug: string) {
 export default function TravelStylesPage() {
   return (
     <>
-      <PageHero image="1580145575237-75fec2a0320b" title="Ways to travel" intro="Every trip is private and built around you. Pick the style that sounds like your holiday, and we'll shape the rest." />
+      <PageHero image="1580145575237-75fec2a0320b" title="Ways to travel" intro="Every trip is private and built around you. Pick the style that sounds like your holiday, and we’ll shape the rest." />
 
       <section aria-label="Travel styles" className="bg-linen px-[6%] py-[48px] lg:py-[64px]">
         <ul className="mx-auto grid max-w-[1240px] gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">

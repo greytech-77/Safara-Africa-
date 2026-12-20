@@ -12,7 +12,7 @@ export default function GorillasAndPrimatesPage() {
         title: "Gorillas &",
         italic: "primates",
         image: "/images/hero/mountain-gorilla-close-up.jpg",
-        alt: "Close-up of a mountain gorilla's face looking out through green leaves",
+        alt: "Close-up of a mountain gorilla’s face looking out through green leaves",
         position: "object-[40%_35%]",
       }}
       intro={{

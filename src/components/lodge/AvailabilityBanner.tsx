@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { squareBtn } from "./TripCardWide";
+
+const squareBtn = "inline-flex items-center justify-center px-7 py-3.5 text-[13px] font-medium uppercase tracking-[0.2em] transition-colors duration-[250ms]";
 
 // Closing banner on a lodge page: full-width photo under a flat dark overlay, "Stay at <name> / on your safari",
 // one line and a button to the enquiry form with the lodge preselected.

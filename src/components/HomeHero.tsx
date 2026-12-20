@@ -20,7 +20,7 @@ export default function HomeHero({ poster }: { poster: string }) {
     if (reduced || saveData || slow) return;
     // wait until the page has finished loading, so the video never competes with the text and photos
     // Pick the copy by the pixels the screen really draws, not by its width. Both copies are 16:9, so on a tall
-    // phone the video is scaled to the hero's height: a 390x740 phone at 3x needs ~1500 video rows, and the
+    // phone the video is scaled to the hero’s height: a 390x740 phone at 3x needs ~1500 video rows, and the
     // 540p copy would be blown up 3-4x and look soft. Only small, low-density screens get the 540p copy.
     const start = () => {
       const r = hero.current?.getBoundingClientRect() ?? { width: innerWidth, height: innerHeight };
@@ -60,11 +60,11 @@ export default function HomeHero({ poster }: { poster: string }) {
       <div aria-hidden className="absolute inset-0 bg-black/40" />
 
       <div className="absolute inset-0 flex flex-col items-center justify-center px-5 pt-[49px] text-center lg:pt-[109px] [text-shadow:0_2px_14px_rgba(0,0,0,0.3)] [@media(max-height:560px)]:pt-0">
-        <h1 className="hero-in script text-balance text-[clamp(40px,11vw,92px)] leading-[1.05] sm:text-[clamp(46px,6.2vw,92px)] [@media(max-height:560px)]:text-[40px]">African Private Safaris</h1>
-        <p className="hero-in mt-5 max-w-[1100px] text-balance font-serif text-[clamp(22px,6.4vw,50px)] font-medium leading-[1.2] sm:text-[clamp(26px,3.5vw,50px)] [animation-delay:150ms] [@media(max-height:560px)]:mt-2 [@media(max-height:560px)]:text-[22px]">
+        <h1 data-motion-skip className="script text-balance text-[clamp(40px,11vw,92px)] leading-[1.05] sm:text-[clamp(46px,6.2vw,92px)] [@media(max-height:560px)]:text-[40px]">African Private Safaris</h1>
+        <p className="mt-5 max-w-[1100px] text-balance font-serif text-[clamp(22px,6.4vw,50px)] font-medium leading-[1.2] sm:text-[clamp(26px,3.5vw,50px)] [@media(max-height:560px)]:mt-2 [@media(max-height:560px)]:text-[22px]">
           Curated safaris to iconic destinations in the wilderness.
         </p>
-        <div className="hero-in mt-8 [@media(max-height:560px)]:mt-4 flex flex-wrap justify-center gap-3 [text-shadow:none] [animation-delay:250ms]">
+        <div className="mt-8 [@media(max-height:560px)]:mt-4 flex flex-wrap justify-center gap-3 [text-shadow:none]">
           <Link href="/contact" className="btn-light">Plan your journey</Link>
           <Link href="/tours" className="btn border border-white/80 text-white hover:bg-white hover:text-ink">See trips and prices</Link>
         </div>

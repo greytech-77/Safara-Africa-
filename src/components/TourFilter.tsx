@@ -58,8 +58,8 @@ export default function TourFilter({ cards }: { cards: ItineraryCard[] }) {
         {countries.length > 2 && <select aria-label="Country" className={sel} value={country} onChange={(e) => setCountry(e.target.value)}>{countries.map((c) => <option key={c}>{c}</option>)}</select>}
         <p className="text-sm text-stone" aria-live="polite">{list.length} {list.length === 1 ? "journey" : "journeys"}</p>
       </div>
-      <ul className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-        {list.map((c) => <li key={c.slug}><ItineraryCardView c={c} /></li>)}
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {list.map((c) => <li key={c.slug} className="flex"><ItineraryCardView c={c} /></li>)}
       </ul>
       {list.length === 0 && (
         <div className="py-20 text-center">

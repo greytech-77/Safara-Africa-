@@ -175,7 +175,7 @@ export default function EnquiryForm({ defaultDestination = "", trip = "", defaul
           <Choice label="Travel style" options={STYLES} value={style} onChange={setStyle} />
           <Choice label="Budget per person (excl. flights)" options={BUDGETS} value={budget} onChange={setBudget} />
           <Field id="enq-message" label="What would you love to see?">
-            <textarea id="enq-message" name="message" rows={5} placeholder="River crossings, a balloon over the Serengeti, slow days on Zanzibar…" className={`${input} border-[#E7E4DF] resize-y`} />
+            <textarea id="enq-message" name="message" rows={5} placeholder="River crossings, a balloon over Serengeti, slow days on Zanzibar…" className={`${input} border-[#E7E4DF] resize-y`} />
           </Field>
         </div>
       </fieldset>

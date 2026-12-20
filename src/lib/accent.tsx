@@ -1,6 +1,6 @@
-// Handwritten accent (.hand) on a name's distinctive word: the last word that isn't generic.
+// Handwritten accent (.hand) on a name’s distinctive word: the last word that isn’t generic.
 // Places: Arusha National Park -> "Arusha", Lake Manyara -> "Manyara".
-// Lodges: Tortilis Camp -> "Tortilis", Four Seasons Safari Lodge Serengeti -> "Serengeti", Gibb's Farm -> "Gibb's".
+// Lodges: Tortilis Camp -> "Tortilis", Four Seasons Safari Lodge Serengeti -> "Serengeti", Gibb’s Farm -> "Gibb’s".
 const GENERIC =
   /^(national|park|parks|lake|mount|mountain|mountains|crater|reserve|game|island|islands|forest|conservation|area|falls|marine|sanctuary|the|and|&|lodge|lodges|camp|camps|manor|farm|house|nest|gorge|safari|hotel|resort|tented|retreat)$/i;
 

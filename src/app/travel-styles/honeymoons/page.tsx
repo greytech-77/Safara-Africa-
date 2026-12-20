@@ -37,7 +37,7 @@ const moments = [
 // An example shape for a 12-day honeymoon.
 const chapters = [
   { days: "Days 1-2", title: "Arrive slowly", line: "Land, rest, and let the journey begin.", text: "Two quiet nights near Arusha after your flight: a garden lodge, a long lunch and no early alarm. Your guide meets you at the airport, and the safari starts when you are ready.", places: [{ name: "Arusha", href: "" }], image: A("Legendary-Lodge-Arusha-Sunrise.jpg"), alt: "Lodge cottages among flowering trees at sunrise near Arusha" },
-  { days: "Days 3-8", title: "Into the wild", line: "Crater rims, open plains and camps made for two.", text: "Your own guide and vehicle through Tarangire, the Ngorongoro Crater and the Serengeti, with game drives at your pace, a balloon flight at sunrise and dinners under the stars.", places: [{ name: "Tarangire", href: "/destinations/tarangire" }, { name: "Ngorongoro Crater", href: "/destinations/ngorongoro" }, { name: "Serengeti", href: "/destinations/serengeti" }], image: A("wildluxsunset.jpg"), alt: "Tents scattered across golden plains at sunset" },
+  { days: "Days 3-8", title: "Into the wild", line: "Crater rims, open plains and camps made for two.", text: "Your own guide and vehicle through Tarangire, Ngorongoro Crater and Serengeti, with game drives at your pace, a balloon flight at sunrise and dinners under the stars.", places: [{ name: "Tarangire", href: "/destinations/tarangire" }, { name: "Ngorongoro Crater", href: "/destinations/ngorongoro" }, { name: "Serengeti", href: "/destinations/serengeti" }], image: A("wildluxsunset.jpg"), alt: "Tents scattered across golden plains at sunset" },
   { days: "Days 9-12", title: "Barefoot on the coast", line: "From the plains to the Indian Ocean.", text: "A short flight to Zanzibar for Stone Town, white beaches and a dhow at sunset, with nothing else to do but rest.", places: [{ name: "Zanzibar", href: "/destinations/zanzibar" }], image: img("1621583628955-42fbc37bf424", 1200), alt: "Boats on turquoise water off a white beach on Zanzibar" },
 ];
 
@@ -52,7 +52,7 @@ export default function HoneymoonPage() {
         alt="A candlelit table and lanterns beside a pool at sunset"
         title="Honeymoon"
         italic="safaris"
-        line="Sundowners in the Serengeti, then barefoot days on Zanzibar."
+        line="Sundowners in Serengeti, then barefoot days on Zanzibar."
         primary={{ label: "Plan our honeymoon", href: contactHref(SLUG) }}
         secondary={{ label: "See honeymoon journeys", href: "#journeys" }}
       />
@@ -128,7 +128,7 @@ export default function HoneymoonPage() {
 
       {/* 9. COUPLE REVIEW (hidden until a real one exists) */}
       {review && (
-        <section aria-label="A couple's review" className={`${pad} text-center`}>
+        <section aria-label="A couple’s review" className={`${pad} text-center`}>
           <blockquote className="mx-auto max-w-[820px] font-serif text-[32px] italic leading-[1.35] text-ink">“{review.quote}”</blockquote>
           <p className="mt-6 text-[14px] uppercase tracking-[0.14em] text-gold-dark">{review.name} · {review.trip}</p>
         </section>

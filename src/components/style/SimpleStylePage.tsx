@@ -1,6 +1,6 @@
 // The template for the shorter travel-style pages (classic safari, safari & Zanzibar, gorillas & primates).
 // Same building blocks as the other style pages: StyleHero, StyleIntro, the trip cards (TripsBand), three short
-// points, then the enquiry call to action (ClosingCTA). Words and photos come from the page; the style's name,
+// points, then the enquiry call to action (ClosingCTA). Words and photos come from the page; the style’s name,
 // pitch and points come from src/content/styles.ts.
 import TripsBand from "@/components/TripsBand";
 import SectionHeading from "@/components/home/SectionHeading";

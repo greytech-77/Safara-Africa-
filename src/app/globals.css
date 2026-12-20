@@ -157,6 +157,15 @@ body {
   .cta__card--center .cta__title { margin-inline: auto; max-width: 20ch; }
   .cta__card--center .cta__text { margin-inline: auto; }
   .cta__card--center .cta__actions { justify-content: center; }
+  /* plain variant: no photo and no card, dark text and buttons on the page background */
+  .cta__card--plain { background: none; border-top: 1px solid var(--color-line); }
+  .cta__card--plain::before { display: none; }
+  .cta__card--plain .cta__body { color: var(--color-ink); }
+  .cta__card--plain .cta__text { color: var(--color-body); }
+  .cta__card--plain .cta__btn--primary { background: var(--color-espresso); color: #fff; }
+  .cta__card--plain .cta__btn--primary:hover { background: var(--color-espresso-dark); }
+  .cta__card--plain .cta__btn--ghost { color: var(--color-ink); border-color: var(--color-line-strong); }
+  .cta__card--plain .cta__btn--ghost:hover { border-color: var(--color-ink); background: none; }
   .cta__title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; max-width: 16ch; }
   .cta__text { margin-top: 16px; max-width: 46ch; font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, 0.85); }
   .cta__actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -343,3 +352,152 @@ html:lang(ar) {
 :lang(ar) :is(h1, h2, h3) { font-weight: 700; line-height: 1.35; }
 /* the second line of a two-line heading: regular Amiri, same colour as the first line (no handwritten script) */
 .script-line:lang(ar), h2 > .italic:lang(ar) { font-family: var(--font-serif); font-size: 1em; font-weight: 400; line-height: 1.35; }
+
+/* lining numerals on every serif number, so "11" never reads as a Roman "II" */
+:where(.font-serif, h1, h2, h3, h4) { font-variant-numeric: lining-nums; }
+
+/* ---------- trip card (components/itinerary/ItineraryCardView.tsx) ----------
+   One link: a 4:3 photo with the days on a scrim, the title and stops, then a ticket stub with best time and price.
+   The body grows (flex: 1) so the stubs line up across a row. The notches are page-coloured circles on the dashed
+   line; the card's overflow clips their outer halves so they read as cut-outs (--notch-bg if a section is not linen). */
+.trip-card {
+  display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; border-radius: 12px;
+  background: #fff; border: 1px solid #E6DDD0; color: #2B211A;
+}
+.trip-card__photo { position: relative; display: block; aspect-ratio: 4 / 3; flex-shrink: 0; overflow: hidden; background: var(--color-tint, #F3EEE7); }
+.trip-card__img { object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .6, .2, 1); }
+.trip-card__scrim { position: absolute; inset: auto 0 0 0; height: 55%; background: linear-gradient(to top, rgba(28, 20, 14, .62), rgba(28, 20, 14, 0)); }
+.trip-card__days { position: absolute; left: 20px; bottom: 14px; display: flex; align-items: baseline; gap: 6px; color: #fff; }
+.trip-card__num { font-family: var(--font-serif); font-size: 34px; line-height: 1; font-weight: 500; font-variant-numeric: lining-nums; }
+.trip-card__unit { font-family: var(--font-sans); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.trip-card__tag {
+  position: absolute; top: 12px; right: 12px; padding: 5px 9px; border-radius: 4px; background: rgba(28, 20, 14, .45); color: #fff;
+  font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.2;
+}
+.trip-card__body { display: block; flex: 1; padding: 20px 20px 18px; }
+/* star rating (real reviews only): 15px gold stars 2px apart, half stars as an outline with a filled star clipped to half */
+.trip-card__rating { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; font-size: 13px; line-height: 1.4; }
+.trip-card__stars { display: inline-flex; gap: 2px; color: #A8803F; }
+.trip-card__star { display: block; width: 15px; height: 15px; flex-shrink: 0; }
+.trip-card__half { position: relative; display: block; width: 15px; height: 15px; }
+.trip-card__half-fill { position: absolute; inset: 0 50% 0 0; overflow: hidden; }
+.trip-card__score { font-weight: 500; color: #2B211A; }
+.trip-card__count { color: #6B5D52; }
+.trip-card__title { display: block; font-family: var(--font-serif); font-size: 23px; font-weight: 500; line-height: 1.15; color: #2B211A; font-variant-numeric: lining-nums; }
+/* stops: each [dot + name] stays together; the list starts 24px left (the width of one dot and its margins) and the
+   wrapper clips it, so the dot that starts each line is hidden and no dot ever begins or ends a line */
+.trip-card__stops { display: block; margin-top: 4px; overflow: hidden; font-size: 13.5px; line-height: 1.5; color: #5C4F45; }
+.trip-card__list { display: flex; flex-wrap: wrap; margin-left: -24px; }
+.trip-card__stop { display: inline-flex; align-items: center; white-space: nowrap; }
+.trip-card__dot { width: 4px; height: 4px; margin: 0 10px; border-radius: 50%; background: #B79B72; flex-shrink: 0; }
+.trip-card__foot {
+  position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+  padding: 14px 20px 16px; border-top: 1.5px dashed #DCCFBD;
+}
+.trip-card__foot::before, .trip-card__foot::after {
+  content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--notch-bg, var(--color-linen)); border: 1px solid #E6DDD0;
+}
+.trip-card__foot::before { left: -11px; }
+.trip-card__foot::after { right: -11px; }
+/* both columns are as tall as label + price, so a "Price on request" stub is the same height and the dashed lines line up */
+.trip-card__col { display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; min-height: calc(10.5px * 1.3 + 3px + 26px); }
+.trip-card__col--end { align-items: flex-end; text-align: right; }
+.trip-card__label { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: #6B5D52; line-height: 1.3; }
+.trip-card__months { font-size: 14px; line-height: 1.4; color: #2B211A; white-space: nowrap; }
+.trip-card__price { font-family: var(--font-serif); font-size: 26px; line-height: 1; font-weight: 500; color: #2B211A; white-space: nowrap; font-variant-numeric: lining-nums; }
+.trip-card__pp { font-family: var(--font-sans); font-size: 12px; color: #6B5D52; }
+.trip-card:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+/* "View" on the photo: hidden until the card is hovered or focused; never on touch screens */
+.trip-card__view {
+  position: absolute; top: 50%; left: 50%; padding: 10px 26px; border-radius: 999px;
+  background: rgba(255, 255, 255, .94); color: #2B211A; font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  opacity: 0; transition: opacity .3s ease, translate .3s ease; translate: -50% calc(-50% + 6px); pointer-events: none;
+}
+.trip-card:focus-visible .trip-card__view { opacity: 1; translate: -50% -50%; }
+@media (hover: hover) { .trip-card:hover .trip-card__view { opacity: 1; translate: -50% -50%; } }
+@media (prefers-reduced-motion: reduce) { .trip-card__view { transition: none; } }
+/* desktop hover: the photo zooms slowly; nothing else moves (off for reduced motion and on touch screens) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .trip-card:hover .trip-card__img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .trip-card__img { transition: none; } }
+
+/* ---------- header dropdowns (components/MegaMenu.tsx, panel wrapper in Header.tsx) ----------
+   The box opens like a curtain with a slight settle (1.08: higher overshoots and clips the bottom border)
+   and closes faster. Links fade down one after another once it opens and hide at once when it closes.
+   data-instant: switching straight from one open menu to the other shows the new one fully, no replay. */
+.menu-box { clip-path: inset(0 0 100% 0); transition: clip-path .25s ease-in; }
+[data-open="true"] > .menu-box { clip-path: inset(0 0 0 0); transition: clip-path .5s cubic-bezier(.45, .05, .03, 1.08); }
+.menu-link {
+  opacity: 0; transform: translateY(-4px);
+  transition: color .2s, background-color .2s; /* closing: no opacity/transform transition, so links hide instantly */
+}
+[data-open="true"] .menu-link {
+  opacity: 1; transform: none;
+  transition: opacity .25s ease, transform .25s ease, color .2s, background-color .2s;
+  transition-delay: calc(.15s + var(--i, 0) * 30ms), calc(.15s + var(--i, 0) * 30ms), 0s, 0s;
+}
+[data-instant="true"], [data-instant="true"] .menu-box, [data-instant="true"] .menu-link { transition: none; }
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .menu-link, [data-open="true"] .menu-link { opacity: 1; transform: none; transition: color .2s, background-color .2s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-box, [data-open="true"] > .menu-box { transition: none; }
+}
+
+/* ---------- site motion (components/Motion.tsx) ----------
+   Only inside [data-motion="on"] (every page but Team, About and the Journal), and never with reduced motion.
+   Unlayered on purpose, so these states win over Tailwind utilities while an entrance runs; Motion.tsx removes the
+   classes when it ends. Each final state equals the element's normal look, so nothing jumps when they come off. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="on"] { --m-ease: cubic-bezier(.22, 1, .36, 1); }
+
+  /* hero photo (the full-width priority image at the top of a page: the only one next/image does not lazy-load) eases out of a slow zoom */
+  [data-motion="on"] img[data-nimg="fill"][sizes="100vw"]:not([loading="lazy"]) { animation: m-kenburns 10s var(--m-ease) both; }
+  /* hero heading and the line under it rise out of a soft blur; a label above it fades in first (not on an h1 marked data-motion-skip) */
+  [data-motion="on"] h1:not(.hero-in, [data-motion-skip]) { animation: m-title 1.2s var(--m-ease) .25s both; }
+  [data-motion="on"] h1:not(.hero-in, [data-motion-skip]) + p { animation: m-title 1.2s var(--m-ease) .45s both; }
+  [data-motion="on"] p:has(+ h1:not(.hero-in, [data-motion-skip])) { animation: m-fade .9s ease-out .1s both; }
+
+  @supports (animation-timeline: scroll()) {
+    /* scrolling: the hero photo drifts down at a quarter of the page's speed (parallax) */
+    [data-motion="on"] img[data-nimg="fill"][sizes="100vw"]:not([loading="lazy"]) {
+      animation: m-kenburns 10s var(--m-ease) both, m-drift linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 100vh;
+    }
+    /* the photo in the closing call-to-action card pans slowly as the card passes */
+    [data-motion="on"] .cta__photo { scale: 1.14; animation: m-pan linear both; animation-timeline: view(); }
+  }
+
+  /* moving between pages: the new page fades in (opacity only, so fixed and sticky elements are untouched) */
+  .m-page { animation: m-fade .5s ease-out both; }
+
+  /* scroll entrances: the start state, then .m-in */
+  .m-up { opacity: 0; transform: translateY(36px); transition: opacity .9s var(--m-ease), transform 1s var(--m-ease); }
+  .m-rise { clip-path: inset(0 0 100% 0); transform: translateY(.45em); transition: clip-path 1.1s var(--m-ease), transform 1.1s var(--m-ease); }
+  .m-wipe { clip-path: inset(0 100% 0 0); transition: clip-path .9s var(--m-ease); }
+  .m-soft { opacity: 0; filter: blur(6px); transform: translateY(14px); transition: opacity .9s ease-out, filter .9s ease-out, transform .9s var(--m-ease); }
+  .m-slide { opacity: 0; transform: translateX(-20px); transition: opacity .7s ease-out, transform .8s var(--m-ease); }
+  .m-pop { opacity: 0; transform: scale(.92); transition: opacity .6s ease-out, transform .7s var(--m-ease); }
+  .m-frame { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--m-ease); }
+  .m-frame-x { clip-path: inset(0 100% 0 0); }
+  .m-frame img { transform: scale(1.18); transition: transform 1.6s var(--m-ease); }
+
+  .m-in:is(.m-up, .m-soft, .m-slide, .m-pop) { opacity: 1; filter: none; transform: none; }
+  .m-in.m-rise { clip-path: inset(-.25em); transform: none; }
+  .m-in:is(.m-wipe, .m-frame) { clip-path: inset(0); }
+  .m-in.m-frame img { transform: none; }
+
+  /* small touches: arrows in links nudge forward on hover; buttons press in */
+  [data-motion="on"] a .lucide-arrow-right { transition: translate .35s var(--m-ease); }
+  [data-motion="on"] a:hover .lucide-arrow-right { translate: 4px 0; }
+  [data-motion="on"] :is(.btn, .btn-primary, .btn-secondary, .btn-light, .btn-navy, .btn-ghost, .btn-outline, .cta__btn):active { scale: .97; }
+}
+
+@keyframes m-kenburns { from { transform: scale(1.12); } to { transform: none; } }
+@keyframes m-drift { to { translate: 0 25vh; } }
+@keyframes m-pan { from { translate: 0 -6%; } to { translate: 0 6%; } }
+@keyframes m-title { from { opacity: 0; filter: blur(8px); transform: translateY(24px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }

@@ -78,7 +78,7 @@ export default async function CountryLodgesPage({ params }: { params: Promise<{ 
           <p className="mt-6 max-w-[560px] text-[17px] leading-[1.8] text-linen/90">Tell us when you are travelling, who is coming and what you would love to see in {country}. We suggest the camps that fit, and build them into your journey.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/contact" className="btn-light">Ask our team</Link>
-            {waLink() && <a href={waLink(`Hello Safara Africa, I'd like help choosing camps and lodges in ${country}.`)!} target="_blank" rel="noopener noreferrer" className="btn border border-white/80 text-white hover:bg-white hover:text-ink">WhatsApp us</a>}
+            {waLink() && <a href={waLink(`Hello Safara Africa, I’d like help choosing camps and lodges in ${country}.`)!} target="_blank" rel="noopener noreferrer" className="btn border border-white/80 text-white hover:bg-white hover:text-ink">WhatsApp us</a>}
           </div>
         </div>
       </section>

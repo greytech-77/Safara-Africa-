@@ -18,7 +18,7 @@ export type Itinerary = {
   country: string;
   days: number;
   nights: number;
-  bestMonths: string; // e.g. "July - October"
+  bestMonths: string; // e.g. "July–October" (en dash; Sections.tsx keeps a range on one line)
   months: number[]; // 1-12, for the month filter
   departures: string;
   heroImages: { src: string; alt: string }[];

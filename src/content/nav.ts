@@ -14,7 +14,7 @@ export type NavTile = NavLink & { image: string; note?: string; short?: string }
 
 const COUNTRY_NOTE: Record<string, string> = {
   tanzania: "Serengeti, Kilimanjaro and Zanzibar",
-  kenya: "The Maasai Mara, Amboseli and Samburu",
+  kenya: "Maasai Mara, Amboseli and Samburu",
   uganda: "Gorillas in Bwindi, chimpanzees in Kibale",
   rwanda: "Volcanoes gorillas, Nyungwe and Akagera",
 };
