@@ -92,7 +92,7 @@ export default function Home() {
       {/* 4. HOW IT WORKS (the one olive band). Fills one screen under the 101px header (at most 680px), growing only if the text needs it.
           Phones: the photo shrinks with the screen height and is left out on short phones, so the steps and button stay in view. */}
       <section aria-labelledby="tailor-title" className="grid bg-olive lg:min-h-[min(calc(100svh-101px),680px)] lg:grid-cols-2">
-        <div className="relative h-[clamp(120px,calc(100svh-680px),260px)] max-lg:[@media(max-height:760px)]:hidden lg:h-auto">
+        <div className="relative overflow-hidden h-[clamp(120px,calc(100svh-680px),260px)] max-lg:[@media(max-height:760px)]:hidden lg:h-auto">
           {/* the giraffe sits right of centre, under the sun: keep it in the crop at every width */}
           <Image src="/images/hero/giraffe-sunset-planning.jpg" alt="A giraffe silhouetted against the setting sun above the trees" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[55%_60%]" />
         </div>

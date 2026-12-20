@@ -41,7 +41,9 @@
 /* every section sits on the same warm white; two hairline sections in a row share one line */
 section.border-y + section.border-y { border-top-width: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+/* phones: the page never slides sideways, and no rubber-band bounce at the top or bottom. clip (not hidden) keeps position: sticky working */
+html { scroll-behavior: smooth; scroll-padding-top: 110px; overflow-x: clip; overscroll-behavior: none; }
+body { overflow-x: clip; overscroll-behavior: none; }
 /* standard (lining) numbers everywhere: Cormorant otherwise draws old-style figures that dip below the line */
 @layer base { *, *::before, *::after { font-variant-numeric: lining-nums; } }
 body {
@@ -360,8 +362,9 @@ html:lang(ar) {
    One link: a 4:3 photo with the days on a scrim, the title and stops, then a ticket stub with best time and price.
    The body grows (flex: 1) so the stubs line up across a row. The notches are page-coloured circles on the dashed
    line; the card's overflow clips their outer halves so they read as cut-outs (--notch-bg if a section is not linen). */
+/* position: relative keeps the hidden screen-reader commas inside the card: without it they escape a carousel and widen the page on phones */
 .trip-card {
-  display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; border-radius: 12px;
+  position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; border-radius: 12px;
   background: #fff; border: 1px solid #E6DDD0; color: #2B211A;
 }
 .trip-card__photo { position: relative; display: block; aspect-ratio: 4 / 3; flex-shrink: 0; overflow: hidden; background: var(--color-tint, #F3EEE7); }
@@ -481,7 +484,7 @@ html:lang(ar) {
   .m-soft { opacity: 0; filter: blur(6px); transform: translateY(14px); transition: opacity .9s ease-out, filter .9s ease-out, transform .9s var(--m-ease); }
   .m-slide { opacity: 0; transform: translateX(-20px); transition: opacity .7s ease-out, transform .8s var(--m-ease); }
   .m-pop { opacity: 0; transform: scale(.92); transition: opacity .6s ease-out, transform .7s var(--m-ease); }
-  .m-frame { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--m-ease); }
+  .m-frame { overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--m-ease); }
   .m-frame-x { clip-path: inset(0 100% 0 0); }
   .m-frame img { transform: scale(1.18); transition: transform 1.6s var(--m-ease); }
 
