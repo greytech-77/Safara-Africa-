@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
+import TripCardInView from "@/components/TripCardInView";
 import Script from "next/script";
 import { img, site } from "@/content/site";
 import { SITE_URL } from "@/lib/seo";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header nav={navData} />
         {/* 101px = the fixed header: every page starts under it, so no photo or title is hidden */}
         <main id="main" tabIndex={-1} className="pt-[101px] outline-none"><Motion>{children}</Motion></main>
+        <TripCardInView />
         <Footer />
         {/* Cookie-free visitor counts. Off until NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set. */}
         {plausible && <Script src="https://plausible.io/js/script.js" data-domain={plausible} strategy="afterInteractive" />}
