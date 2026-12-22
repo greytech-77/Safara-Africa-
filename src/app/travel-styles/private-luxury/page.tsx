@@ -1,4 +1,4 @@
-// Private luxury: the same light layout as the other travel-style pages (warm white, ink, espresso buttons).
+// Luxury Safaris: every safari with a luxury level, listed from the data. The same light layout as the other travel-style pages (warm white, ink, espresso buttons).
 import TripsBand from "@/components/TripsBand";
 import { STYLE_COMFORT, tripsForStyle } from "@/content/trip-cards";
 import Image from "next/image";
@@ -34,9 +34,9 @@ export default function PrivateLuxuryPage() {
         image={"/images/hero/elephants-sunset-silhouette.jpg"}
         alt="Two elephants and a calf silhouetted against an orange sunset sky"
         position="object-[center_55%]"
-        title="Private luxury"
+        title="Luxury"
         italic="safaris"
-        line="Exclusive camps, your own guide and complete privacy."
+        line="The finest camps and lodges in the best places, at every stop."
         primary={{ label: "Plan a luxury safari", href: contactHref(SLUG) }}
         secondary={{ label: "See luxury journeys", href: "#journeys" }}
       />
@@ -45,7 +45,7 @@ export default function PrivateLuxuryPage() {
       <StyleIntro
         script="Space, silence and time"
         line="True luxury in the wild is a journey shaped around you, every single day."
-        text="Exclusive camps, your own guide and vehicle, and flights instead of long roads. Tell us how you like to travel."
+        text="Every safari here has a luxury level. Each card shows the luxury price, or “on request”, and opens the trip with Luxury selected. Tell us how you like to travel."
       />
 
       {/* TRIPS, straight after the introduction */}

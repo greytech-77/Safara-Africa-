@@ -8,6 +8,7 @@ import { X, ChevronDown } from "lucide-react";
 import type { NavData, NavLink } from "@/content/nav";
 import { site } from "@/content/site";
 import { MENU_LINKS } from "@/content/menu-links";
+import { EXPERIENCE_CARDS } from "@/content/experiences";
 import { usePathname } from "next/navigation";
 import { telHref, waAboutPage, waLink } from "@/lib/whatsapp";
 import { track } from "@/lib/track";
@@ -31,26 +32,30 @@ export function MenuToggle({ open, onClick, ref }: { open: boolean; onClick: () 
   );
 }
 
-// sub: the links under an item; an entry with heading: true is a small group title (Safaris: By trip, By comfort, Travelling as)
+// sub: the links under an item; an entry with heading: true is a small group title
 type Sub = NavLink & { heading?: boolean };
 type Item = { label: string; href: string; active: (p: string) => boolean; sub?: Sub[] };
 
 export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; open: boolean; onClose: () => void; toggleRef: RefObject<HTMLButtonElement | null> }) {
   const pathname = usePathname() ?? "/";
   const panel = useRef<HTMLDivElement>(null);
-  const firstLink = useRef<HTMLAnchorElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
 
+  // Order: Safaris, Experiences, Destinations, Kilimanjaro, Zanzibar, Camps & lodges, About.
+  // Experiences appears once at least one experience page is live. "Plan your journey" is the button under the list.
+  const place = (label: string) => MENU_LINKS.find((l) => l.label === label);
   const items: Item[] = [
-    { label: "Home", href: "/", active: (p) => p === "/" },
-    { label: "Safaris", href: "/tours", active: (p) => p.startsWith("/tours") || p.startsWith("/travel-styles"), sub: [nav.styles.all, ...nav.styles.groups.flatMap((g) => [{ label: g.title, href: `#${g.title}`, heading: true }, ...g.links])] }, // the shared Safaris menu (src/content/safari-menu.ts)
+    // the shared Safaris menu (src/content/safari-menu.ts)
+    { label: "Safaris", href: "/tours", active: (p) => p.startsWith("/tours") || p.startsWith("/travel-styles"), sub: nav.safaris.links },
+    ...(EXPERIENCE_CARDS.length ? [{ label: "Experiences", href: "/experiences", active: (p: string) => p.startsWith("/experiences") }] : []),
     {
       label: "Destinations", href: "/destinations",
       active: (p) => p.startsWith("/destinations") && !MENU_LINKS.some((l) => l.href === p),
       sub: [{ label: "All destinations", href: "/destinations" }, ...nav.places],
     },
-    ...MENU_LINKS.map((l) => ({ ...l, active: (p: string) => p === l.href || p.startsWith(l.href + "/") })),
-    { label: "Plan your journey", href: "/contact", active: (p) => p === "/contact" },
+    ...["Kilimanjaro", "Zanzibar", "Camps & lodges"].map(place).filter((l) => !!l).map((l) => ({ ...l, active: (p: string) => p === l.href || p.startsWith(l.href + "/") })),
+    { label: "About", href: "/about", active: (p) => p === "/about" },
   ];
 
   // lock page scroll while open; put the page back where it was on close (unless we navigated away)
@@ -71,7 +76,7 @@ export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; op
   // first link gets focus; Esc closes; Tab stays inside the menu (plus the x button); widening to desktop closes
   useEffect(() => {
     if (!open) return;
-    const t = setTimeout(() => firstLink.current?.focus({ preventScroll: true }), 60);
+    const t = setTimeout(() => list.current?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true }), 60);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return onClose();
       if (e.key !== "Tab" || !panel.current) return;
@@ -116,13 +121,13 @@ export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; op
         </Link>
 
         <nav aria-label="Mobile" className="mt-10">
-          <ul className="flex flex-col items-center gap-[18px]">
-            {items.map((it, idx) => {
+          <ul ref={list} className="flex flex-col items-center gap-[18px]">
+            {items.map((it) => {
               const on = it.active(pathname);
               if (!it.sub)
                 return (
                   <li key={it.label} className="mm__item" style={step()}>
-                    <Link ref={idx === 0 ? firstLink : undefined} href={it.href} aria-current={on ? "page" : undefined} className={linkCls(on)}>{it.label}</Link>
+                    <Link href={it.href} aria-current={on ? "page" : undefined} className={linkCls(on)}>{it.label}</Link>
                   </li>
                 );
               const isOpen = expanded === it.label;
@@ -172,7 +177,7 @@ export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; op
   );
 }
 
-// Thin contact bar fixed to the bottom on small screens once the visitor scrolls past the hero.
+// Tablets (768-1023px) only; phones get PhoneTabBar. Thin contact bar fixed to the bottom once the visitor scrolls past the hero.
 // On journal articles it becomes "Enquire" (jumps to the enquiry box) + "WhatsApp" (pre-filled with the article title).
 export function StickyContactBar() {
   const pathname = usePathname();
@@ -213,7 +218,7 @@ export function StickyContactBar() {
     return (
       <div
         inert={!show}
-        className={`fixed inset-x-0 bottom-0 z-[900] flex gap-2.5 border-t border-[#E7E4DF] bg-linen px-4 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] transition-transform duration-300 lg:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
+        className={`fixed inset-x-0 bottom-0 z-[900] flex gap-2.5 border-t border-[#E7E4DF] bg-linen px-4 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] transition-transform duration-300 max-md:hidden lg:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
       >
         <a href="#enquire" className="flex min-h-[44px] flex-1 items-center justify-center rounded-[2px] bg-[#5C3F26] text-[14px] font-semibold text-linen">Enquire</a>
         {waAboutPage("") && <a
@@ -232,7 +237,7 @@ export function StickyContactBar() {
   return (
     <div
       inert={!visible}
-      className={`fixed inset-x-0 bottom-0 z-[900] flex items-center gap-3 border-t border-line bg-linen px-4 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] transition-transform duration-300 lg:hidden ${visible ? "translate-y-0" : "translate-y-full"}`}
+      className={`fixed inset-x-0 bottom-0 z-[900] flex items-center gap-3 border-t border-line bg-linen px-4 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] transition-transform duration-300 max-md:hidden lg:hidden ${visible ? "translate-y-0" : "translate-y-full"}`}
     >
       {telHref && <a href={telHref} className="min-w-0 flex-1 truncate text-[15px] font-medium text-ink">{site.phone}</a>}
       <Link href="/contact" className={`flex min-h-[44px] items-center justify-center rounded-[2px] bg-espresso px-4 text-[15px] text-linen ${telHref ? "shrink-0" : "flex-1"}`}>Plan your journey</Link>

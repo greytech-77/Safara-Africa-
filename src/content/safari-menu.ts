@@ -1,38 +1,16 @@
 // The "Safaris" menu, read by the desktop dropdown (Header/MegaMenu) and the mobile site menu, so both always show
-// the same items in the same order: "All safaris and prices", then three groups.
-// Each link goes to an existing page: a travel-style page where one fits, else /tours with that filter set.
+// the same items in the same order. Every link opens a travel-style page that lists its tours from the data
+// (tripsForStyle in trip-cards.ts), or /tours. The experiences are on the home page (its Experiences section).
 export type MenuLink = { label: string; href: string };
-export type MenuGroup = { title: string; links: MenuLink[] };
-export type SafariMenu = { all: MenuLink; groups: MenuGroup[] };
+export type Menu = { label: string; links: MenuLink[] };
 
-export const SAFARI_MENU: SafariMenu = {
-  all: { label: "All safaris and prices", href: "/tours" },
-  groups: [
-    {
-      title: "By trip",
-      links: [
-        { label: "Wildlife", href: "/travel-styles/classic-safari" },
-        { label: "Great Migration", href: "/travel-styles/great-migration" },
-        { label: "Safari & Beach", href: "/travel-styles/safari-and-zanzibar" },
-        { label: "Gorillas & Primates", href: "/travel-styles/gorillas-and-primates" },
-        { label: "Kilimanjaro & Treks", href: "/tours?type=treks" },
-        { label: "Beach", href: "/tours?type=beach" },
-      ],
-    },
-    {
-      title: "By comfort",
-      links: [
-        { label: "Mid-range", href: "/travel-styles/mid-range" },
-        { label: "Luxury", href: "/travel-styles/private-luxury" },
-      ],
-    },
-    {
-      title: "Travelling as",
-      links: [
-        { label: "Honeymoon & Couples", href: "/travel-styles/honeymoons" },
-        { label: "Family", href: "/travel-styles/family-safaris" },
-        { label: "Friends & Groups", href: "/travel-styles/friends-and-small-groups" },
-      ],
-    },
+export const SAFARIS_MENU: Menu = {
+  label: "Safaris",
+  links: [
+    { label: "Safari & Beach", href: "/travel-styles/safari-and-zanzibar" },
+    { label: "Honeymoon Safaris", href: "/travel-styles/honeymoons" },
+    { label: "Luxury Safaris", href: "/travel-styles/private-luxury" },
+    { label: "Mid-range Safaris", href: "/travel-styles/mid-range" },
+    { label: "All Safari Tours", href: "/tours" },
   ],
 };

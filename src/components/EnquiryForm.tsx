@@ -52,7 +52,7 @@ function Choice({ label, options, value, onChange }: { label: string; options: s
   );
 }
 
-export default function EnquiryForm({ defaultDestination = "", trip = "", defaultComfort = "", defaultTravelling = "" }: { defaultDestination?: string; trip?: string; defaultComfort?: string; defaultTravelling?: string }) {
+export default function EnquiryForm({ defaultDestination = "", trip = "", tripLabel = "Journey you were looking at", defaultComfort = "", defaultTravelling = "" }: { defaultDestination?: string; trip?: string; tripLabel?: string; defaultComfort?: string; defaultTravelling?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [comfort, setComfort] = useState(defaultComfort);
@@ -131,7 +131,8 @@ export default function EnquiryForm({ defaultDestination = "", trip = "", defaul
         <label htmlFor="enq-website">Website</label>
         <input id="enq-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      {trip && <input type="hidden" name="trip" value={trip} />}
+      {/* an experience arrives as "Add to my safari: …", so the team reads it as an add-on */}
+      {trip && <input type="hidden" name="trip" value={tripLabel === "Journey you were looking at" ? trip : `${tripLabel}: ${trip}`} />}
 
       <fieldset>
         <legend className={legendCls}>1. About you</legend>
@@ -171,7 +172,7 @@ export default function EnquiryForm({ defaultDestination = "", trip = "", defaul
             <input id="enq-travellers" name="travellers" placeholder="e.g. 2 adults, 1 child" className={`${input} border-[#E7E4DF]`} />
           </Field>
         </div>
-        {trip && <p className="mt-4 text-[14px] text-[#4A4F57]">Journey you were looking at: <strong className="font-semibold text-ink">{trip}</strong></p>}
+        {trip && <p className="mt-4 text-[14px] text-[#4A4F57]">{tripLabel}: <strong className="font-semibold text-ink">{trip}</strong></p>}
 
         <div className="mt-8 flex flex-col gap-7">
           <Choice label="Comfort" options={COMFORTS} value={comfort} onChange={setComfort} />

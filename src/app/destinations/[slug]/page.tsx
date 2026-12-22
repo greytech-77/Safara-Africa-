@@ -12,6 +12,7 @@ import SectionNav, { type SectionLink } from "@/components/detail/SectionNav";
 import { FaqList } from "@/components/detail/Cards";
 import SectionHeading from "@/components/home/SectionHeading";
 import CountryPage from "@/components/country/CountryPage";
+import DestinationExperiences from "@/components/destination/DestinationExperiences";
 import { destinations, getDestination, isHeldDestination, matchFor, MONTHS, type Place } from "@/content/destinations";
 import { lodges, lodgeImg } from "@/content/lodges";
 import { posts } from "@/content/journal";
@@ -41,7 +42,7 @@ function PlaceTiles({ places }: { places: Place[] }) {
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {places.map((p) => (
         <li key={p.slug}>
-          <Link href={`/destinations/${p.slug}`} className="group relative block h-[300px] overflow-hidden">
+          <Link href={`/destinations/${p.slug}`} className="group relative block h-[300px] isolate overflow-hidden rounded-2xl">
             <Image src={img(p.image, 900)} alt={p.name} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
             <span className="absolute inset-x-0 bottom-0 p-5 font-serif text-[27px] font-medium leading-tight text-white">{p.name}</span>
@@ -142,6 +143,9 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
 
       {/* TRIPS, straight after the introduction */}
       <TripsBand nav title={trips.exact ? "Trips" : `Trips in`} italic={trips.exact ? `to ${theName}` : d.country} cards={trips.cards} />
+
+      {/* EXPERIENCES: those of the trips that go here (none when the trips above are only from the same country) */}
+      <DestinationExperiences name={d.name} trips={trips.exact ? trips.cards : []} />
 
       {/* 2.4 WHAT MAKES IT SPECIAL */}
       {hasSpecial && (

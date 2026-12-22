@@ -12,6 +12,7 @@ import Carousel, { type CarouselItem } from "@/components/home/Carousel";
 import Inspiration, { type Mood } from "@/components/home/Inspiration";
 import DestinationTiles from "@/components/home/DestinationTiles";
 import { HABIBI } from "@/content/habibi";
+import { EXPERIENCE_CARDS } from "@/content/experiences";
 import { img, publish, REPLY, site } from "@/content/site";
 import { getTour, usd } from "@/content/tours";
 import { getDestination, type Place } from "@/content/destinations";
@@ -32,14 +33,12 @@ const body = "text-[17px] leading-[1.8] text-body";
 // The price in the "Budget" card comes from a real trip, so it can never disagree with that trip’s page.
 const guide = getTour("northern-circuit-classic-7-days");
 
-// Find your inspiration: one photo and one line per travel style
+// Find your inspiration: the experiences (src/content/experiences.ts, drafts left out), then Family and Friends
 const moods: Mood[] = [
-  { pill: "Honeymoon", cta: "View honeymoon safaris", line: "Sundowners in Serengeti, then barefoot days on Zanzibar.", image: img("1707410436272-1bcc71ecafb3", 1400), alt: "Hot-air balloons drifting over a river at sunrise", href: "/travel-styles/honeymoons" },
+  ...EXPERIENCE_CARDS.map((e) => ({ pill: e.name, cta: `View ${e.name}`, line: e.line, image: e.image, alt: e.alt, href: e.href })),
   { pill: "Family", cta: "View family safaris", line: "Private guides and vehicles that move at your family’s pace.", image: img("1710077539513-6d0b9cf273e2", 1400), alt: "Open safari vehicle parked among green trees and long grass", href: "/travel-styles/family-safaris" },
-  { pill: "Private luxury", cta: "View private luxury", line: "Exclusive camps, your own guide and complete privacy.", image: img("1782070584433-1f75fbe90aca", 1400), alt: "An elephant silhouetted against an orange sunset", href: "/travel-styles/private-luxury" },
-  { pill: "Great Migration", cta: "View Great Migration", line: "In the right place for the calving and the river crossings.", image: img("1564101160531-4838e8a5f4e7", 1400), alt: "Wildebeest herds crossing a river", href: "/travel-styles/great-migration" },
   { pill: "Friends & groups", cta: "View friends & small groups", line: "One private safari for your whole crew.", image: img("1507088164404-020d1e905959", 1400), alt: "A pride of lionesses walking together through dry grass", href: "/travel-styles/friends-and-small-groups" },
-  { pill: "Zanzibar", cta: "View Zanzibar", line: "Stone Town, spice farms and white-sand beaches.", image: img("1575999502951-4ab25b5ca889", 1400), alt: "Turquoise water and a white-sand beach on Zanzibar", href: "/destinations/zanzibar" },
+  // not an experience, but this is the home page's only link to it
   ...(publish.habibi ? [{ pill: "Habibi in Serengeti", cta: "View Habibi in Serengeti", line: "Arabic-speaking guides, halal meals and prayer times respected.", image: HABIBI.hero.image, alt: HABIBI.hero.alt.en, href: "/habibi-in-serengeti" }] : []),
 ];
 
@@ -115,7 +114,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. WAYS TO TRAVEL */}
+      {/* 5. FIND YOUR INSPIRATION */}
       <section className={`bg-linen ${pad}`}>
         <div className={inner}>
           <Inspiration moods={moods} />

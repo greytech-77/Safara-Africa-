@@ -1,4 +1,5 @@
 // Itinerary types, labels and price rules. No server-only imports, so client components can use this file.
+import { MAIN_OF } from "./tour-taxonomy";
 export type Tier = "midrange" | "luxury" | "exclusive";
 export const TIERS: Tier[] = ["midrange", "luxury", "exclusive"];
 export const TIER_LABEL: Record<Tier, string> = { midrange: "Mid-range", luxury: "Luxury", exclusive: "Exclusive" };
@@ -9,24 +10,33 @@ export const COMFORT_PARAM: Partial<Record<Tier, string>> = { midrange: "mid-ran
 export const tierFromParam = (v?: string | null): Tier | null =>
   v === "mid-range" || v === "midrange" ? "midrange" : v === "luxury" ? "luxury" : null;
 
-// How tours are grouped across the site: one trip type each, and who they suit (any of three).
-// Luxury is a comfort level of a tour, never a trip type.
-export type TripType = "wildlife" | "migration" | "safari-beach" | "gorillas" | "treks" | "beach";
-export const TRIP_TYPES: { key: TripType; label: string }[] = [
-  { key: "wildlife", label: "Wildlife" },
-  { key: "migration", label: "Great Migration" },
-  { key: "safari-beach", label: "Safari & Beach" },
-  { key: "gorillas", label: "Gorillas & Primates" },
-  { key: "treks", label: "Kilimanjaro & Treks" },
-  { key: "beach", label: "Beach" },
+// Tour groups: how tours are sorted into the travel-style pages, the /tours buttons and breadcrumbs (see tour-taxonomy.ts).
+// A tour can be in several. Luxury and Mid-range are never groups: they come from the tour's own comfort levels.
+// (The Experiences pages, such as Hot-Air Balloon, are separate: src/content/experiences.ts.)
+export type TourGroup = "honeymoon" | "family" | "migration" | "wildlife" | "gorillas" | "treks" | "beach" | "friends";
+// href: the page that lists the group, or "" when it has none (the breadcrumb then shows the name without a link)
+export const TOUR_GROUPS: { key: TourGroup; label: string; href: string }[] = [
+  { key: "honeymoon", label: "Honeymoon", href: "/travel-styles/honeymoons" },
+  { key: "family", label: "Family", href: "/travel-styles/family-safaris" },
+  { key: "migration", label: "Great Migration", href: "/travel-styles/great-migration" },
+  { key: "wildlife", label: "Wildlife & Big Five", href: "/travel-styles/classic-safari" },
+  { key: "gorillas", label: "Gorillas & Primates", href: "/travel-styles/gorillas-and-primates" },
+  { key: "treks", label: "Climbing & Trekking", href: "" },
+  { key: "beach", label: "Zanzibar & Ocean", href: "/experiences/zanzibar-and-ocean" },
+  { key: "friends", label: "Friends & Groups", href: "/travel-styles/friends-and-small-groups" },
 ];
-export const TRIP_TYPE_LABEL = Object.fromEntries(TRIP_TYPES.map((t) => [t.key, t.label])) as Record<TripType, string>;
-export type Traveller = "couples" | "family" | "friends";
-export const TRAVELLERS: { key: Traveller; label: string }[] = [
-  { key: "couples", label: "Couples" },
-  { key: "family", label: "Family" },
-  { key: "friends", label: "Friends & groups" },
-];
+export const TOUR_GROUP_LABEL = Object.fromEntries(TOUR_GROUPS.map((e) => [e.key, e.label])) as Record<TourGroup, string>;
+// A tour is a safari when it has game drives or primate treks (not a climb or a beach stay alone).
+// Only safaris are listed on the Luxury Safaris and Mid-range Safaris pages.
+export const SAFARI_GROUPS: TourGroup[] = ["wildlife", "migration", "gorillas"];
+// The one group a tour page names in its breadcrumb and facts: Safari & Beach, else its most specific group
+const MAIN_ORDER: TourGroup[] = ["migration", "gorillas", "treks", "beach", "wildlife", "honeymoon", "family", "friends"];
+export function mainGroup(it: Pick<Itinerary, "slug" | "groups" | "safariBeach">): { label: string; href: string } {
+  if (it.safariBeach) return { label: "Safari & Beach", href: "/travel-styles/safari-and-zanzibar" };
+  const key = MAIN_OF[it.slug] ?? MAIN_ORDER.find((e) => it.groups.includes(e))!;
+  const { label, href } = TOUR_GROUPS.find((e) => e.key === key)!;
+  return { label, href };
+}
 // A comfort level a tour offers: its lodges (by name, in order) and its 2-guest price, or null for "on request".
 export type ComfortLevel = { tier: Tier; price: number | null; lodges: string[] };
 
@@ -61,6 +71,7 @@ export type Itinerary = {
     lead?: string; // its first sentence, shown larger
     tip?: string;
     extra?: string; // an optional activity you can add
+    extraLink?: { label: string; href: string }; // set in itineraries.ts: the experience page for that extra
     bullets?: string[];
     stays: Partial<Record<Tier, Stay[]>>; // up to two options per level
   }[];
@@ -74,13 +85,15 @@ export type Itinerary = {
   relatedSlugs: string[];
   journalSlugs?: string[];
   // set for every tour in itineraries.ts (tour-taxonomy.ts and the tour's own lodges and prices)
-  tripType: TripType;
-  travellers: Traveller[];
+  groups: TourGroup[];
+  safari: boolean; // has game drives or primate treks
+  safariBeach: boolean; // a safari that ends on the beach (the Safari & Beach page)
   private: boolean; // own vehicle and guide; false when game drives are shared
   comfortLevels: ComfortLevel[]; // the levels this tour really has, Mid-range first
+  extras: { label: string; href: string }[]; // live experience pages that are an optional extra on this tour
 };
 // An itinerary as written, before itineraries.ts adds the grouping fields above
-export type ItineraryDraft = Omit<Itinerary, "tripType" | "travellers" | "private" | "comfortLevels">;
+export type ItineraryDraft = Omit<Itinerary, "groups" | "safari" | "safariBeach" | "private" | "comfortLevels" | "extras">;
 
 // ---------- price logic ----------
 export const GROUP_SIZES = [1, 2, 4, 6];

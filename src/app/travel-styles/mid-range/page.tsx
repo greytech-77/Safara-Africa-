@@ -1,4 +1,4 @@
-// Mid-range: every tour with a mid-range level (shared SimpleStylePage template). The cards lead with the
+// Mid-range Safaris: every safari with a mid-range level (shared SimpleStylePage template). The cards lead with the
 // mid-range price and open each trip with Mid-range selected. The matching Luxury page is /travel-styles/private-luxury.
 import type { Metadata } from "next";
 import SimpleStylePage from "@/components/style/SimpleStylePage";
@@ -23,7 +23,7 @@ export default function MidRangePage() {
       intro={{
         script: "Comfort, well placed",
         line: "The same parks and the same private guide, in comfortable lodges and camps.",
-        text: "Every trip here has a mid-range level. You still have your own vehicle and guide; the difference is where you sleep. Each card shows the mid-range price, and opens the trip with Mid-range selected.",
+        text: "Every safari here has a mid-range level. You still have your own vehicle and guide; the difference is where you sleep. Each card shows the mid-range price, and opens the trip with Mid-range selected.",
       }}
       trips={{ title: "Mid-range trips" }}
       points={{ title: "What you", italic: "can expect" }}

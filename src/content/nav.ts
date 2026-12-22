@@ -4,7 +4,7 @@
 import { destinations, getDestination } from "./destinations";
 import { itineraries, fromPrice, usd } from "./itineraries";
 import { travelStyles } from "./styles";
-import { SAFARI_MENU, type SafariMenu } from "./safari-menu";
+import { SAFARIS_MENU, type Menu } from "./safari-menu";
 import { lodges } from "./lodges";
 import { articles } from "./journal";
 import { img, publish } from "./site";
@@ -19,7 +19,7 @@ const COUNTRY_NOTE: Record<string, string> = {
   rwanda: "Volcanoes gorillas, Nyungwe and Akagera",
 };
 export type SearchItem = { label: string; href: string; kind: string; meta?: string };
-export type NavData = { places: NavTile[]; styles: SafariMenu; search: SearchItem[] };
+export type NavData = { places: NavTile[]; safaris: Menu; search: SearchItem[] };
 
 
 export const navData: NavData = {
@@ -28,8 +28,8 @@ export const navData: NavData = {
     const d = getDestination(s);
     return d ? [{ label: d.name, href: `/destinations/${d.slug}`, image: img(d.image, 600), note: COUNTRY_NOTE[d.slug] ?? d.tagline ?? d.region, short: d.name.replace(" Crater", "") }] : [];
   }),
-  // Safaris menu: "All safaris and prices" and three groups (src/content/safari-menu.ts), the same on desktop and mobile
-  styles: SAFARI_MENU,
+  // the Safaris menu (src/content/safari-menu.ts), the same on desktop and mobile
+  safaris: SAFARIS_MENU,
   search: [
     ...itineraries.map((t) => {
       const from = fromPrice(t);

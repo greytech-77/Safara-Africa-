@@ -43,7 +43,7 @@ function PlaceTile({ p, wide }: { p: Place; wide?: boolean }) {
   return (
     <Link
       href={`/destinations/${p.slug}`}
-      className={`group relative block overflow-hidden bg-tint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${wide ? "aspect-[4/5] sm:aspect-[16/7]" : "aspect-[4/5] sm:aspect-[5/4]"}`}
+      className={`group relative block isolate overflow-hidden rounded-2xl bg-tint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${wide ? "aspect-[4/5] sm:aspect-[16/7]" : "aspect-[4/5] sm:aspect-[5/4]"}`}
     >
       <Image src={img(p.image, 1400)} alt="" fill quality={85} sizes={wide ? "(min-width:1024px) 60vw, 85vw" : "(min-width:1024px) 30vw, (min-width:640px) 50vw, 85vw"} className={zoom} />
       <span aria-hidden className={shade} />
@@ -79,7 +79,7 @@ export default function DestinationsPage() {
             <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {countries.map((c, i) => (
                 <Reveal as="li" key={c.slug} delay={i * 110}>
-                  <Link href={`/destinations/${c.slug}`} className="group relative block aspect-[3/4] overflow-hidden bg-tint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
+                  <Link href={`/destinations/${c.slug}`} className="group relative block aspect-[3/4] isolate overflow-hidden rounded-2xl bg-tint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
                     <Image src={countryPages[c.slug]?.heroImage ?? c.heroImage ?? img(c.image, 1000)} alt="" fill quality={85} sizes="(min-width:1024px) 25vw, 50vw" className={zoom} />
                     <span aria-hidden className={shade} />
                     <span className="absolute inset-x-0 bottom-0 p-4 text-white transition-transform duration-500 ease-out group-hover:-translate-y-1 motion-reduce:transition-none sm:p-6">

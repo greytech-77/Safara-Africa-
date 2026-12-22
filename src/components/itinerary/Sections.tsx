@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CalendarDays, Compass, Download, Sun } from "lucide-react";
 import { Arrow, CrumbArrow } from "@/components/Arrow";
 import type { Itinerary, Tier } from "@/content/itineraries";
-import { pricedSizes, toItineraryCard, TIER_LABEL, TIER_NOTE, TRIP_TYPE_LABEL, usd } from "@/content/itineraries";
+import { mainGroup, pricedSizes, toItineraryCard, TIER_LABEL, TIER_NOTE, usd } from "@/content/itineraries";
 import type { Post } from "@/content/journal";
 import { REPLY } from "@/content/site";
 import Inclusions from "./Inclusions";
@@ -22,11 +22,12 @@ export function ItineraryHero({ it }: { it: Itinerary }) {
   const title = it.titleAccent ? `${it.title} ${it.titleAccent}` : it.title;
   const accent = it.titleAccent?.replace(/^- */, "").replace(/^./, (c) => c.toUpperCase()); // shown as a second, smaller line, so no dash
   const photos = it.heroImages.slice(0, 4).map((p) => ({ ...p, caption: p.alt === title ? undefined : p.alt }));
+  const group = mainGroup(it);
   const facts = [
     { Icon: CalendarDays, label: "Length", value: `${it.days} ${it.days === 1 ? "day" : "days"}${it.nights ? `, ${it.nights} ${it.nights === 1 ? "night" : "nights"}` : ""}` },
     { Icon: Sun, label: "Best time", value: it.bestMonths.replaceAll("–", "\u2060–\u2060") },
     // the comfort level is chosen beside the price below
-    { Icon: Compass, label: "Trip type", value: TRIP_TYPE_LABEL[it.tripType] },
+    { Icon: Compass, label: "Experience", value: group.label },
   ];
   return (
     <header className="border-b border-line">
@@ -36,7 +37,7 @@ export function ItineraryHero({ it }: { it: Itinerary }) {
             <ol className="flex flex-wrap gap-1.5">
               <li><Link href="/" className="hover:text-ink">Home</Link> <CrumbArrow /></li>
               <li><Link href="/tours" className="hover:text-ink">Itineraries</Link> <CrumbArrow /></li>
-              <li><Link href={`/tours?type=${it.tripType}`} className="hover:text-ink">{TRIP_TYPE_LABEL[it.tripType]}</Link></li>
+              <li>{group.href ? <Link href={group.href} className="hover:text-ink">{group.label}</Link> : group.label}</li>
             </ol>
           </nav>
           <a href="#pdf" aria-label="Download PDF" className="flex min-h-[44px] shrink-0 items-center gap-1.5 text-[14px] text-ink underline decoration-gold-light underline-offset-4 transition-colors hover:decoration-ink">
@@ -166,7 +167,7 @@ export function PriceAndInclusions({ it }: { it: Itinerary }) {
       <h2 id="prices-title" className={`${h2} mb-4`}>Price and what’s included</h2>
       <div className="overflow-hidden rounded-[2px] border border-line bg-white">
         <div className="p-5 sm:p-7"><PriceTable it={it} /></div>
-        <Inclusions included={it.included} excluded={it.excluded} />
+        <Inclusions included={it.included} excluded={it.excluded} extras={it.extras} />
       </div>
     </section>
   );

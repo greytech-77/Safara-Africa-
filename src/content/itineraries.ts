@@ -8,10 +8,11 @@ import { lodges, lodgeImg } from "./lodges";
 import { destinations } from "./destinations";
 import { newItineraries } from "./itinerary-data";
 import { ACCOMMODATION_LEVELS } from "./accommodation-levels";
-import { SHARED_GAME_DRIVES, TRAVELLERS_OF, TRIP_TYPE_OF } from "./tour-taxonomy";
+import { GROUPS_OF, SAFARI_AND_BEACH, SHARED_GAME_DRIVES } from "./tour-taxonomy";
+import { EXPERIENCE_PAGES, experiencesOfTour, livePages } from "./experiences";
 
 export * from "./itinerary-core";
-import { TIERS, TIER_LABEL, comfortLevelsOf, fromPrice, tiersOf, type Itinerary, type ItineraryDraft, type Category, type Stay, type Tier, type TripType, type Traveller, type ComfortLevel } from "./itinerary-core";
+import { TIERS, TIER_LABEL, comfortLevelsOf, fromPrice, tiersOf, type Itinerary, type ItineraryDraft, type Category, type Stay, type Tier, type TourGroup, type ComfortLevel, SAFARI_GROUPS } from "./itinerary-core";
 
 // ---------- places (approximate coordinates, for the route map) ----------
 const PLACES: [RegExp, number, number][] = [
@@ -220,26 +221,40 @@ const withRealStays = (it: ItineraryDraft): ItineraryDraft => ({
   })),
 });
 
-// Adds how the tour is grouped: its trip type and travellers (tour-taxonomy.ts), whether it is private, and the comfort
+// Adds how the tour is grouped: its tour groups and whether it is a safari and beach trip (tour-taxonomy.ts), whether it is private, the comfort
 // levels it really has. A level with neither lodges nor a price is dropped, with its empty rate and day options,
 // so no page offers a level the tour does not have.
 function classify(d: ItineraryDraft): Itinerary {
-  const tripType = TRIP_TYPE_OF[d.slug];
-  if (!tripType) throw new Error(`Tour "${d.slug}" has no trip type: add it to src/content/tour-taxonomy.ts`);
+  const groups = GROUPS_OF[d.slug];
+  if (!groups?.length) throw new Error(`Tour "${d.slug}" has no tour group: add it to src/content/tour-taxonomy.ts`);
+  // live experience pages: the optional extras of this tour, and the days whose "Optional extra" note opens one
+  const links = livePages.flatMap((p) => p.tours.filter((l) => l.slug === d.slug).map((l) => ({ ...l, label: p.name, href: `/experiences/${p.slug}` })));
   const comfortLevels = comfortLevelsOf(d);
   const has = new Set(comfortLevels.map((l) => l.tier));
   return {
     ...d,
     rates: d.rates.filter((r) => has.has(r.tier)),
-    dayPlan: d.dayPlan.map((day) => ({ ...day, stays: Object.fromEntries(Object.entries(day.stays).filter(([t]) => has.has(t as Tier))) })),
-    tripType,
-    travellers: TRAVELLERS_OF[d.slug] ?? [],
+    dayPlan: d.dayPlan.map((day) => {
+      const link = day.extra ? links.find((l) => l.days?.includes(day.label)) : undefined;
+      return { ...day, stays: Object.fromEntries(Object.entries(day.stays).filter(([t]) => has.has(t as Tier))), ...(link ? { extraLink: { label: link.label, href: link.href } } : {}) };
+    }),
+    groups,
+    safari: groups.some((e) => SAFARI_GROUPS.includes(e)),
+    safariBeach: SAFARI_AND_BEACH.has(d.slug),
     private: !SHARED_GAME_DRIVES.has(d.slug),
     comfortLevels,
+    extras: links.filter((l) => l.how === "optional").map(({ label, href }) => ({ label, href })),
   };
 }
 
 export const itineraries: Itinerary[] = [...newItineraries.map(withRealStays), ...tours.map(fromTour)].map(classify);
+
+// Every tour and day an experience names must exist, and each day must have an optional extra to link (draft pages too)
+for (const p of EXPERIENCE_PAGES) for (const l of p.tours) {
+  const it = itineraries.find((i) => i.slug === l.slug);
+  if (!it) throw new Error(`Experience "${p.slug}" names tour "${l.slug}", which does not exist (src/content/experiences.ts)`);
+  for (const day of l.days ?? []) if (!it.dayPlan.some((x) => x.label === day && x.extra)) throw new Error(`Experience "${p.slug}": tour "${l.slug}" has no optional extra on "${day}"`);
+}
 export const getItinerary = (slug: string) => itineraries.find((i) => i.slug === slug);
 
 // The best season as one short range for the trip card ("Jun – Oct"): the longest run of good months
@@ -264,9 +279,9 @@ export function shortSeason(months: number[]): string {
 // Card data for /tours, the trip carousels and "Similar journeys".
 //   bestMonths  short best-season range for the card footer ("" hides it)
 //   rating, reviewCount  from real guest reviews only (trip-ratings.ts); absent = no star row
-//   tripType, travellers, levels  for the /tours filters; levels also give the card its "Mid-range from $1,700 · Luxury on request" line
+//   groups, safari, safariBeach, levels  for the /tours buttons; experiences  the experiences it has (experiences.ts), for the Experience filter; levels also give the card its "Mid-range from $1,700 · Luxury on request" line
 //   private     own vehicle and guide: the card shows "Private"
-export type ItineraryCard = { slug: string; title: string; days: number; category: Category; country: string; image: string; from: number | null; months: number[]; route: string[]; style: string; flyIn?: boolean; bestMonths: string; tripType: TripType; travellers: Traveller[]; levels: Pick<ComfortLevel, "tier" | "price">[]; private: boolean; rating?: number; reviewCount?: number; imagePosition?: string };
+export type ItineraryCard = { slug: string; title: string; days: number; category: Category; country: string; image: string; from: number | null; months: number[]; route: string[]; style: string; flyIn?: boolean; bestMonths: string; groups: TourGroup[]; experiences: string[]; safari: boolean; safariBeach: boolean; levels: Pick<ComfortLevel, "tier" | "price">[]; private: boolean; rating?: number; reviewCount?: number; imagePosition?: string };
 export const toItineraryCard = (it: Itinerary): ItineraryCard => ({
   slug: it.slug, title: it.titleAccent ? `${it.title} ${it.titleAccent}` : it.title, days: it.days, category: it.category, country: it.country,
   image: TRIP_CARD_IMAGES[it.slug]?.src ?? it.heroImages[0]?.src ?? "", imagePosition: TRIP_CARD_IMAGES[it.slug]?.position, from: fromPrice(it), months: it.months, route: it.route.map((r) => r.place),
@@ -275,8 +290,10 @@ export const toItineraryCard = (it: Itinerary): ItineraryCard => ({
   // trips that link the parks by light aircraft (they were on the old fly-in safaris page) carry a "Fly-in option" tag
   flyIn: !!tours.find((t) => t.slug === it.slug)?.tags.includes("Fly-in Safari"),
   bestMonths: shortSeason(it.months),
-  tripType: it.tripType,
-  travellers: it.travellers,
+  groups: it.groups,
+  experiences: [...experiencesOfTour(it), ...(["family", "friends"] as const).filter((g) => it.groups.includes(g))],
+  safari: it.safari,
+  safariBeach: it.safariBeach,
   levels: it.comfortLevels.map(({ tier, price }) => ({ tier, price })),
   private: it.private,
   ...ratingFor(it.slug),

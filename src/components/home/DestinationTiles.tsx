@@ -23,7 +23,7 @@ export default function DestinationTiles({ places, fill = false }: { places: Pla
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
       {places.map((d, i) => (
-        <Link key={d.slug} href={`/destinations/${d.slug}`} className={`group relative block min-h-[240px] overflow-hidden sm:min-h-[300px] ${spanFor(i, places.length, fill)}`}>
+        <Link key={d.slug} href={`/destinations/${d.slug}`} className={`group relative block min-h-[240px] isolate overflow-hidden rounded-2xl sm:min-h-[300px] ${spanFor(i, places.length, fill)}`}>
           <Image src={img(d.image, 1400)} alt={d.name} fill quality={85} sizes="(min-width:1024px) 50vw, 50vw" className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
           <span className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">

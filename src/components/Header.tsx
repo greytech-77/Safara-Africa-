@@ -7,12 +7,13 @@ import { Search, ChevronDown } from "lucide-react";
 import type { NavData } from "@/content/nav";
 import { site } from "@/content/site";
 import SearchOverlay from "./SearchOverlay";
+import PhoneTabBar from "./PhoneTabBar";
 import { MenuToggle, MobileMenu, StickyContactBar } from "./MobileMenu";
-import { MenuDropdown, SafariDropdown } from "./MegaMenu";
+import { MenuDropdown } from "./MegaMenu";
 import { MENU_LINKS } from "@/content/menu-links";
 import { telHref } from "@/lib/whatsapp";
 
-type Key = "dest" | "styles";
+type Key = "dest" | "safaris";
 const FIXED_AT = 150; // px of scroll before the header may slide away at the footer
 
 /*
@@ -198,7 +199,7 @@ export default function Header({ nav }: { nav: NavData }) {
           {/* primary nav */}
           <nav aria-label="Primary" className="hidden h-full flex-1 justify-center lg:flex">
             <ul className={`flex h-full items-center text-[14px] font-medium normal-case leading-[26px] tracking-normal xl:max-[1536px]:text-[16px] min-[1536px]:text-[18px]`}>
-              {item("styles", "Safaris", "/tours", <SafariDropdown menu={nav.styles} />)}
+              {item("safaris", "Safaris", "/tours", <MenuDropdown items={nav.safaris.links.slice(0, -1)} all={nav.safaris.links.at(-1)} />)}
               {item("dest", "Destinations", "/destinations", <MenuDropdown items={nav.places} />)}
               {MENU_LINKS.filter((l) => l.desktop !== false).map((l) => (
                 <li key={l.href} className="flex h-full items-center" onMouseEnter={() => hover(null)}>
@@ -233,6 +234,7 @@ export default function Header({ nav }: { nav: NavData }) {
       <MobileMenu nav={nav} open={drawer} onClose={closeMenu} toggleRef={burger} />
       <SearchOverlay items={nav.search} open={search} onClose={() => { setSearch(false); searchBtn.current?.focus(); }} />
       <StickyContactBar />
+      <PhoneTabBar onMenu={() => setDrawer(true)} covered={drawer || search} />
     </>
   );
 }

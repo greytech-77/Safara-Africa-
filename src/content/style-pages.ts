@@ -1,4 +1,4 @@
-// Shared data for the eight travel-style pages (src/app/travel-styles/*). Each page has its own layout;
+// Shared data for the travel-style pages (src/app/travel-styles/*). Each page has its own layout;
 // this file only holds what they share: journeys per style, contact links, themes and the "other ways" list.
 import type { CSSProperties } from "react";
 import { styleImage, travelStyles } from "./styles";
@@ -19,8 +19,8 @@ export const themeVars = (t: Theme) =>
 // The tours each style page lists: tripsForStyle in src/content/trip-cards.ts.
 
 const NAME: Record<StyleSlug, string> = {
-  "classic-safari": "a classic wildlife safari", "safari-and-zanzibar": "a safari and Zanzibar trip", "gorillas-and-primates": "a gorilla trek",
-  honeymoons: "a honeymoon safari", "family-safaris": "a family safari", "private-luxury": "a private luxury safari",
+  "classic-safari": "a wildlife safari", "safari-and-zanzibar": "a safari and beach trip", "gorillas-and-primates": "a gorilla trek",
+  honeymoons: "a honeymoon safari", "family-safaris": "a family safari", "private-luxury": "a luxury safari",
   "great-migration": "a Great Migration safari", "friends-and-small-groups": "a safari for our group", "mid-range": "a mid-range safari",
 };
 // The contact form reads ?style= and pre-fills the travel style and destination.
@@ -31,10 +31,10 @@ export const styleWhatsApp = (slug: StyleSlug) => waLink(`Hello Safara Africa, I
 export const STYLE_PREFILL: Record<StyleSlug, { comfort?: string; travelling?: string; destination?: string; trip: string }> = {
   honeymoons: { travelling: "Couple", destination: "Safari & Zanzibar", trip: "Honeymoon safari" },
   "family-safaris": { travelling: "Family", destination: "Tanzania safari", trip: "Family safari" },
-  "private-luxury": { comfort: "Luxury", trip: "Private luxury safari" },
+  "private-luxury": { comfort: "Luxury", trip: "Luxury safari" },
   "great-migration": { destination: "Tanzania safari", trip: "Great Migration safari" },
-  "classic-safari": { destination: "Tanzania safari", trip: "Classic wildlife safari" },
-  "safari-and-zanzibar": { destination: "Safari & Zanzibar", trip: "Safari and Zanzibar" },
+  "classic-safari": { destination: "Tanzania safari", trip: "Wildlife and Big Five safari" },
+  "safari-and-zanzibar": { destination: "Safari & Zanzibar", trip: "Safari and beach" },
   "gorillas-and-primates": { trip: "Gorillas and primates" },
   "friends-and-small-groups": { travelling: "Friends", destination: "Tanzania safari", trip: "Friends and small groups" },
   "mid-range": { comfort: "Mid-range", trip: "Mid-range safari" },

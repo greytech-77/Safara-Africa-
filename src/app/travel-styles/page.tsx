@@ -11,7 +11,7 @@ import { usd } from "@/content/itineraries";
 
 export const metadata: Metadata = {
   title: "Ways to travel",
-  description: "Classic wildlife, Great Migration, safari and Zanzibar, honeymoon, family, private luxury, gorilla and small-group safaris in East Africa.",
+  description: "Safari and beach, honeymoon, luxury and mid-range safaris, family trips, the Great Migration, wildlife, gorillas, climbs, islands and trips for groups of friends in East Africa.",
   alternates: { canonical: "/travel-styles" },
 };
 

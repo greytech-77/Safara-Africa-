@@ -5,6 +5,7 @@ import { getItinerary } from "@/content/itineraries";
 import { getDestination } from "@/content/destinations";
 import { getLodge } from "@/content/lodges";
 import { STYLE_PREFILL, type StyleSlug } from "@/content/style-pages";
+import { getExperiencePage } from "@/content/experiences";
 
 export const metadata: Metadata = {
   title: { absolute: "Plan your journey - Safara Africa" },
@@ -43,8 +44,12 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   // ?lodge=<lodge slug> (from "Ask about availability" on a lodge page) names the lodge and pre-fills its country
   const lodge = getLodge(one(sp.lodge) ?? "");
   const fromLodge = lodge ? { destination: lodge.country === "Tanzania" ? "Tanzania safari" : lodge.country, trip: `Stay at ${lodge.name}` } : undefined;
+  // ?experience=<slug> (from "Add this to my safari" on an experience page) names the experience
+  const exp = getExperiencePage(one(sp.experience) ?? "");
+  const fromExp = exp ? { trip: exp.contact } : undefined;
   const destination = base.destination || fromStyle?.destination || fromLodge?.destination || "";
-  const trip = base.trip || fromStyle?.trip || fromLodge?.trip || "";
+  const trip = base.trip || fromStyle?.trip || fromLodge?.trip || fromExp?.trip || "";
+  const tripLabel = !base.trip && !fromStyle?.trip && !fromLodge?.trip && fromExp ? "Add to my safari" : undefined;
   const comfort = fromStyle?.comfort ?? "";
   const travelling = fromStyle?.travelling ?? "";
 
@@ -87,7 +92,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               no-obligation quote.
             </p>
             <div className="mt-8 lg:mt-10">
-              <EnquiryForm defaultDestination={destination} trip={trip} defaultComfort={comfort} defaultTravelling={travelling} />
+              <EnquiryForm defaultDestination={destination} trip={trip} tripLabel={tripLabel} defaultComfort={comfort} defaultTravelling={travelling} />
             </div>
           </div>
         </section>

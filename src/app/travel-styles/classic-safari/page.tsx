@@ -1,4 +1,4 @@
-// Classic Wildlife Safari: the Big 5 across Tarangire, Serengeti and Ngorongoro Crater (shared SimpleStylePage template).
+// Wildlife & Big Five: every game-drive safari in Tanzania and Kenya (shared SimpleStylePage template).
 import SimpleStylePage from "@/components/style/SimpleStylePage";
 import { styleMetadata } from "@/content/style-pages";
 
@@ -9,21 +9,21 @@ export default function ClassicSafariPage() {
     <SimpleStylePage
       slug="classic-safari"
       hero={{
-        title: "Classic",
-        italic: "wildlife safari",
+        title: "Wildlife &",
+        italic: "Big Five",
         alt: "Two black rhinos standing on open green grassland in Tanzania",
         image: "/images/hero/tanzania-black-rhinos.jpg",
         position: "object-[center_70%]",
       }}
       intro={{
-        script: "Your first safari",
-        line: "Three parks in a week, and the best chance of seeing the Big 5.",
-        text: "Elephants in Tarangire, the open plains of Serengeti and a morning in Ngorongoro Crater, with your own guide and vehicle the whole way.",
+        script: "Into the great parks",
+        line: "Game drives in Tanzania and Kenya, with the best chance of seeing the Big Five.",
+        text: "Elephants in Tarangire, the open plains of Serengeti, a morning in Ngorongoro Crater or the big cats of Maasai Mara. Every trip here is built around game drives, from three days to twelve.",
       }}
-      trips={{ title: "Classic safaris" }}
-      points={{ title: "What makes it", italic: "a classic" }}
-      closing={{ heading: ["Start with", "the classic"], line: "Tell us your dates and who is coming. We reply within one working day with a plan and a price." }}
-      cta="Plan a classic safari"
+      trips={{ title: "Wildlife safaris" }}
+      points={{ title: "What you", italic: "can expect" }}
+      closing={{ heading: ["Plan your", "wildlife safari"], line: "Tell us your dates and who is coming. We reply within one working day with a plan and a price." }}
+      cta="Plan a wildlife safari"
     />
   );
 }

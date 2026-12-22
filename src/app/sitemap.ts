@@ -4,6 +4,7 @@ import { destinations } from "@/content/destinations";
 import { lodges } from "@/content/lodges";
 import { itineraries } from "@/content/itineraries";
 import { travelStyles } from "@/content/styles";
+import { livePages } from "@/content/experiences";
 import { publish } from "@/content/site";
 import { abs } from "@/lib/seo";
 
@@ -27,6 +28,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...[...new Set(lodges.map((l) => l.country))].map((c) => page(`/lodges/country/${c.toLowerCase()}`, 0.6)),
     ...lodges.map((l) => page(`/lodges/${l.slug}`, 0.5)),
     ...travelStyles.map((s) => page(`/travel-styles/${s.slug}`, 0.6)),
+    // experience pages: live ones only (drafts stay out until ready, see src/content/experiences.ts)
+    page("/experiences", 0.7),
+    ...livePages.map((p) => page(`/experiences/${p.slug}`, 0.6)),
     ...["/privacy", "/terms"].map((p) => page(p, 0.2)),
   ];
 }

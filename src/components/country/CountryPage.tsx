@@ -6,6 +6,8 @@ import SectionHeading from "@/components/home/SectionHeading";
 import DestinationTiles from "@/components/home/DestinationTiles";
 import { FaqList } from "@/components/detail/Cards";
 import CountryJourneys, { type FilterTrip } from "./CountryJourneys";
+import DestinationExperiences from "@/components/destination/DestinationExperiences";
+import { itineraries } from "@/content/itineraries";
 import { destinations, type Place } from "@/content/destinations";
 import { countryPages, type EssentialIcon, type Reason } from "@/content/country-pages";
 import { byPrice, tours, type Tour } from "@/content/tours";
@@ -95,6 +97,9 @@ export default function CountryPage({ d }: { d: Place }) {
           </div>
         </section>
       )}
+
+      {/* EXPERIENCES: those of the trips in this country, each opening its main page */}
+      <DestinationExperiences name={name} trips={itineraries.filter((it) => it.country === d.country)} />
 
       {/* 2.3 EXPLORE: the places in this country, as tiles (same on every country page) */}
       {inCountry.length > 0 && (
@@ -216,7 +221,7 @@ export default function CountryPage({ d }: { d: Place }) {
             <ul className="grid gap-4 md:grid-cols-3">
               {others.map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/destinations/${o.slug}`} className="group relative block h-[280px] overflow-hidden md:h-[380px]">
+                  <Link href={`/destinations/${o.slug}`} className="group relative block h-[280px] isolate overflow-hidden rounded-2xl md:h-[380px]">
                     {/* the same photo as that country's own hero */}
                     <Image src={countryPages[o.slug]?.heroImage ?? o.heroImage ?? img(o.image, 1000)} alt={o.name} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
                     <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />

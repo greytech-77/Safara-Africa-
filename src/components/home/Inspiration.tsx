@@ -6,7 +6,7 @@ import SectionHeading from "./SectionHeading";
 
 export type Mood = { pill: string; cta: string; line: string; image: string; alt: string; href: string };
 
-// Pills on the left change the photo on the right (300ms crossfade), with its line and "View …" button inside the photo.
+// The home page's "Find your inspiration": the experiences, then Family and Friends. Pills on the left change the photo on the right (300ms crossfade), with its line and "View …" button inside the photo.
 export default function Inspiration({ moods }: { moods: Mood[] }) {
   const [i, setI] = useState(0);
   const cur = moods[i];
@@ -14,8 +14,8 @@ export default function Inspiration({ moods }: { moods: Mood[] }) {
     <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
       <div>
         <SectionHeading title="Find your" italic="inspiration" />
-        <p className="mt-6 max-w-[420px] text-[17px] leading-[1.8] text-body">Choose how you would like to travel, and see where it could take you.</p>
-        <div role="group" aria-label="Ways to travel" className="mt-8 flex flex-wrap gap-3">
+        <p className="mt-6 max-w-[420px] text-[17px] leading-[1.8] text-body">Choose what you would most like to do, and see where it could take you.</p>
+        <div role="group" aria-label="Experiences" className="mt-8 flex flex-wrap gap-3">
           {moods.map((m, n) => (
             <button
               key={m.pill}
@@ -28,7 +28,7 @@ export default function Inspiration({ moods }: { moods: Mood[] }) {
             </button>
           ))}
         </div>
-        <Link href="/travel-styles" className="btn-secondary mt-10">All ways to travel</Link>
+        <Link href="/experiences" className="btn-secondary mt-10">All experiences</Link>
       </div>
 
       <div>

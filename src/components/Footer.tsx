@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { site } from "@/content/site";
+import { publish, site } from "@/content/site";
 import { waLink } from "@/lib/whatsapp";
 import Newsletter from "./Newsletter";
 import FooterLink from "./FooterLink";
@@ -27,11 +27,13 @@ const socials = [
 type L = { label: string; href: string };
 const left: L[] = [
   { label: "Safaris", href: "/tours" },
+  { label: "Experiences", href: "/experiences" },
   { label: "Destinations", href: "/destinations" },
   { label: "Camps & lodges", href: "/lodges" },
 ];
 const right: L[] = [
   { label: "Our story", href: "/about" },
+  ...(publish.team ? [{ label: "Team", href: "/team" }] : []),
   { label: "Journal", href: "/journal" },
   { label: "Contact", href: "/contact" },
 ];

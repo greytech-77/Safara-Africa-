@@ -59,7 +59,7 @@ const Fact = ({ Icon, label, children }: { Icon: LucideIcon; label: string; chil
 );
 
 // A tip from the guides, or something you can add to the day.
-const Note = ({ Icon, label, children }: { Icon: LucideIcon; label: string; children: string }) => (
+const Note = ({ Icon, label, children }: { Icon: LucideIcon; label: string; children: React.ReactNode }) => (
   <p className="flex gap-3 text-[15px] leading-[1.6] text-body">
     <Icon aria-hidden strokeWidth={1.5} className="mt-[3px] size-[18px] shrink-0 text-gold" />
     <span><strong className="font-medium text-ink">{label}:</strong> {children}</span>
@@ -143,7 +143,13 @@ export function DayPlan({ days }: { days: Day[] }) {
                         <p className="text-[16px] leading-[1.7] text-body">{story}</p>
                         {(d.tip || d.extra) && (
                           <div className="mt-4 space-y-2.5">
-                            {d.extra && <Note Icon={CirclePlus} label="Optional extra">{d.extra}</Note>}
+                            {d.extra && (
+                              <Note Icon={CirclePlus} label="Optional extra">
+                                {d.extra}
+                                {/* the experience page for this extra (src/content/experiences.ts) */}
+                                {d.extraLink && <> · <Link href={d.extraLink.href} className="text-ink underline decoration-gold-light underline-offset-4 transition-colors hover:decoration-ink">About {d.extraLink.label.toLowerCase()}</Link></>}
+                              </Note>
+                            )}
                             {d.tip && <Note Icon={Lightbulb} label="Good to know">{d.tip}</Note>}
                           </div>
                         )}

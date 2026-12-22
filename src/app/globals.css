@@ -495,3 +495,11 @@ html:lang(ar) {
 }
 
 @keyframes m-pan { from { translate: 0 -6%; } to { translate: 0 6%; } }
+
+/* viewport-fit=cover (layout.tsx) lets the phone bar reach the iPhone home bar; these keep everything else out of the notch in landscape */
+body, .site-header { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+/* Phone bottom bar (components/PhoneTabBar.tsx): the page and the footer end above it, never behind it */
+@media (max-width: 767px) {
+  body:has(.tabbar) { padding-bottom: calc(57px + env(safe-area-inset-bottom)); }
+}

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost, Pinyon_Script } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: site.name, title: site.name, description: site.description, images: [{ url: img("1580145575237-75fec2a0320b"), alt: "Safari in Tanzania" }] },
   twitter: { card: "summary_large_image" },
 };
+
+// cover: the phone bottom bar can sit over the iPhone home bar area and pad itself with env(safe-area-inset-bottom)
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const plausible = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
