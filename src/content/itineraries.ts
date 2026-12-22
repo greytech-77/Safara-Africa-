@@ -8,9 +8,10 @@ import { lodges, lodgeImg } from "./lodges";
 import { destinations } from "./destinations";
 import { newItineraries } from "./itinerary-data";
 import { ACCOMMODATION_LEVELS } from "./accommodation-levels";
+import { SHARED_GAME_DRIVES, TRAVELLERS_OF, TRIP_TYPE_OF } from "./tour-taxonomy";
 
 export * from "./itinerary-core";
-import { TIERS, TIER_LABEL, fromPrice, tiersOf, type Itinerary, type Category, type Stay, type Tier } from "./itinerary-core";
+import { TIERS, TIER_LABEL, comfortLevelsOf, fromPrice, tiersOf, type Itinerary, type ItineraryDraft, type Category, type Stay, type Tier, type TripType, type Traveller, type ComfortLevel } from "./itinerary-core";
 
 // ---------- places (approximate coordinates, for the route map) ----------
 const PLACES: [RegExp, number, number][] = [
@@ -129,7 +130,7 @@ const INSURANCE = "Mandatory inbound travel insurance (Tanzania government polic
 const THEMES = [/gorilla/, /migration/, /zanzibar/, /fly-in/, /luxury/, /kilimanjaro/];
 const sharedThemes = (a: Tour, b: Tour) => THEMES.filter((re) => re.test(a.slug) && re.test(b.slug)).length;
 
-function fromTour(t: Tour): Itinerary {
+function fromTour(t: Tour): ItineraryDraft {
   const tier = tierOf(t.style);
   const other: Tier = tier === "luxury" ? "midrange" : "luxury";
   // camps on a mountain or at a trailhead have no luxury version
@@ -139,7 +140,7 @@ function fromTour(t: Tour): Itinerary {
   const placeOfStay = (name?: string) => t.stays.find((s) => s.name === name)?.place;
 
   // merge consecutive nights in the same place into route stops
-  const route: Itinerary["route"] = [];
+  const route: ItineraryDraft["route"] = [];
   for (const s of t.stays) {
     const last = route[route.length - 1];
     if (last && last.place === s.place) last.nights += s.nights;
@@ -189,7 +190,7 @@ function fromTour(t: Tour): Itinerary {
       };
     }),
     // the tour’s own level has its real price; the other level is priced on request
-    rates: ([{ season: "2026/27", tier, perPerson: t.price > 0 ? { 2: t.price } : {} }, ...(oneLevel ? [] : [{ season: "2026/27", tier: other, perPerson: {} }])] as Itinerary["rates"]).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier)),
+    rates: ([{ season: "2026/27", tier, perPerson: t.price > 0 ? { 2: t.price } : {} }, ...(oneLevel ? [] : [{ season: "2026/27", tier: other, perPerson: {} }])] as ItineraryDraft["rates"]).sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier)),
     included: t.includes,
     excluded: isTz && !t.excludes.some((x) => /inbound/i.test(x)) ? [...t.excludes, INSURANCE] : t.excludes,
     faqs: [
@@ -209,7 +210,7 @@ function fromTour(t: Tour): Itinerary {
 }
 
 // The three brief itineraries: Mid-range and Luxury only, with real accommodation matched by each day’s location.
-const withRealStays = (it: Itinerary): Itinerary => ({
+const withRealStays = (it: ItineraryDraft): ItineraryDraft => ({
   ...it,
   dayPlan: it.dayPlan.map((d) => ({
     ...d,
@@ -219,7 +220,26 @@ const withRealStays = (it: Itinerary): Itinerary => ({
   })),
 });
 
-export const itineraries: Itinerary[] = [...newItineraries.map(withRealStays), ...tours.map(fromTour)];
+// Adds how the tour is grouped: its trip type and travellers (tour-taxonomy.ts), whether it is private, and the comfort
+// levels it really has. A level with neither lodges nor a price is dropped, with its empty rate and day options,
+// so no page offers a level the tour does not have.
+function classify(d: ItineraryDraft): Itinerary {
+  const tripType = TRIP_TYPE_OF[d.slug];
+  if (!tripType) throw new Error(`Tour "${d.slug}" has no trip type: add it to src/content/tour-taxonomy.ts`);
+  const comfortLevels = comfortLevelsOf(d);
+  const has = new Set(comfortLevels.map((l) => l.tier));
+  return {
+    ...d,
+    rates: d.rates.filter((r) => has.has(r.tier)),
+    dayPlan: d.dayPlan.map((day) => ({ ...day, stays: Object.fromEntries(Object.entries(day.stays).filter(([t]) => has.has(t as Tier))) })),
+    tripType,
+    travellers: TRAVELLERS_OF[d.slug] ?? [],
+    private: !SHARED_GAME_DRIVES.has(d.slug),
+    comfortLevels,
+  };
+}
+
+export const itineraries: Itinerary[] = [...newItineraries.map(withRealStays), ...tours.map(fromTour)].map(classify);
 export const getItinerary = (slug: string) => itineraries.find((i) => i.slug === slug);
 
 // The best season as one short range for the trip card ("Jun – Oct"): the longest run of good months
@@ -243,9 +263,10 @@ export function shortSeason(months: number[]): string {
 
 // Card data for /tours, the trip carousels and "Similar journeys".
 //   bestMonths  short best-season range for the card footer ("" hides it)
-//   luxury      luxury-only trips: the card shows a quiet "Private luxury" label
 //   rating, reviewCount  from real guest reviews only (trip-ratings.ts); absent = no star row
-export type ItineraryCard = { slug: string; title: string; days: number; category: Category; country: string; image: string; from: number | null; months: number[]; route: string[]; style: string; flyIn?: boolean; bestMonths: string; luxury: boolean; rating?: number; reviewCount?: number; imagePosition?: string };
+//   tripType, travellers, levels  for the /tours filters; levels also give the card its "Mid-range from $1,700 · Luxury on request" line
+//   private     own vehicle and guide: the card shows "Private"
+export type ItineraryCard = { slug: string; title: string; days: number; category: Category; country: string; image: string; from: number | null; months: number[]; route: string[]; style: string; flyIn?: boolean; bestMonths: string; tripType: TripType; travellers: Traveller[]; levels: Pick<ComfortLevel, "tier" | "price">[]; private: boolean; rating?: number; reviewCount?: number; imagePosition?: string };
 export const toItineraryCard = (it: Itinerary): ItineraryCard => ({
   slug: it.slug, title: it.titleAccent ? `${it.title} ${it.titleAccent}` : it.title, days: it.days, category: it.category, country: it.country,
   image: TRIP_CARD_IMAGES[it.slug]?.src ?? it.heroImages[0]?.src ?? "", imagePosition: TRIP_CARD_IMAGES[it.slug]?.position, from: fromPrice(it), months: it.months, route: it.route.map((r) => r.place),
@@ -254,10 +275,9 @@ export const toItineraryCard = (it: Itinerary): ItineraryCard => ({
   // trips that link the parks by light aircraft (they were on the old fly-in safaris page) carry a "Fly-in option" tag
   flyIn: !!tours.find((t) => t.slug === it.slug)?.tags.includes("Fly-in Safari"),
   bestMonths: shortSeason(it.months),
-  luxury: isLuxury(it),
+  tripType: it.tripType,
+  travellers: it.travellers,
+  levels: it.comfortLevels.map(({ tier, price }) => ({ tier, price })),
+  private: it.private,
   ...ratingFor(it.slug),
 });
-function isLuxury(it: Itinerary) {
-  const t = tours.find((x) => x.slug === it.slug);
-  return t ? /luxury/i.test(t.style) : tiersOf(it).every((x) => x === "luxury");
-}

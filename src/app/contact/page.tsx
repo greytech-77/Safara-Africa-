@@ -38,14 +38,15 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const sp = await searchParams;
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
   const base = prefill(one(sp.trip), one(sp.destination));
-  // ?style=<travel-style slug> (from the travel-style pages) pre-fills the style, and the destination when none is set
+  // ?style=<travel-style slug> (from the travel-style pages) pre-fills comfort or "travelling as", and the destination when none is set
   const fromStyle = STYLE_PREFILL[one(sp.style) as StyleSlug];
   // ?lodge=<lodge slug> (from "Ask about availability" on a lodge page) names the lodge and pre-fills its country
   const lodge = getLodge(one(sp.lodge) ?? "");
   const fromLodge = lodge ? { destination: lodge.country === "Tanzania" ? "Tanzania safari" : lodge.country, trip: `Stay at ${lodge.name}` } : undefined;
   const destination = base.destination || fromStyle?.destination || fromLodge?.destination || "";
   const trip = base.trip || fromStyle?.trip || fromLodge?.trip || "";
-  const style = fromStyle?.style ?? "";
+  const comfort = fromStyle?.comfort ?? "";
+  const travelling = fromStyle?.travelling ?? "";
 
   return (
     <>
@@ -86,7 +87,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               no-obligation quote.
             </p>
             <div className="mt-8 lg:mt-10">
-              <EnquiryForm defaultDestination={destination} trip={trip} defaultStyle={style} />
+              <EnquiryForm defaultDestination={destination} trip={trip} defaultComfort={comfort} defaultTravelling={travelling} />
             </div>
           </div>
         </section>

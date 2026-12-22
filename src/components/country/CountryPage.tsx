@@ -217,7 +217,8 @@ export default function CountryPage({ d }: { d: Place }) {
               {others.map((o) => (
                 <li key={o.slug}>
                   <Link href={`/destinations/${o.slug}`} className="group relative block h-[280px] overflow-hidden md:h-[380px]">
-                    <Image src={img(o.image, 1000)} alt={o.name} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                    {/* the same photo as that country's own hero */}
+                    <Image src={countryPages[o.slug]?.heroImage ?? o.heroImage ?? img(o.image, 1000)} alt={o.name} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
                     <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                     <span className="absolute inset-x-0 bottom-0 p-6 text-white">
                       <span className="block font-serif text-[34px] font-medium leading-tight">{o.name}</span>

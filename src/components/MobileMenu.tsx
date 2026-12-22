@@ -31,7 +31,9 @@ export function MenuToggle({ open, onClick, ref }: { open: boolean; onClick: () 
   );
 }
 
-type Item = { label: string; href: string; active: (p: string) => boolean; sub?: NavLink[] };
+// sub: the links under an item; an entry with heading: true is a small group title (Safaris: By trip, By comfort, Travelling as)
+type Sub = NavLink & { heading?: boolean };
+type Item = { label: string; href: string; active: (p: string) => boolean; sub?: Sub[] };
 
 export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; open: boolean; onClose: () => void; toggleRef: RefObject<HTMLButtonElement | null> }) {
   const pathname = usePathname() ?? "/";
@@ -41,7 +43,7 @@ export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; op
 
   const items: Item[] = [
     { label: "Home", href: "/", active: (p) => p === "/" },
-    { label: "Safaris", href: "/tours", active: (p) => p.startsWith("/tours") || p.startsWith("/travel-styles"), sub: nav.styles }, // the shared Safaris list (src/content/safari-menu.ts)
+    { label: "Safaris", href: "/tours", active: (p) => p.startsWith("/tours") || p.startsWith("/travel-styles"), sub: [nav.styles.all, ...nav.styles.groups.flatMap((g) => [{ label: g.title, href: `#${g.title}`, heading: true }, ...g.links])] }, // the shared Safaris menu (src/content/safari-menu.ts)
     {
       label: "Destinations", href: "/destinations",
       active: (p) => p.startsWith("/destinations") && !MENU_LINKS.some((l) => l.href === p),
@@ -133,7 +135,9 @@ export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; op
                   </button>
                   <div id={id} inert={!isOpen} className={`mm__acc grid ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                     <ul className="flex min-h-0 flex-col items-center gap-3 overflow-hidden">
-                      {it.sub.map((s, i) => (
+                      {it.sub.map((s, i) => s.heading ? (
+                        <li key={s.href} className="pt-3 text-[11px] font-medium uppercase tracking-[0.18em] text-gold-dark">{s.label}</li>
+                      ) : (
                         <li key={s.href} className={i === 0 ? "pt-4" : i === it.sub!.length - 1 ? "pb-1" : ""}>
                           <Link href={s.href} aria-current={pathname === s.href ? "page" : undefined}
                             className={`text-[14px] tracking-[0.12em] transition-colors duration-[250ms] hover:text-gold focus-visible:text-gold ${pathname === s.href ? "text-gold" : "text-stone"}`}>

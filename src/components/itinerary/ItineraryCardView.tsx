@@ -2,14 +2,18 @@ import { useId } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ItineraryCard } from "@/content/itineraries";
+import { COMFORT_PARAM, TIER_LABEL, type Tier } from "@/content/itinerary-core";
 
 // The one trip card used everywhere: /tours, the trip carousels and grids (home, destination, country,
 // travel-style and journal pages), the lodge pages, articles and "Similar journeys" on a trip page.
 // No data imports, so client components can use it. Styles live in globals.css (.trip-card).
 // data-motion-skip: the site motion (Motion.tsx) moves a card as one piece, never the parts inside it.
-//   photo   4:3, the number of days on a dark scrim; "Private luxury" top right on luxury-only trips
-//   body    star rating (real reviews only), title (without its "7-Day" prefix) and the stops in order, between small gold dots
+//   photo   4:3, the number of days on a dark scrim; "Private" top right when the trip has its own vehicle and guide
+//   body    star rating (real reviews only), title (without its "7-Day" prefix), the stops in order between small gold dots,
+//           then each comfort level the trip has: "Mid-range from $1,700 · Luxury on request"
 //   footer  a ticket stub: best months on the left, price from on the right
+// comfort: a comfort level picked on the page (a /tours filter, the Mid-range or Luxury page). The card then leads with
+//   that level, shows its price only (never the other level's), and opens the trip with that level selected.
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
 
 // arrival and departure cities, and towns slept in on the way (Karatu for the crater, Moshi for Kilimanjaro):
@@ -46,15 +50,22 @@ function Rating({ rating, count }: { rating: number; count: number }) {
 export default function ItineraryCardView({
   c,
   sizes = "(min-width:1024px) 340px, (min-width:640px) 46vw, 90vw",
+  comfort,
 }: {
   c: ItineraryCard;
   sizes?: string;
+  comfort?: Tier;
 }) {
   const id = useId();
   const title = displayTitle(c.title);
   const stops = c.route.filter((r, i, a) => a.indexOf(r) === i && !GATEWAYS.has(r));
+  const lead = comfort ? c.levels.find((l) => l.tier === comfort) : undefined;
+  const levels = lead ? [lead, ...c.levels.filter((l) => l !== lead)] : c.levels;
+  // the footer price: the chosen level's own price, else the lowest
+  const price = lead ? lead.price : c.from;
+  const href = `/tours/${c.slug}${lead && COMFORT_PARAM[lead.tier] ? `?comfort=${COMFORT_PARAM[lead.tier]}` : ""}`;
   return (
-    <Link href={`/tours/${c.slug}`} aria-labelledby={`${id}-t`} aria-describedby={`${stops.length ? `${id}-s ` : ""}${id}-f`} className="trip-card" data-motion-skip>
+    <Link href={href} aria-labelledby={`${id}-t`} aria-describedby={`${stops.length ? `${id}-s ` : ""}${levels.length ? `${id}-l ` : ""}${id}-f`} className="trip-card" data-motion-skip>
       <span className="trip-card__photo">
         <Image src={c.image} alt="" fill sizes={sizes} quality={85} className="trip-card__img" style={c.imagePosition ? { objectPosition: c.imagePosition } : undefined} />
         <span aria-hidden className="trip-card__scrim" />
@@ -62,7 +73,7 @@ export default function ItineraryCardView({
           <span className="trip-card__num">{c.days}</span>
           <span className="trip-card__unit">{c.days === 1 ? "Day" : "Days"}</span>
         </span>
-        {c.luxury && <span className="trip-card__tag">Private luxury</span>}
+        {c.private && <span className="trip-card__tag">Private</span>}
         {/* appears on hover (and keyboard focus); decorative, the link already names the trip */}
         <span aria-hidden className="trip-card__view">View</span>
       </span>
@@ -83,6 +94,17 @@ export default function ItineraryCardView({
             </span>
           </span>
         )}
+        {levels.length > 0 && (
+          <span id={`${id}-l`} className="trip-card__levels">
+            {levels.map((l, i) => (
+              <span key={l.tier} className="trip-card__level">
+                {i > 0 && <span aria-hidden className="trip-card__sep"> · </span>}
+                {i > 0 && <span className="sr-only">, </span>}
+                {TIER_LABEL[l.tier]} {l.price !== null ? <>from {usd(l.price)}</> : "on request"}
+              </span>
+            ))}
+          </span>
+        )}
       </span>
 
       <span id={`${id}-f`} className="trip-card__foot">
@@ -93,10 +115,10 @@ export default function ItineraryCardView({
           </span>
         ) : <span />}
         <span className="trip-card__col trip-card__col--end">
-          {c.from !== null ? (
+          {price !== null ? (
             <>
-              <span className="trip-card__label">From</span>
-              <span className="trip-card__price">{usd(c.from)}<span className="trip-card__pp"> pp</span></span>
+              <span className="trip-card__label">{lead ? `${TIER_LABEL[lead.tier]} from` : "From"}</span>
+              <span className="trip-card__price">{usd(price)}<span className="trip-card__pp"> pp</span></span>
             </>
           ) : (
             <span className="trip-card__months">Price on request</span>

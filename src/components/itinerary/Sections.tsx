@@ -1,16 +1,17 @@
 // Static (server-rendered) sections of an itinerary page.
 import Image from "next/image";
 import Link from "next/link";
-import { BedDouble, CalendarDays, Compass, Download, Sun } from "lucide-react";
+import { CalendarDays, Compass, Download, Sun } from "lucide-react";
 import { Arrow, CrumbArrow } from "@/components/Arrow";
 import type { Itinerary, Tier } from "@/content/itineraries";
-import { fromPrice, pricedSizes, tiersOf, toItineraryCard, TIER_LABEL, TIER_NOTE, usd } from "@/content/itineraries";
+import { pricedSizes, toItineraryCard, TIER_LABEL, TIER_NOTE, TRIP_TYPE_LABEL, usd } from "@/content/itineraries";
 import type { Post } from "@/content/journal";
 import { REPLY } from "@/content/site";
 import Inclusions from "./Inclusions";
 import ItineraryCardView from "./ItineraryCardView";
 import PhotoStrip from "./PhotoStrip";
 import PriceOptions from "./PriceOptions";
+import HeroPrice from "./HeroPrice";
 import RouteJourney, { type RouteStop } from "./RouteJourney";
 import TripHighlights from "./TripHighlights";
 
@@ -20,14 +21,12 @@ const h2 = "font-serif text-[30px] font-medium leading-tight text-ink md:text-[3
 export function ItineraryHero({ it }: { it: Itinerary }) {
   const title = it.titleAccent ? `${it.title} ${it.titleAccent}` : it.title;
   const accent = it.titleAccent?.replace(/^- */, "").replace(/^./, (c) => c.toUpperCase()); // shown as a second, smaller line, so no dash
-  const from = fromPrice(it);
   const photos = it.heroImages.slice(0, 4).map((p) => ({ ...p, caption: p.alt === title ? undefined : p.alt }));
   const facts = [
     { Icon: CalendarDays, label: "Length", value: `${it.days} ${it.days === 1 ? "day" : "days"}${it.nights ? `, ${it.nights} ${it.nights === 1 ? "night" : "nights"}` : ""}` },
     { Icon: Sun, label: "Best time", value: it.bestMonths.replaceAll("–", "\u2060–\u2060") },
-    it.nights
-      ? { Icon: BedDouble, label: "Comfort", value: tiersOf(it).map((t) => TIER_LABEL[t]).join(" or ") }
-      : { Icon: Compass, label: "Trip type", value: it.category },
+    // the comfort level is chosen beside the price below
+    { Icon: Compass, label: "Trip type", value: TRIP_TYPE_LABEL[it.tripType] },
   ];
   return (
     <header className="border-b border-line">
@@ -37,7 +36,7 @@ export function ItineraryHero({ it }: { it: Itinerary }) {
             <ol className="flex flex-wrap gap-1.5">
               <li><Link href="/" className="hover:text-ink">Home</Link> <CrumbArrow /></li>
               <li><Link href="/tours" className="hover:text-ink">Itineraries</Link> <CrumbArrow /></li>
-              <li><Link href={`/tours?category=${encodeURIComponent(it.category)}`} className="hover:text-ink">{it.category}</Link></li>
+              <li><Link href={`/tours?type=${it.tripType}`} className="hover:text-ink">{TRIP_TYPE_LABEL[it.tripType]}</Link></li>
             </ol>
           </nav>
           <a href="#pdf" aria-label="Download PDF" className="flex min-h-[44px] shrink-0 items-center gap-1.5 text-[14px] text-ink underline decoration-gold-light underline-offset-4 transition-colors hover:decoration-ink">
@@ -60,15 +59,9 @@ export function ItineraryHero({ it }: { it: Itinerary }) {
                 </div>
               ))}
             </dl>
-            <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-              <p className="text-[14px] leading-tight text-stone">
-                {from === null ? (
-                  <>Price<span className="mt-1 block text-[24px] font-semibold leading-none text-ink">On request</span></>
-                ) : (
-                  <>From<span className="mt-1 block whitespace-nowrap"><span className="text-[32px] font-semibold leading-none text-ink">{usd(from)}</span> per person</span></>
-                )}
-              </p>
-              <a href="#book" className="flex min-h-[50px] min-w-[150px] flex-1 items-center justify-center rounded-[2px] bg-espresso px-6 text-[15px] font-semibold text-white transition-colors hover:bg-espresso-dark sm:max-w-[230px]">Request this trip</a>
+            <div className="mt-auto flex flex-col gap-4">
+              <HeroPrice />
+              <a href="#book" className="flex min-h-[50px] items-center justify-center rounded-[2px] bg-espresso px-6 text-[15px] font-semibold text-white transition-colors hover:bg-espresso-dark">Request this trip</a>
             </div>
           </div>
           <PhotoStrip photos={photos} className="h-[200px] max-lg:order-first sm:h-[300px] lg:h-full" />

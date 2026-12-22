@@ -1,13 +1,10 @@
 import ItineraryCardView from "@/components/itinerary/ItineraryCardView";
 import { getItinerary, toItineraryCard } from "@/content/itineraries";
-import { img } from "@/content/site";
 import type { Tour } from "@/content/tours";
 
-// Tour card on the home, destination, lodge and travel-style pages: same design as "Similar journeys" (ItineraryCardView).
+// Tour card from a tour: the shared trip card (ItineraryCardView). Every live tour has an itinerary page;
+// a tour that does not (held back in site.ts) shows nothing rather than a card that links nowhere.
 export default function TourCard({ tour }: { tour: Tour; large?: boolean }) {
   const it = getItinerary(tour.slug);
-  const c = it
-    ? toItineraryCard(it)
-    : { slug: tour.slug, title: tour.title, days: tour.days, category: "Safari" as const, country: "Tanzania", image: img(tour.image, 1200), from: tour.price || null, months: [], route: tour.route, style: tour.style, bestMonths: "", luxury: /luxury/i.test(tour.style) };
-  return <ItineraryCardView c={c} />;
+  return it ? <ItineraryCardView c={toItineraryCard(it)} /> : null;
 }

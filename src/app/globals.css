@@ -393,6 +393,10 @@ html:lang(ar) {
 .trip-card__list { display: flex; flex-wrap: wrap; margin-left: -24px; }
 .trip-card__stop { display: inline-flex; align-items: center; white-space: nowrap; }
 .trip-card__dot { width: 4px; height: 4px; margin: 0 10px; border-radius: 50%; background: #B79B72; flex-shrink: 0; }
+/* the comfort levels the trip has, each with its price: "Mid-range from $1,700 · Luxury on request" */
+.trip-card__levels { display: block; margin-top: 10px; font-size: 13px; line-height: 1.45; color: #5C4F45; font-variant-numeric: lining-nums; }
+.trip-card__level { white-space: nowrap; }
+.trip-card__sep { color: #B79B72; }
 .trip-card__foot {
   position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
   padding: 14px 20px 16px; border-top: 1.5px dashed #DCCFBD;
@@ -419,8 +423,13 @@ html:lang(ar) {
 }
 .trip-card:focus-visible .trip-card__view { opacity: 1; translate: -50% -50%; }
 @media (hover: hover) { .trip-card:hover .trip-card__view { opacity: 1; translate: -50% -50%; } }
-@media (hover: none) { .trip-card[data-inview] .trip-card__view { opacity: 1; translate: -50% -50%; } }
+/* phones: the photo shows on its own for 1 second, then "View" fades up from a little lower. Leaving the card hides it at once */
+@media (hover: none) {
+  .trip-card__view { translate: -50% calc(-50% + 14px); transition: opacity .3s ease, translate .3s ease; }
+  .trip-card[data-inview] .trip-card__view { opacity: 1; translate: -50% -50%; transition: opacity .7s ease-out 1s, translate .7s cubic-bezier(.22, 1, .36, 1) 1s; }
+}
 @media (prefers-reduced-motion: reduce) { .trip-card__view { transition: none; } }
+@media (hover: none) and (prefers-reduced-motion: reduce) { .trip-card__view, .trip-card[data-inview] .trip-card__view { translate: -50% -50%; } .trip-card[data-inview] .trip-card__view { transition: opacity .3s 1s; } }
 /* desktop hover: the photo zooms slowly; nothing else moves (off for reduced motion and on touch screens) */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .trip-card:hover .trip-card__img { transform: scale(1.04); }
@@ -456,27 +465,12 @@ html:lang(ar) {
    classes when it ends. Each final state equals the element's normal look, so nothing jumps when they come off. */
 @media (prefers-reduced-motion: no-preference) {
   [data-motion="on"] { --m-ease: cubic-bezier(.22, 1, .36, 1); }
-
-  /* hero photo (the full-width priority image at the top of a page: the only one next/image does not lazy-load) eases out of a slow zoom */
-  [data-motion="on"] img[data-nimg="fill"][sizes="100vw"]:not([loading="lazy"]) { animation: m-kenburns 10s var(--m-ease) both; }
-  /* hero heading and the line under it rise out of a soft blur; a label above it fades in first (not on an h1 marked data-motion-skip) */
-  [data-motion="on"] h1:not(.hero-in, [data-motion-skip]) { animation: m-title 1.2s var(--m-ease) .25s both; }
-  [data-motion="on"] h1:not(.hero-in, [data-motion-skip]) + p { animation: m-title 1.2s var(--m-ease) .45s both; }
-  [data-motion="on"] p:has(+ h1:not(.hero-in, [data-motion-skip])) { animation: m-fade .9s ease-out .1s both; }
+  /* heroes stay still: no heading fade-in, no photo zoom or parallax drift */
 
   @supports (animation-timeline: scroll()) {
-    /* scrolling: the hero photo drifts down at a quarter of the page's speed (parallax) */
-    [data-motion="on"] img[data-nimg="fill"][sizes="100vw"]:not([loading="lazy"]) {
-      animation: m-kenburns 10s var(--m-ease) both, m-drift linear both;
-      animation-timeline: auto, scroll(root);
-      animation-range: normal, 0 100vh;
-    }
     /* the photo in the closing call-to-action card pans slowly as the card passes */
     [data-motion="on"] .cta__photo { scale: 1.14; animation: m-pan linear both; animation-timeline: view(); }
   }
-
-  /* moving between pages: the new page fades in (opacity only, so fixed and sticky elements are untouched) */
-  .m-page { animation: m-fade .5s ease-out both; }
 
   /* scroll entrances: the start state, then .m-in */
   .m-up { opacity: 0; transform: translateY(36px); transition: opacity .9s var(--m-ease), transform 1s var(--m-ease); }
@@ -500,8 +494,4 @@ html:lang(ar) {
   [data-motion="on"] :is(.btn, .btn-primary, .btn-secondary, .btn-light, .btn-navy, .btn-ghost, .btn-outline, .cta__btn):active { scale: .97; }
 }
 
-@keyframes m-kenburns { from { transform: scale(1.12); } to { transform: none; } }
-@keyframes m-drift { to { translate: 0 25vh; } }
 @keyframes m-pan { from { translate: 0 -6%; } to { translate: 0 6%; } }
-@keyframes m-title { from { opacity: 0; filter: blur(8px); transform: translateY(24px); } to { opacity: 1; filter: none; transform: none; } }
-@keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }

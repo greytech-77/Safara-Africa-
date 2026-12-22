@@ -4,10 +4,10 @@ import { ChevronDown } from "lucide-react";
 import { track } from "@/lib/track";
 import WhenField from "./WhenField";
 import { REPLY } from "@/content/site";
-import { BUDGETS, DESTINATIONS, STYLES } from "@/content/enquiry-options";
+import { BUDGETS, COMFORTS, DESTINATIONS, TRAVELLING } from "@/content/enquiry-options";
 
 // Booking enquiry form for /contact. Posts JSON to /api/enquiry (emailed with Resend).
-// Destination and travel style can arrive pre-selected (?trip=, ?destination= or ?style=), and the journey title is sent along with it.
+// Destination, comfort and "travelling as" can arrive pre-selected (?trip=, ?destination= or ?style=), and the journey title is sent along with it.
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const input =
@@ -52,10 +52,11 @@ function Choice({ label, options, value, onChange }: { label: string; options: s
   );
 }
 
-export default function EnquiryForm({ defaultDestination = "", trip = "", defaultStyle = "" }: { defaultDestination?: string; trip?: string; defaultStyle?: string }) {
+export default function EnquiryForm({ defaultDestination = "", trip = "", defaultComfort = "", defaultTravelling = "" }: { defaultDestination?: string; trip?: string; defaultComfort?: string; defaultTravelling?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [errors, setErrors] = useState<Errors>({});
-  const [style, setStyle] = useState(defaultStyle);
+  const [comfort, setComfort] = useState(defaultComfort);
+  const [travelling, setTravelling] = useState(defaultTravelling);
   const [budget, setBudget] = useState("");
   const [ref, setRef] = useState("");
   const [formKey, setFormKey] = useState(0);
@@ -78,7 +79,7 @@ export default function EnquiryForm({ defaultDestination = "", trip = "", defaul
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, style, budget }),
+        body: JSON.stringify({ ...data, comfort, travelling, budget }),
       });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: Errors; ref?: string };
       if (!res.ok || !body.ok) {
@@ -98,7 +99,8 @@ export default function EnquiryForm({ defaultDestination = "", trip = "", defaul
 
   function reset() {
     setErrors({});
-    setStyle("");
+    setComfort("");
+    setTravelling("");
     setBudget("");
     setFormKey((k) => k + 1);
     setState("idle");
@@ -172,7 +174,8 @@ export default function EnquiryForm({ defaultDestination = "", trip = "", defaul
         {trip && <p className="mt-4 text-[14px] text-[#4A4F57]">Journey you were looking at: <strong className="font-semibold text-ink">{trip}</strong></p>}
 
         <div className="mt-8 flex flex-col gap-7">
-          <Choice label="Travel style" options={STYLES} value={style} onChange={setStyle} />
+          <Choice label="Comfort" options={COMFORTS} value={comfort} onChange={setComfort} />
+          <Choice label="Travelling as" options={TRAVELLING} value={travelling} onChange={setTravelling} />
           <Choice label="Budget per person (excl. flights)" options={BUDGETS} value={budget} onChange={setBudget} />
           <Field id="enq-message" label="What would you love to see?">
             <textarea id="enq-message" name="message" rows={5} placeholder="River crossings, a balloon over Serengeti, slow days on Zanzibar…" className={`${input} border-[#E7E4DF] resize-y`} />

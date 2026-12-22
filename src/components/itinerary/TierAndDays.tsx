@@ -7,12 +7,18 @@ import { useState } from "react";
 import { TIER_LABEL, type Itinerary, type Meal, type Stay } from "@/content/itinerary-core";
 import { useItinerary } from "./ItineraryState";
 
-// Segmented control: Mid-range / Luxury / Exclusive. Hidden when the trip has only one level.
-export function TierSwitch({ full = false }: { full?: boolean }) {
+// Segmented control: Mid-range / Luxury. With one level only it is a plain label (label), or nothing.
+// id: the one beside the top price is the page's main switch (id="comfort"); the day plan links to it.
+export function TierSwitch({ full = false, label = false, id }: { full?: boolean; label?: boolean; id?: string }) {
   const { tiers, tier, setTier } = useItinerary();
-  if (tiers.length < 2) return null;
+  if (tiers.length < 2)
+    return label && tiers[0] ? (
+      <p id={id} className="inline-flex min-h-[44px] items-center rounded-[2px] border border-[#CFCBC4] px-4 text-[14px] text-ink">
+        <span className="sr-only">Comfort level: </span>{TIER_LABEL[tiers[0]]}
+      </p>
+    ) : null;
   return (
-    <div role="group" aria-label="Comfort level" className="flex overflow-hidden rounded-[2px] border border-[#CFCBC4]">
+    <div id={id} role="group" aria-label="Comfort level" className="flex scroll-mt-[200px] overflow-hidden rounded-[2px] border border-[#CFCBC4]">
       {tiers.map((t) => (
         <button key={t} type="button" aria-pressed={tier === t} onClick={() => setTier(t)}
           className={`min-h-[44px] px-5 text-[14px] ${full ? "flex-1" : ""} transition-colors ${tier === t ? "bg-ink text-linen" : "bg-white text-ink hover:bg-tint"}`}>
@@ -92,10 +98,11 @@ export function DayPlan({ days }: { days: Day[] }) {
         )}
       </div>
       <div className="rounded-[2px] border border-line bg-white">
+        {/* the level is chosen beside the top price; this says which one the lodges below are for */}
         {tiers.length > 1 && (
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line px-4 py-3 sm:px-6">
-            <p className="text-[15px] text-stone">Choose your level to see where you stay</p>
-            <TierSwitch />
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line px-4 py-3 sm:px-6">
+            <p aria-live="polite" className="text-[15px] text-stone">Where you stay at the <strong className="font-medium text-ink">{TIER_LABEL[tier]}</strong> level</p>
+            <a href="#comfort" className="flex min-h-[44px] items-center text-[14px] text-gold-dark underline-offset-4 hover:underline">Change level</a>
           </div>
         )}
         <ol className="px-4 sm:px-6">

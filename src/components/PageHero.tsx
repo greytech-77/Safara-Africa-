@@ -3,7 +3,7 @@ import { img } from "@/content/site";
 
 // center: text in the middle of the photo (both ways), with an even dark overlay.
 // position: CSS object-position for the photo, e.g. "center 35%", to keep the subject in the crop.
-// soft: a lighter overlay so the photo shows through. (The photo zoom and heading entrance come from Motion.tsx.)
+// soft: a lighter overlay so the photo shows through.
 export default function PageHero({ image, eyebrow, title, intro, tall = false, script = false, center = false, position, soft = false }: { image: string; eyebrow?: string; title: React.ReactNode; intro?: string; tall?: boolean; script?: boolean; center?: boolean; position?: string; soft?: boolean }) {
   return (
     <section className={`relative flex overflow-hidden ${center ? "items-center justify-center text-center" : "items-end"} ${tall ? "hero-h" : "min-h-[clamp(260px,42svh,380px)]"}`}>

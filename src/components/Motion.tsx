@@ -139,19 +139,11 @@ export default function Motion({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? "/";
   const on = !isOff(pathname);
   const ref = useRef<HTMLDivElement>(null);
-  const first = useRef(true);
 
   useEffect(() => {
     const root = ref.current;
-    const firstLoad = first.current;
-    first.current = false;
     if (!root || !on || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // moving between pages: the new page fades in (not on the first load, which must paint at once)
-    if (!firstLoad) {
-      root.classList.remove("m-page");
-      void root.offsetWidth;
-      root.classList.add("m-page");
-    }
+    // no page fade-in: a new page shows at once (it made photos look washed-out while it ran)
     // wait two frames, for the router to scroll the new page to the top, before measuring what is below the fold
     let stop: (() => void) | undefined;
     const f = requestAnimationFrame(() => requestAnimationFrame(() => { stop = animate(root); }));

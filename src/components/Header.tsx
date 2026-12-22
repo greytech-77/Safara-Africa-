@@ -8,7 +8,7 @@ import type { NavData } from "@/content/nav";
 import { site } from "@/content/site";
 import SearchOverlay from "./SearchOverlay";
 import { MenuToggle, MobileMenu, StickyContactBar } from "./MobileMenu";
-import { MenuDropdown } from "./MegaMenu";
+import { MenuDropdown, SafariDropdown } from "./MegaMenu";
 import { MENU_LINKS } from "@/content/menu-links";
 import { telHref } from "@/lib/whatsapp";
 
@@ -198,7 +198,7 @@ export default function Header({ nav }: { nav: NavData }) {
           {/* primary nav */}
           <nav aria-label="Primary" className="hidden h-full flex-1 justify-center lg:flex">
             <ul className={`flex h-full items-center text-[14px] font-medium normal-case leading-[26px] tracking-normal xl:max-[1536px]:text-[16px] min-[1536px]:text-[18px]`}>
-              {item("styles", "Safaris", "/tours", <MenuDropdown items={nav.styles} />)}
+              {item("styles", "Safaris", "/tours", <SafariDropdown menu={nav.styles} />)}
               {item("dest", "Destinations", "/destinations", <MenuDropdown items={nav.places} />)}
               {MENU_LINKS.filter((l) => l.desktop !== false).map((l) => (
                 <li key={l.href} className="flex h-full items-center" onMouseEnter={() => hover(null)}>

@@ -109,8 +109,10 @@ export default async function ItineraryPage({ params }: Props) {
       <ItineraryHero it={it} />
       <SectionNav label={`${title} sections`} links={SECTIONS} />
 
-      <div className="mx-auto flex w-[90%] max-w-[1280px] flex-wrap items-start gap-12 pb-14 pt-9 lg:flex-nowrap">
-        <div className="flex w-full min-w-0 flex-col gap-12 lg:flex-1">
+      {/* Phones: one column, with the booking form straight after the price and what is included.
+          Desktop: the form sits in a sticky right-hand column beside both halves of the page. */}
+      <div className="mx-auto flex w-[90%] max-w-[1280px] flex-col gap-12 pb-14 pt-9 lg:grid lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="flex min-w-0 flex-col gap-12 lg:col-start-1 lg:row-start-1">
           <Highlights it={it} />
 
           <section id="days" aria-labelledby="days-title" className="scroll-mt-16">
@@ -118,6 +120,11 @@ export default async function ItineraryPage({ params }: Props) {
           </section>
 
           <PriceAndInclusions it={it} />
+        </div>
+
+        <BookingSidebar title={title} />
+
+        <div className="flex min-w-0 flex-col gap-12 lg:col-start-1 lg:row-start-2">
           <PdfBand />
           <Reviews it={it} />
 
@@ -128,8 +135,6 @@ export default async function ItineraryPage({ params }: Props) {
 
           <JournalLinks posts={guides} />
         </div>
-
-        <BookingSidebar title={title} />
       </div>
 
       <SimilarItineraries base={it} trips={similar} />

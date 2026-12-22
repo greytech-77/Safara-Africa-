@@ -76,7 +76,7 @@ export function BookingSidebar({ title }: { title: string }) {
   };
 
   return (
-    <aside id="book" aria-labelledby="book-title" className="w-full scroll-mt-16 self-start rounded-[2px] border border-line bg-white p-5 sm:p-6 lg:sticky lg:top-[180px] lg:max-h-[calc(100dvh-196px)] lg:w-[380px] lg:flex-[0_0_380px] lg:overflow-y-auto lg:[scrollbar-color:#CDBFA9_transparent] lg:[scrollbar-width:thin]">
+    <aside id="book" aria-labelledby="book-title" className="w-full scroll-mt-16 self-start rounded-[2px] border border-line bg-white p-5 sm:p-6 lg:sticky lg:top-[180px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100dvh-196px)] lg:overflow-y-auto lg:[scrollbar-color:#CDBFA9_transparent] lg:[scrollbar-width:thin]">
       <h2 id="book-title" className="font-serif text-[26px] font-medium leading-tight text-ink">Request this trip</h2>
       <p className="mt-1"><PriceLine /></p>
 

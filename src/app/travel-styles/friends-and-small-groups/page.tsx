@@ -60,7 +60,7 @@ export default function FriendsAndSmallGroupsPage() {
         alt="Maasai guides setting up a picnic beside an open safari vehicle under an acacia tree on the plains"
         title="Friends &"
         italic="small groups"
-        line="Travel with your crew, or join a small group and share the cost."
+        line="One private safari for your whole crew."
         primary={{ label: "Plan a group safari", href: contactHref(SLUG) }}
         secondary={{ label: "See group journeys", href: "#journeys" }}
       />

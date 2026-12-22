@@ -1,6 +1,6 @@
 // Three fully written itineraries. Where guests sleep comes from accommodation-levels.ts (matched by each day’s `location`).
 // They show "Price on request" until perPerson rates (key = group size) are filled in below.
-import type { Itinerary } from "./itineraries";
+import type { ItineraryDraft } from "./itinerary-core";
 import { img } from "./site";
 
 const u = (id: string, w = 1600) => img(id, w);
@@ -15,14 +15,14 @@ const P = {
 };
 // "has a night here": the real camps for the place are added in itineraries.ts
 const camp = () => ({ midrange: [], luxury: [] });
-const NO_RATES: Itinerary["rates"] = [
+const NO_RATES: ItineraryDraft["rates"] = [
   { season: "2027", tier: "midrange", perPerson: {} },
   { season: "2027", tier: "luxury", perPerson: {} },
 ];
 const INSURANCE = "Mandatory inbound travel insurance (Tanzania government policy)";
 const INSURANCE_FAQ = { q: "Do I need travel insurance?", a: "Since 1 October 2026 every foreign visitor to mainland Tanzania must buy the government’s inbound travel insurance policy. We also recommend full trip insurance of your own." };
 
-export const newItineraries: Itinerary[] = [
+export const newItineraries: ItineraryDraft[] = [
   {
     slug: "great-migration-and-zanzibar-12-days",
     title: "12-Day Great Migration & Zanzibar",

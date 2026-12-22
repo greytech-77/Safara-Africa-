@@ -6,8 +6,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import ItineraryCardView from "@/components/itinerary/ItineraryCardView";
 import type { ItineraryCard } from "@/content/itineraries";
+import type { Tier } from "@/content/itinerary-core";
 
-export type TripItem = { card: ItineraryCard; groups?: string[] };
+export type TripItem = { card: ItineraryCard; groups?: string[]; comfort?: Tier }; // comfort: see ItineraryCardView
 export type CarouselItem = {
   href: string;
   image: string;
@@ -75,7 +76,7 @@ export default function Carousel({ heading, items, footer, label, compact = fals
       {toolbar && <div className="-mt-2 mb-6 lg:hidden">{toolbar}</div>}
       <ul ref={track} className="no-scrollbar -mx-[6vw] flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-[6vw] px-[6vw] xl:mx-0 xl:scroll-px-0 xl:px-0">
         {items.map((it) => "card" in it ? (
-          <li key={it.card.slug} className="flex w-[min(300px,80vw)] shrink-0 snap-start"><ItineraryCardView c={it.card} sizes="(min-width:640px) 300px, 80vw" /></li>
+          <li key={it.card.slug} className="flex w-[min(300px,80vw)] shrink-0 snap-start"><ItineraryCardView c={it.card} comfort={it.comfort} sizes="(min-width:640px) 300px, 80vw" /></li>
         ) : (
           <li key={it.href + it.title} className="w-[min(400px,80vw)] shrink-0 xl:w-[calc((100%-48px)/3)] snap-start">
             <Link href={it.href} className="group block">

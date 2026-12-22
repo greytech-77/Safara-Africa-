@@ -1,6 +1,6 @@
 // Private luxury: the same light layout as the other travel-style pages (warm white, ink, espresso buttons).
 import TripsBand from "@/components/TripsBand";
-import { tripsForStyle } from "@/content/trip-cards";
+import { STYLE_COMFORT, tripsForStyle } from "@/content/trip-cards";
 import Image from "next/image";
 import SectionHeading from "@/components/home/SectionHeading";
 import StyleHero from "@/components/style/StyleHero";
@@ -49,7 +49,7 @@ export default function PrivateLuxuryPage() {
       />
 
       {/* TRIPS, straight after the introduction */}
-      <TripsBand center title="Luxury trips" italic="to start from" cards={tripsForStyle(SLUG)} tone="linen" />
+      <TripsBand center title="Luxury trips" italic="to start from" cards={tripsForStyle(SLUG)} comfort={STYLE_COMFORT[SLUG]} tone="linen" />
 
       {/* 3. EVERYTHING, ONLY FOR YOU (alternating rows) */}
       <section aria-labelledby="world-title" className={pad}>

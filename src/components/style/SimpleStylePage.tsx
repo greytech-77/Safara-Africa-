@@ -7,7 +7,7 @@ import SectionHeading from "@/components/home/SectionHeading";
 import ClosingCTA from "@/components/style/ClosingCTA";
 import StyleHero from "@/components/style/StyleHero";
 import StyleIntro from "@/components/style/StyleIntro";
-import { tripsForStyle } from "@/content/trip-cards";
+import { STYLE_COMFORT, tripsForStyle } from "@/content/trip-cards";
 import { contactHref, styleWhatsApp, themeVars, type StyleSlug } from "@/content/style-pages";
 import { getStyle, styleImage } from "@/content/styles";
 
@@ -50,7 +50,7 @@ export default function SimpleStylePage({
 
       <StyleIntro {...intro} />
 
-      <TripsBand center title={trips.title} italic={trips.italic ?? "and prices"} cards={tripsForStyle(slug)} tone="linen" />
+      <TripsBand center title={trips.title} italic={trips.italic ?? "and prices"} cards={tripsForStyle(slug)} comfort={STYLE_COMFORT[slug]} tone="linen" />
 
       {style.points && style.points.length > 0 && (
         <section aria-labelledby="points-title" className={`border-y border-line ${pad}`}>

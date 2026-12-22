@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { BUDGETS, DESTINATIONS, STYLES } from "@/content/enquiry-options";
+import { BUDGETS, COMFORTS, DESTINATIONS, TRAVELLING } from "@/content/enquiry-options";
 import { clientIp, deliver, EMAIL, enquiryConfirmation, limited, str } from "@/lib/deliver";
 
 // Enquiries from /contact (and /habibi-in-serengeti). Delivery and settings: src/lib/deliver.ts.
@@ -8,13 +8,13 @@ import { clientIp, deliver, EMAIL, enquiryConfirmation, limited, str } from "@/l
 const FIELDS: [string, string, number][] = [
   ["Name", "name", 120], ["Email", "email", 254], ["Phone / WhatsApp", "phone", 40], ["Country", "country", 80],
   ["Destination", "destination", 40], ["Journey", "trip", 160], ["When", "when", 40], ["Start date", "startDate", 20], ["Number of days", "days", 10],
-  ["Travellers", "travellers", 120], ["Travel style", "style", 40], ["Budget per person (excl. flights)", "budget", 20], ["What they would love to see", "message", 4000],
+  ["Travellers", "travellers", 120], ["Comfort", "comfort", 20], ["Travelling as", "travelling", 20], ["Budget per person (excl. flights)", "budget", 20], ["What they would love to see", "message", 4000],
   // tags sent by the Habibi in Serengeti page, so the team knows to reply in Arabic
   ["Source", "source", 40], ["Page language", "language", 5], ["Package", "package", 60], ["Currency", "currency", 5],
   ["Travel month", "travelMonth", 20], ["Reply in", "replyLanguage", 20],
 ];
 const ALLOWED: Record<string, string[] | RegExp> = {
-  destination: DESTINATIONS, style: STYLES, budget: BUDGETS, days: /^\d{1,3}$/, startDate: /^\d{4}-\d{2}-\d{2}$/,
+  destination: DESTINATIONS, comfort: COMFORTS, travelling: TRAVELLING, budget: BUDGETS, days: /^\d{1,3}$/, startDate: /^\d{4}-\d{2}-\d{2}$/,
   source: ["habibi-in-serengeti"], language: ["en", "ar"], currency: ["USD", "SAR", "AED", "QAR"], package: /^[a-z0-9-]+$/,
 };
 

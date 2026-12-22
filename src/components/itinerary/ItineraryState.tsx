@@ -1,11 +1,13 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type { Itinerary, Tier } from "@/content/itinerary-core";
-import { priceFor, TIER_LABEL } from "@/content/itinerary-core";
+import { COMFORT_PARAM, priceFor, TIER_LABEL, tierFromParam } from "@/content/itinerary-core";
 import { track } from "@/lib/track";
 
-// Shared state for an itinerary page: the accommodation tier (mirrored to ?tier=) and the number of guests.
-// The tier switch, day plan, booking sidebar and mobile bar all read from here.
+// Shared state for an itinerary page: the comfort level (mirrored to ?comfort=mid-range or ?comfort=luxury) and the
+// number of guests. One selection for the whole page: the switch beside the top price, the day plan's lodges, the price
+// section, the request form (which sends it with the enquiry), its estimated total and the phone price bar.
+// Links from filtered lists and the Mid-range and Luxury pages arrive with ?comfort=; ?tier= from older links still works.
 type State = {
   it: Itinerary;
   tiers: Tier[];
@@ -28,9 +30,10 @@ export default function ItineraryState({ it, tiers, defaultTier, children }: { i
   const [adults, setAdults] = useState(2);
   const [kids, setKids] = useState(0);
 
-  // read ?tier= on load; record the page view
+  // read ?comfort= (or an older ?tier=) on load; record the page view
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("tier") as Tier | null;
+    const p = new URLSearchParams(window.location.search);
+    const q = tierFromParam(p.get("comfort") ?? p.get("tier"));
     if (q && tiers.includes(q)) setTierState(q);
     track("itinerary_view", { slug: it.slug });
   }, [it.slug, tiers]);
@@ -38,7 +41,8 @@ export default function ItineraryState({ it, tiers, defaultTier, children }: { i
   const setTier = useCallback((t: Tier) => {
     setTierState(t);
     const url = new URL(window.location.href);
-    url.searchParams.set("tier", t);
+    url.searchParams.delete("tier");
+    url.searchParams.set("comfort", COMFORT_PARAM[t] ?? t);
     window.history.replaceState(null, "", url);
     track("tier_change", { slug: it.slug, tier: t });
   }, [it.slug]);

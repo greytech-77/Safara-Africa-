@@ -1,7 +1,8 @@
 // Which trip cards each page shows. Every page uses the same card (ItineraryCardView), placed straight after its introduction.
-import { getItinerary, itineraries, toItineraryCard, type Itinerary, type ItineraryCard } from "./itineraries";
+import { fromPrice, getItinerary, itineraries, toItineraryCard, type Itinerary, type ItineraryCard } from "./itineraries";
 import { publish } from "./site";
-import { styleTours, type StyleSlug } from "./style-pages";
+import type { StyleSlug } from "./style-pages";
+import type { Tier } from "./itinerary-core";
 import { byPrice, tours, toursFor, type Tour } from "./tours";
 
 const cards = (list: { slug: string }[]): ItineraryCard[] =>
@@ -30,7 +31,28 @@ export function tripsForPlace(key: string, country: string): { cards: ItineraryC
 
 export const tripsForTours = (list: Tour[]) => cards(list);
 
+// The tours on each travel-style page, from the same grouping as the /tours filters (tour-taxonomy.ts and each tour's
+// comfort levels), so a page always lists every tour that fits and nothing has to be picked by hand.
+const STYLE_MATCH: Record<StyleSlug, (it: Itinerary) => boolean> = {
+  "classic-safari": (it) => it.tripType === "wildlife",
+  "great-migration": (it) => it.tripType === "migration" || /migration/.test(it.slug), // with Great Migration & Zanzibar
+  "safari-and-zanzibar": (it) => it.tripType === "safari-beach",
+  "gorillas-and-primates": (it) => it.tripType === "gorillas",
+  honeymoons: (it) => it.travellers.includes("couples"),
+  "family-safaris": (it) => it.travellers.includes("family"),
+  "friends-and-small-groups": (it) => it.travellers.includes("friends"),
+  "private-luxury": (it) => it.comfortLevels.some((l) => l.tier === "luxury"),
+  "mid-range": (it) => it.comfortLevels.some((l) => l.tier === "midrange"),
+};
+// The comfort level a style page is about: its cards lead with that level and open the trip with it selected
+export const STYLE_COMFORT: Partial<Record<StyleSlug, Tier>> = { "private-luxury": "luxury", "mid-range": "midrange" };
+
+// sorted by price (the page's own level on the comfort pages), trips on request last
 export function tripsForStyle(slug: StyleSlug): ItineraryCard[] {
-  const also = extra.filter((it) => (slug === "honeymoons" ? it.category === "Honeymoon" : slug === "great-migration" ? /migration/i.test(it.slug) : false));
-  return cards([...also, ...styleTours(slug)]);
+  const tier = STYLE_COMFORT[slug];
+  const price = (it: Itinerary) => (tier ? it.comfortLevels.find((l) => l.tier === tier)?.price ?? null : fromPrice(it));
+  return itineraries
+    .filter(STYLE_MATCH[slug])
+    .sort((a, b) => Number(price(a) === null) - Number(price(b) === null) || (price(a) ?? 0) - (price(b) ?? 0) || a.days - b.days)
+    .map(toItineraryCard);
 }
