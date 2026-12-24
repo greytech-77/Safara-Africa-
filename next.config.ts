@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The itinerary PDF uses the built-in PDF fonts (Helvetica, Times). pdfkit loads them at run time, so the
+  // build would leave them out of the server function and every PDF would fail on Vercel.
+  outputFileTracingIncludes: {
+    "/api/itinerary-pdf": ["./node_modules/pdfkit/js/standard-fonts/**"],
+  },
   async redirects() {
     return [
       { source: "/itineraries", destination: "/tours", permanent: true },

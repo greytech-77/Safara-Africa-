@@ -36,19 +36,35 @@ const s = StyleSheet.create({
 // the built-in PDF fonts have no arrow glyph
 const t = (x: string) => x.replace(/\s*→\s*/g, " - ");
 
-const localImage = (src?: string) => {
+// Images are handed to the PDF as data (a file path is read as a web address on Windows).
+// From the disk when the file is there, otherwise from the site itself: on Vercel the public folder is
+// served by the CDN and is not inside the function.
+type PdfImage = { data: Buffer; format: "png" | "jpg" };
+const loadImage = async (src: string | undefined, origin: string): Promise<PdfImage | undefined> => {
   if (!src || !src.startsWith("/")) return undefined;
-  const p = path.join(process.cwd(), "public", src);
-  return fs.existsSync(p) ? p : undefined;
+  const ext = path.extname(src).toLowerCase();
+  const format = ext === ".png" ? "png" : ext === ".jpg" || ext === ".jpeg" ? "jpg" : null;
+  if (!format) return undefined;
+  try {
+    const p = path.join(process.cwd(), "public", src);
+    if (fs.existsSync(p)) return { data: fs.readFileSync(p), format };
+    const r = await fetch(origin + src);
+    if (r.ok) return { data: Buffer.from(await r.arrayBuffer()), format };
+  } catch {}
+  return undefined;
 };
 
 export async function GET(req: Request) {
-  const q = new URL(req.url).searchParams;
+  const url = new URL(req.url);
+  const q = url.searchParams;
   const it = getItinerary(q.get("slug") ?? "");
   if (!it) return new Response("Itinerary not found", { status: 404 });
   const tiers = tiersOf(it);
   const tier = (tiers.includes(q.get("tier") as Tier) ? q.get("tier") : tiers.find((x) => it.rates.some((r) => r.tier === x && Object.keys(r.perPerson).length)) ?? tiers[0]) as Tier;
-  const cover = localImage(it.heroImages.find((h) => localImage(h.src))?.src);
+  // the new logo: white on the brown cover, brown in the footer of the other pages (public/brand, 859x246 and 931x268)
+  const [logoWhite, logoDark] = await Promise.all([loadImage("/brand/logo-wildebeest-white.png", url.origin), loadImage("/brand/logo-wildebeest.png", url.origin)]);
+  let cover: PdfImage | undefined;
+  for (const h of it.heroImages) if ((cover = await loadImage(h.src, url.origin))) break;
   const price = (t: Tier, g: number) => {
     const v = it.rates.find((r) => r.tier === t)?.perPerson[g];
     return typeof v === "number" ? usd(v) : "On request";
@@ -58,6 +74,8 @@ export async function GET(req: Request) {
   const footer = (
     <>
       <Text fixed style={{ position: "absolute", bottom: 24, left: 48, fontSize: 7.5, color: C.muted }}>{[site.name, site.phone, site.email].filter(Boolean).join(" · ")}</Text>
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image, not an HTML img */}
+      {logoDark && <Image fixed src={logoDark} style={{ position: "absolute", bottom: 18, right: 48, width: 70, height: 70 * 268 / 931 }} />}
     </>
   );
 
@@ -69,6 +87,8 @@ export async function GET(req: Request) {
         {cover && <Image src={cover} style={{ height: 300, objectFit: "cover" }} />}
         <View style={s.coverInner}>
           <View>
+            {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image, not an HTML img */}
+            {logoWhite && <Image src={logoWhite} style={{ width: 170, height: 170 * 246 / 859, marginBottom: 26 }} />}
             <Text style={s.coverEyebrow}>PRIVATE TAILOR-MADE ITINERARY · {TIER_LABEL[tier].toUpperCase()}</Text>
             <Text style={s.h1}>{it.title}{it.titleAccent ? " " : ""}<Text style={s.accent}>{it.titleAccent ?? ""}</Text></Text>
             <Text style={{ marginTop: 16, fontSize: 10.5, color: "#c3cad4", lineHeight: 1.6 }}>{it.overview}</Text>
