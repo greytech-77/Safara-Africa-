@@ -192,7 +192,7 @@ export default function Header({ nav }: { nav: NavData }) {
           {/* logo */}
           <Link href="/" aria-label={`${site.name} home`} className={`shrink-0 lg:mr-6 xl:mr-12 ${behindMenu}`}>
             <span className="grid w-[200px] items-center lg:w-[185px] xl:w-[265px]">
-              <Image src="/brand/logo-wildebeest.png" alt="" width={1461} height={348} priority sizes="265px" className="h-auto w-full" />
+              <Image src="/brand/logo-wildebeest.png" alt="" width={931} height={268} priority sizes="265px" className="h-auto w-full" />
             </span>
           </Link>
 

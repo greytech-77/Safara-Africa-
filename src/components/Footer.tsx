@@ -55,7 +55,7 @@ export default function Footer() {
         <div className="ftr__brand">
           <span aria-hidden className="ftr__rule" />
           <Link href="/" aria-label={`${site.name} home`} className="ftr__logo">
-            <Image src="/brand/logo-wildebeest-white.png" alt="" width={1461} height={348} sizes="260px" />
+            <Image src="/brand/logo-wildebeest-white.png" alt="" width={859} height={246} sizes="260px" />
           </Link>
           <span aria-hidden className="ftr__rule" />
         </div>

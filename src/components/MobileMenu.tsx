@@ -48,7 +48,10 @@ export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; op
   const items: Item[] = [
     // the shared Safaris menu (src/content/safari-menu.ts)
     { label: "Safaris", href: "/tours", active: (p) => p.startsWith("/tours") || p.startsWith("/travel-styles"), sub: nav.safaris.links },
-    ...(EXPERIENCE_CARDS.length ? [{ label: "Experiences", href: "/experiences", active: (p: string) => p.startsWith("/experiences") }] : []),
+    ...(EXPERIENCE_CARDS.length ? [{
+      label: "Experiences", href: "/experiences", active: (p: string) => p.startsWith("/experiences"),
+      sub: [{ label: "All experiences", href: "/experiences" }, ...EXPERIENCE_CARDS.map((c) => ({ label: c.name, href: c.href }))],
+    }] : []),
     {
       label: "Destinations", href: "/destinations",
       active: (p) => p.startsWith("/destinations") && !MENU_LINKS.some((l) => l.href === p),
@@ -117,7 +120,7 @@ export function MobileMenu({ nav, open, onClose, toggleRef }: { nav: NavData; op
     >
       <div className="flex min-h-full flex-col items-center justify-center px-6 pb-14 pt-[104px] text-center">
         <Link href="/" aria-label={`${site.name} home`} className="mm__item block w-[220px]" style={step()}>
-          <Image src="/brand/logo-wildebeest.png" alt="" width={1461} height={348} sizes="220px" className="h-auto w-full" />
+          <Image src="/brand/logo-wildebeest.png" alt="" width={931} height={268} sizes="220px" className="h-auto w-full" />
         </Link>
 
         <nav aria-label="Mobile" className="mt-10">
